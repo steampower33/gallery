@@ -9,6 +9,7 @@ import denoisingThumbnail from './denoising/thumbnail.svg'
 import lowDiscrepancyThumbnail from './low-discrepancy/thumbnail.svg'
 import pathTracingThumbnail from './path-tracing/thumbnail.svg'
 import rayIntersectionThumbnail from './ray-intersection/thumbnail.svg'
+import transformsThumbnail from './transforms/thumbnail.svg'
 import tvStaticThumbnail from './tv-static/thumbnail.svg'
 import vectorsThumbnail from './vectors/thumbnail.svg'
 
@@ -46,7 +47,13 @@ export const parts: readonly Part[] = [
         thumbnail: vectorsThumbnail,
         load: () => import('./vectors'),
       },
-      todo('transforms', '행렬 변환과 동차 좌표'),
+      {
+        id: 'transforms',
+        title: '행렬 변환과 동차 좌표',
+        description: '행렬의 열은 축이 가는 곳이다. 크기, 회전, 기울이기, 이동과 순서',
+        thumbnail: transformsThumbnail,
+        load: () => import('./transforms'),
+      },
       todo('coordinate-spaces', '좌표계 변환: Model에서 Screen까지'),
       todo('projection', '원근 투영과 직교 투영, 깊이 정밀도'),
       todo('quaternions', '쿼터니언과 회전 보간'),
