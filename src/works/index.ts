@@ -3,6 +3,7 @@
 // load 가 없는 장은 아직 쓰지 않은 "예정" 장이다. 목차에 자리만 잡아 둔다.
 
 import type { WorkModule } from './types'
+import barycentricThumbnail from './barycentric/thumbnail.svg'
 import bvhThumbnail from './bvh/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import coordinateSpacesThumbnail from './coordinate-spaces/thumbnail.svg'
@@ -78,7 +79,13 @@ export const parts: readonly Part[] = [
         thumbnail: quaternionsThumbnail,
         load: () => import('./quaternions'),
       },
-      todo('barycentric', '무게중심 좌표'),
+      {
+        id: 'barycentric',
+        title: '무게중심 좌표',
+        description: '삼각형 안의 점을 세 꼭짓점의 섞는 비율로 적는다',
+        thumbnail: barycentricThumbnail,
+        load: () => import('./barycentric'),
+      },
     ],
   },
   {
