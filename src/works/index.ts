@@ -9,6 +9,7 @@ import coordinateSpacesThumbnail from './coordinate-spaces/thumbnail.svg'
 import denoisingThumbnail from './denoising/thumbnail.svg'
 import lowDiscrepancyThumbnail from './low-discrepancy/thumbnail.svg'
 import pathTracingThumbnail from './path-tracing/thumbnail.svg'
+import projectionThumbnail from './projection/thumbnail.svg'
 import rayIntersectionThumbnail from './ray-intersection/thumbnail.svg'
 import transformsThumbnail from './transforms/thumbnail.svg'
 import tvStaticThumbnail from './tv-static/thumbnail.svg'
@@ -62,7 +63,13 @@ export const parts: readonly Part[] = [
         thumbnail: coordinateSpacesThumbnail,
         load: () => import('./coordinate-spaces'),
       },
-      todo('projection', '원근 투영과 직교 투영, 깊이 정밀도'),
+      {
+        id: 'projection',
+        title: '원근 투영과 직교 투영, 깊이 정밀도',
+        description: '멀수록 작아지는 것은 나눗셈 하나다. 깊이값이 가까운 쪽에 몰리는 이유',
+        thumbnail: projectionThumbnail,
+        load: () => import('./projection'),
+      },
       todo('quaternions', '쿼터니언과 회전 보간'),
       todo('barycentric', '무게중심 좌표'),
     ],
