@@ -31,6 +31,7 @@ import rayIntersectionThumbnail from './ray-intersection/thumbnail.svg'
 import renderingEquationThumbnail from './rendering-equation/thumbnail.svg'
 import shadowMappingThumbnail from './shadow-mapping/thumbnail.svg'
 import stencilThumbnail from './stencil/thumbnail.svg'
+import lightProbesThumbnail from './light-probes/thumbnail.svg'
 import ssrThumbnail from './ssr/thumbnail.svg'
 import textureFilteringThumbnail from './texture-filtering/thumbnail.svg'
 import transformsThumbnail from './transforms/thumbnail.svg'
@@ -266,7 +267,13 @@ export const parts: readonly Part[] = [
         thumbnail: ssrThumbnail,
         load: () => import('./ssr'),
       },
-      todo('light-probes', '라이트 프로브와 라이트맵'),
+      {
+        id: 'light-probes',
+        title: '라이트 프로브와 라이트맵',
+        description: '벽에 튕겨 온 빛을 미리 계산해서 표면에 담는 라이트맵, 공간에 담아 움직이는 물체에 쓰는 라이트 프로브',
+        thumbnail: lightProbesThumbnail,
+        load: () => import('./light-probes'),
+      },
     ],
   },
   {
