@@ -10,6 +10,7 @@ import denoisingThumbnail from './denoising/thumbnail.svg'
 import lowDiscrepancyThumbnail from './low-discrepancy/thumbnail.svg'
 import pathTracingThumbnail from './path-tracing/thumbnail.svg'
 import projectionThumbnail from './projection/thumbnail.svg'
+import quaternionsThumbnail from './quaternions/thumbnail.svg'
 import rayIntersectionThumbnail from './ray-intersection/thumbnail.svg'
 import transformsThumbnail from './transforms/thumbnail.svg'
 import tvStaticThumbnail from './tv-static/thumbnail.svg'
@@ -70,7 +71,13 @@ export const parts: readonly Part[] = [
         thumbnail: projectionThumbnail,
         load: () => import('./projection'),
       },
-      todo('quaternions', '쿼터니언과 회전 보간'),
+      {
+        id: 'quaternions',
+        title: '쿼터니언과 회전 보간',
+        description: '축과 각, 짐벌 락, 그리고 두 회전 사이를 매끄럽게 잇는 법',
+        thumbnail: quaternionsThumbnail,
+        load: () => import('./quaternions'),
+      },
       todo('barycentric', '무게중심 좌표'),
     ],
   },
