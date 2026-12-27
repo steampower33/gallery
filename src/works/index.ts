@@ -5,6 +5,7 @@
 import type { WorkModule } from './types'
 import bvhThumbnail from './bvh/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
+import coordinateSpacesThumbnail from './coordinate-spaces/thumbnail.svg'
 import denoisingThumbnail from './denoising/thumbnail.svg'
 import lowDiscrepancyThumbnail from './low-discrepancy/thumbnail.svg'
 import pathTracingThumbnail from './path-tracing/thumbnail.svg'
@@ -54,7 +55,13 @@ export const parts: readonly Part[] = [
         thumbnail: transformsThumbnail,
         load: () => import('./transforms'),
       },
-      todo('coordinate-spaces', '좌표계 변환: Model에서 Screen까지'),
+      {
+        id: 'coordinate-spaces',
+        title: '좌표계 변환: Model에서 Screen까지',
+        description: '꼭짓점 하나가 모델, 세계, 뷰, 클립, NDC를 거쳐 픽셀이 되는 길',
+        thumbnail: coordinateSpacesThumbnail,
+        load: () => import('./coordinate-spaces'),
+      },
       todo('projection', '원근 투영과 직교 투영, 깊이 정밀도'),
       todo('quaternions', '쿼터니언과 회전 보간'),
       todo('barycentric', '무게중심 좌표'),
