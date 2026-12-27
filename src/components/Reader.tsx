@@ -290,6 +290,17 @@ export default function Reader({
     if (hidden) stop()
   }, [hidden, stop])
 
+  // 탭을 닫거나 다른 사이트로 가면 멈춘다. 브라우저 내장 음성은 페이지가 사라져도 계속 읽는 브라우저가 있다.
+  // 탭을 뒤로 보내거나 화면을 끄는 것(pagehide 가 아니다)은 멈추지 않는다. 들으면서 다른 일을 할 수 있어야 한다.
+  useEffect(() => {
+    const leave = () => {
+      stop()
+      if (canSpeak) speechSynthesis.cancel()
+    }
+    window.addEventListener('pagehide', leave)
+    return () => window.removeEventListener('pagehide', leave)
+  }, [stop, canSpeak])
+
   if (hidden || (!loadAudio && !speechOk)) return null
 
   return (
