@@ -11,6 +11,7 @@ import environmentMappingThumbnail from './environment-mapping/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import clippingCullingThumbnail from './clipping-culling/thumbnail.svg'
+import colorHdrThumbnail from './color-hdr/thumbnail.svg'
 import coordinateSpacesThumbnail from './coordinate-spaces/thumbnail.svg'
 import depthBufferThumbnail from './depth-buffer/thumbnail.svg'
 import denoisingThumbnail from './denoising/thumbnail.svg'
@@ -221,7 +222,13 @@ export const parts: readonly Part[] = [
         thumbnail: iblThumbnail,
         load: () => import('./ibl'),
       },
-      todo('color-hdr', '선형 색 공간, HDR, 톤 매핑'),
+      {
+        id: 'color-hdr',
+        title: '선형 색 공간, HDR, 톤 매핑',
+        description: '계산은 빛의 양으로, 화면에는 sRGB로. 그 사이에서 1을 넘는 밝기를 눌러 담는 톤 매핑',
+        thumbnail: colorHdrThumbnail,
+        load: () => import('./color-hdr'),
+      },
     ],
   },
   {
