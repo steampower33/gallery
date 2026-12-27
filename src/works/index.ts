@@ -13,6 +13,7 @@ import depthBufferThumbnail from './depth-buffer/thumbnail.svg'
 import denoisingThumbnail from './denoising/thumbnail.svg'
 import lowDiscrepancyThumbnail from './low-discrepancy/thumbnail.svg'
 import mipmapsThumbnail from './mipmaps/thumbnail.svg'
+import normalMappingThumbnail from './normal-mapping/thumbnail.svg'
 import pathTracingThumbnail from './path-tracing/thumbnail.svg'
 import perspectiveCorrectThumbnail from './perspective-correct/thumbnail.svg'
 import projectionThumbnail from './projection/thumbnail.svg'
@@ -160,7 +161,13 @@ export const parts: readonly Part[] = [
         thumbnail: mipmapsThumbnail,
         load: () => import('./mipmaps'),
       },
-      todo('normal-mapping', '노멀 매핑과 탄젠트 공간'),
+      {
+        id: 'normal-mapping',
+        title: '노멀 매핑과 탄젠트 공간',
+        description: '법선만 바꿔서 평평한 면을 울퉁불퉁해 보이게 하는 법, 그리고 접선 공간이 필요한 까닭',
+        thumbnail: normalMappingThumbnail,
+        load: () => import('./normal-mapping'),
+      },
       todo('parallax-mapping', '시차 매핑'),
       todo('environment-mapping', '큐브맵과 환경 매핑'),
     ],
