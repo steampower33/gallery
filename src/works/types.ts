@@ -51,8 +51,13 @@ export interface WorkModule {
    */
   params?: readonly ParamDef[]
   setParam?(key: string, value: number): void
-  /** (선택) 설명 글. HTML 조각 문자열이며 scene 옆 설명 패널에 그대로 들어간다. */
+  /** (선택) 설명 글. HTML 조각 문자열이며 scene 옆(좁은 화면에서는 아래)에 본문으로 들어간다. */
   notes?: string
+  /**
+   * (선택) 글의 단계별 scene 상태. 키는 단계 id, 값은 그 단계에서 기본값 대신 쓸 파라미터들.
+   * notes 안의 <section data-step="id"> 를 읽는 동안 scene 이 그 상태가 된다 (적지 않은 파라미터는 기본값).
+   */
+  steps?: Readonly<Record<string, Readonly<Record<string, number>>>>
 }
 
 /** 목록에 등록된 예제. id 는 URL(/works/:id)과 폴더 이름에 쓰인다. */

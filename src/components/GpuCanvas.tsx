@@ -1,45 +1,45 @@
 import { useEffect, useRef, useState } from 'react'
 import { runWork } from '../gpu/runner'
-import type { ParamDef, WorkModule } from '../works/types'
-
-const defaultsOf = (params: readonly ParamDef[]) => Object.fromEntries(params.map((p) => [p.key, p.value]))
+import type { WorkModule } from '../works/types'
 
 /**
  * 예제 하나를 캔버스에 실행한다. 언마운트되면 예제를 정리한다.
  * 예제가 params 를 선언했으면 캔버스 위에 슬라이더 패널을 얹는다 (showParams 가 false 면 숨김).
+ * 값 자체는 useWorkParams 가 들고 있고, 여기서는 보여 주고 바꾸기만 한다.
  */
-export default function GpuCanvas({ work, showParams = true }: { work: WorkModule; showParams?: boolean }) {
+export default function GpuCanvas({
+  work,
+  values,
+  onChange,
+  onReset,
+  showParams = true,
+  collapsed = false,
+}: {
+  work: WorkModule
+  values: Readonly<Record<string, number>>
+  onChange: (key: string, value: number) => void
+  onReset: () => void
+  showParams?: boolean
+  /** 슬라이더 패널을 접은 채로 시작한다 (scene 이 작은 좁은 화면). */
+  collapsed?: boolean
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [error, setError] = useState<string | null>(null)
   const params = work.params ?? []
-  const [values, setValues] = useState(() => defaultsOf(params))
 
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
     setError(null)
-    // 예제의 값은 모듈 수준에 남아 있으므로, 들어올 때마다 기본값으로 되돌린다.
-    const defaults = defaultsOf(work.params ?? [])
-    for (const [key, value] of Object.entries(defaults)) work.setParam?.(key, value)
-    setValues(defaults)
     const handle = runWork(work, canvas, setError)
     return () => handle.stop()
   }, [work])
-
-  const change = (key: string, value: number) => {
-    work.setParam?.(key, value)
-    setValues((v) => ({ ...v, [key]: value }))
-  }
-  const reset = () => {
-    for (const p of params) work.setParam?.(p.key, p.value)
-    setValues(defaultsOf(params))
-  }
 
   return (
     <div className="canvas-wrap">
       <canvas ref={canvasRef} className="gpu-canvas" />
       {showParams && params.length > 0 && (
-        <details className="params" open>
+        <details className="params" open={!collapsed}>
           <summary>파라미터</summary>
           {params.map((p) => (
             <label key={p.key}>
@@ -51,12 +51,12 @@ export default function GpuCanvas({ work, showParams = true }: { work: WorkModul
                 max={p.max}
                 step={p.step}
                 value={values[p.key] ?? p.value}
-                onChange={(e) => change(p.key, e.currentTarget.valueAsNumber)}
+                onChange={(e) => onChange(p.key, e.currentTarget.valueAsNumber)}
               />
             </label>
           ))}
-          <button type="button" onClick={reset}>
-            기본값으로
+          <button type="button" onClick={onReset}>
+            처음 상태로
           </button>
         </details>
       )}

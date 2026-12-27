@@ -3,6 +3,9 @@
 import type { WorkModule } from '../works/types'
 import { createGpuSession } from './device'
 
+// 캔버스 실제 픽셀 수의 상한: CSS px 의 이 배수까지. 픽셀마다 광선을 쏘는 예제가 폰에서 버티게 한다.
+const MAX_PIXEL_RATIO = 2
+
 export interface RunHandle {
   stop(): void
 }
@@ -81,8 +84,10 @@ export function runWork(
       // 캔버스 리사이즈: CSS 크기 × devicePixelRatio 를 실제 픽셀 크기로 맞춘다.
       const maxDim = device.limits.maxTextureDimension2D
       const applySize = (width: number, height: number) => {
-        const w = Math.max(1, Math.min(maxDim, Math.round(width)))
-        const h = Math.max(1, Math.min(maxDim, Math.round(height)))
+        // 픽셀 밀도가 높은 화면(폰은 3 이상)에서는 MAX_PIXEL_RATIO 배까지만 그리고 나머지는 늘려서 보여 준다.
+        const scale = Math.min(1, MAX_PIXEL_RATIO / devicePixelRatio)
+        const w = Math.max(1, Math.min(maxDim, Math.round(width * scale)))
+        const h = Math.max(1, Math.min(maxDim, Math.round(height * scale)))
         if (canvas.width === w && canvas.height === h) return
         canvas.width = w
         canvas.height = h

@@ -1,6 +1,8 @@
 # Gallery
 
-브라우저에서 실행되는 그래픽스 작업물 갤러리. Vite + React + TypeScript, 렌더링은 raw WebGPU (WGSL).
+그래픽스 개념을 구현과 글로 정리해 두는 아카이브. 장 하나가 예제(scene) 하나와 설명 글 하나다. Vite + React + TypeScript, 렌더링은 raw WebGPU (WGSL).
+
+글이 본문이고 scene 은 그 글의 그림이다. 넓은 화면에서는 `목차 | scene | 글`, 좁은 화면(860px 이하)에서는 위에 scene, 아래에 글이 놓이고 목차는 서랍으로 열린다. 글을 스크롤하면 읽는 단계에 맞춰 scene 상태가 바뀐다.
 
 배포 주소: https://steampower33.github.io/gallery/
 
@@ -24,6 +26,9 @@ WebGPU는 보안 컨텍스트에서만 동작한다. `localhost`는 괜찮지만
 src/
   gpu/device.ts        어댑터/디바이스 초기화, 캔버스 컨텍스트 설정
   gpu/runner.ts        리사이즈, rAF 루프, 예제 정리
+  pages/Gallery.tsx    화면 배치 (목차, scene, 글), 임베드
+  components/Notes.tsx 글 본문: 읽는 단계 추적, 글 속 버튼
+  useWorkParams.ts     파라미터 값 (슬라이더, 글 속 버튼, 단계가 모두 여기를 거친다)
   works/types.ts       예제 인터페이스 (WorkModule, WorkMeta, Work)
   works/index.ts       예제 목록 등록
   works/<id>/          예제 하나 = 폴더 하나
@@ -64,11 +69,34 @@ src/
    ]
    export function setParam(key: string, value: number) {}
 
-   // "설명 보기"를 누르면 scene 옆 패널에 나오는 HTML 조각.
+   // scene 옆(좁은 화면에서는 아래)에 본문으로 나오는 HTML 조각.
    export const notes = notesHtml
    ```
 
    설명 글 안에서는 `href="#..."` 같은 페이지 안 링크를 쓰지 않는다 (해시 라우팅과 겹친다).
+
+   **단계형 글.** 글을 구역으로 나누고 구역마다 scene 상태를 정하면, 그 구역을 읽는 동안 scene 이 그 상태가 된다. 완성된 결과만 보여 주지 않고 개념을 한 단계씩 쌓아 갈 때 쓴다. `src/works/bvh`가 예시다.
+
+   ```ts
+   // 키 = 단계 id, 값 = 그 단계에서 기본값 대신 쓸 파라미터. 적지 않은 것은 기본값.
+   export const steps = {
+     plain: { boxes: 0 },
+     boxes: { boxes: 1, depth: 3 },
+   }
+   ```
+
+   ```html
+   <section data-step="boxes" data-title="상자 씌우기">
+     <h2>2. 상자 씌우기</h2>
+     <p>...</p>
+     <!-- 누르면 파라미터를 바꾸는 버튼. 지금 값과 같으면 눌린 모양이 된다. -->
+     <p class="try">깊이: <button data-set="depth=1">1</button><button data-set="depth=3">3</button></p>
+   </section>
+   ```
+
+   - 글 영역 위에서 35% 지점을 지난 마지막 구역이 "읽는 단계"다. scene 오른쪽 위에 `2 / 5 · 상자 씌우기`처럼 표시된다 (`data-title`이 없으면 구역의 첫 `h2`).
+   - 단계가 바뀌면 파라미터가 "기본값 + 그 단계의 값"으로 돌아간다. 슬라이더나 버튼으로 바꾼 값은 그 단계에 머무는 동안만 유지된다.
+   - `section` 밖의 글(참고 자료 등)은 직전 단계의 상태를 그대로 둔다. 그래서 마지막 단계는 보통 기본 상태(`{}`)로 둔다.
 
 2. `src/works/index.ts`에 등록한다. 인터페이스가 맞지 않으면 타입 에러가 난다.
 
@@ -85,6 +113,8 @@ src/
 - 예제마다 새 `GPUDevice`가 만들어진다. 예제를 떠나면 `dispose()` 뒤에 `device.destroy()`가 호출되어 그 디바이스로 만든 GPU 리소스가 모두 해제된다.
 - 한 번에 한 예제만 실행된다. 이전 예제의 정리가 끝나야 다음 `init`이 시작되므로 상태를 모듈 수준 변수에 둬도 된다.
 - `init`이 호출될 때 캔버스는 이미 `navigator.gpu.getPreferredCanvasFormat()` 포맷, `alphaMode: 'opaque'`로 configure 되어 있다. 다른 설정이 필요하면 `init`에서 `gpu.context.configure()`를 다시 호출한다. 렌더 파이프라인의 color target format은 `gpu.format`을 쓴다.
+- 캔버스의 실제 픽셀 수는 CSS px 의 2배까지다 (`gpu/runner.ts`의 `MAX_PIXEL_RATIO`). 픽셀 밀도가 3 이상인 폰에서도 2배로 그리고 늘려서 보여 준다.
+- 좁은 화면에서 scene 은 16:9 로 작게 놓인다. 캔버스 위에 직접 얹는 글자판 등은 작은 크기에서도 가리지 않게 만든다.
 - 캔버스가 화면 밖에 있거나 탭이 숨겨지면 루프가 멈추고, 그동안의 시간은 `time`에 더해지지 않는다.
 - 검증 에러(셰이더 컴파일 에러 등)는 브라우저 콘솔에 `[WebGPU]`로 찍힌다.
 
@@ -103,11 +133,15 @@ const module = device.createShaderModule({ code: shaderCode })
 <!-- 링크 -->
 <a href="https://steampower33.github.io/gallery/#/works/tv-static">TV Static</a>
 
-<!-- 설명 패널을 연 채로 링크 -->
-<a href="https://steampower33.github.io/gallery/#/works/tv-static?notes=1">TV Static 설명</a>
+<!-- 글을 접고 scene 만 크게 보이는 링크 (글은 기본으로 열려 있다) -->
+<a href="https://steampower33.github.io/gallery/#/works/tv-static?notes=0">TV Static 크게 보기</a>
 
-<!-- 임베드: ?embed=1 이면 목차 없이 캔버스만. &controls=1 을 붙이면 슬라이더도 보인다 -->
+<!-- 임베드: ?embed=1 이면 목차와 글 없이 캔버스만. &controls=1 을 붙이면 슬라이더도 보인다 -->
 <iframe src="https://steampower33.github.io/gallery/#/works/tv-static?embed=1"
+        width="800" height="450" style="border:0" loading="lazy"></iframe>
+
+<!-- 단계형 글의 특정 단계 상태로 임베드: &step=<단계 id> -->
+<iframe src="https://steampower33.github.io/gallery/#/works/bvh?embed=1&step=traverse"
         width="800" height="450" style="border:0" loading="lazy"></iframe>
 ```
 

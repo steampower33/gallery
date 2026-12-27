@@ -41,6 +41,18 @@ export const params: readonly ParamDef[] = [
   { key: 'detail', label: '장면 디테일 (삼각형 수)', min: 1, max: 5, step: 1, value: values.detail },
 ]
 
+// 글(notes.html)의 단계별 scene 상태. 적지 않은 값은 위의 기본값이다.
+export const steps = {
+  scene: { boxDepth: 0 }, // 장면만
+  root: { boxDepth: 1 }, // 장면 전체를 감싼 상자 하나
+  split: { boxDepth: 2 }, // 둘로 나눈 상자
+  leaves: { boxDepth: 24 }, // 리프까지 전부
+  traverse: { boxDepth: 0, heat: 1 }, // 광선마다의 테스트 횟수
+  sah: { boxDepth: 0, heat: 1, split: 0 }, // 중점 분할부터 보여 주고 SAH 와 비교
+  scale: { boxDepth: 0, heat: 1, detail: 1 }, // 삼각형 수를 늘려 가며 비교
+  free: {}, // 기본 상태에서 자유롭게
+}
+
 // 트리를 다시 만들어야 하는 값들. setParam 에서는 표시만 하고 frame 에서 실제로 만든다.
 const REBUILD_KEYS = new Set(['split', 'leaf', 'detail'])
 let dirty = true

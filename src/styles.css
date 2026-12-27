@@ -7,7 +7,10 @@
   --border: #2c2c2c;
   --hover: #262626;
   --accent: #6aa9ff;
-  font-family: system-ui, -apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif;
+  --text: #d4d7dd; /* 글 본문 */
+  --hl: #ffd98a; /* 굵은 글씨(핵심 용어) */
+  --code: #ff9ec4; /* 문장 속 코드 */
+  font-family: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Segoe UI', 'Noto Sans KR', sans-serif;
   background: var(--bg);
   color: var(--fg);
 }
@@ -15,11 +18,13 @@
 html, body, #root { margin: 0; height: 100%; }
 a { color: inherit; }
 h1, h2, p { margin: 0; }
+button { -webkit-tap-highlight-color: transparent; }
 
 html, body { overflow: hidden; }
 
-/* 한 화면: 왼쪽 목차 | 구분선 | 오른쪽 scene. 페이지 자체는 스크롤하지 않는다. */
-.layout { display: flex; height: 100%; }
+/* 한 화면: 목차 | scene | 글. 페이지 자체는 스크롤하지 않고 목차와 글만 각자 스크롤한다.
+   좁은 화면에서의 배치는 파일 끝의 미디어 쿼리에 있다. */
+.layout { display: flex; height: 100%; height: 100dvh; }
 .layout.dragging { user-select: none; cursor: col-resize; }
 
 .sidebar { flex: none; display: flex; flex-direction: column; min-height: 0; background: var(--card); }
@@ -42,16 +47,26 @@ html, body { overflow: hidden; }
 .divider { flex: none; width: 5px; cursor: col-resize; background: var(--border); touch-action: none; }
 .divider:hover, .divider:focus-visible, .divider.active { background: var(--accent); outline: none; }
 
-.stage { position: relative; flex: 1; min-width: 0; min-height: 0; background: #000; }
+/* 목차 오른쪽 전부. 윗줄(.topbar)과 서랍 뒤 가림막(.backdrop)은 좁은 화면에서만 보인다. */
+.content { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.topbar, .backdrop { display: none; }
+.main { flex: 1; min-width: 0; min-height: 0; display: flex; }
 
-/* scene 위에 얹는 조작부: 설명 열기 버튼, 파라미터 슬라이더. */
-.notes-toggle, .params { position: absolute; top: 12px; z-index: 1; color: var(--fg);
+/* 글이 넓어져도 scene 이 이 폭 아래로 눌리지 않는다 (그만큼 글이 줄어든다). */
+.stage { position: relative; flex: 1 0 0; min-width: min(380px, 45%); min-height: 0; background: #000; }
+.scene-only .stage { min-width: 0; }
+
+/* scene 위에 얹는 것: 설명 열기 버튼, 지금 단계, 파라미터 슬라이더. */
+.notes-toggle, .step-chip, .params { position: absolute; top: 12px; z-index: 1; color: var(--fg);
   background: rgba(20, 20, 20, 0.82); border: 1px solid var(--border); border-radius: 8px;
   backdrop-filter: blur(6px); font: inherit; font-size: 0.85rem; }
 .notes-toggle { right: 12px; padding: 7px 12px; cursor: pointer; }
 .notes-toggle:hover, .notes-toggle:focus-visible { border-color: var(--accent); outline: none; }
+.step-chip { right: 12px; max-width: calc(100% - 24px); padding: 5px 10px; pointer-events: none;
+  font-size: 0.8rem; font-variant-numeric: tabular-nums; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .params { left: 12px; width: 240px; max-width: calc(100% - 24px); max-height: calc(100% - 24px); overflow-y: auto; }
+.params:not([open]) { width: auto; }
 .params summary { padding: 7px 12px; cursor: pointer; user-select: none; }
 .params label { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 4px 12px; color: var(--muted); }
 .params output { color: var(--fg); font-variant-numeric: tabular-nums; }
@@ -60,31 +75,98 @@ html, body { overflow: hidden; }
   background: none; border: 1px solid var(--border); border-radius: 6px; }
 .params button:hover { color: var(--fg); border-color: var(--muted); }
 
-/* 설명 패널: scene 오른쪽. 글은 패널 안에서만 스크롤한다. */
-.notes { flex: none; display: flex; flex-direction: column; min-height: 0; max-width: 50vw; background: var(--bg); }
+/* 글: scene 오른쪽. 글 안에서만 스크롤한다. 접을 때는 스크롤 위치를 지키려고 지우지 않고 숨긴다. */
+.notes { flex: 0 1 auto; min-width: 0; display: flex; flex-direction: column; min-height: 0; max-width: 60vw; background: var(--bg); }
+.notes[hidden] { display: none; }
 .notes-header { display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 12px 12px 12px 24px; border-bottom: 1px solid var(--border); }
 .notes-header h2 { font-size: 1.1rem; }
 .notes-header button { padding: 4px 8px; font: inherit; color: var(--muted); cursor: pointer; background: none; border: 0; border-radius: 6px; }
 .notes-header button:hover, .notes-header button:focus-visible { color: var(--fg); background: var(--hover); outline: none; }
 
-.notes-body { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 24px 64px; font-size: 0.95rem; line-height: 1.7; }
-.notes-body h2 { font-size: 1.2rem; margin: 40px 0 12px; padding-top: 16px; border-top: 1px solid var(--border); }
-.notes-body h3 { font-size: 1rem; margin: 24px 0 8px; }
-.notes-body p { margin: 0 0 12px; }
-.notes-body ul, .notes-body ol { margin: 0 0 12px; padding-left: 22px; }
-.notes-body li { margin-bottom: 4px; }
-.notes-body .lead { color: var(--muted); }
-.notes-body a { color: var(--accent); }
-.notes-body code { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.88em;
-  background: var(--card); padding: 1px 5px; border-radius: 4px; }
-.notes-body pre { margin: 0 0 12px; padding: 14px; overflow-x: auto; background: var(--card);
-  border: 1px solid var(--border); border-radius: 8px; font-size: 0.82rem; line-height: 1.55; }
-.notes-body pre code { background: none; padding: 0; font-size: inherit; }
-.notes-body table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 0 0 12px; }
-.notes-body th, .notes-body td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--border); }
-.notes-body th { color: var(--muted); font-weight: 600; }
-.notes-body .note { margin: 0 0 12px; padding: 4px 14px; color: var(--muted); border-left: 3px solid var(--accent); }
+/* ── 글 본문 ──
+   읽기 편한 줄 길이(.notes-body > *)와 줄 간격을 잡고, 제목·강조·코드·표·상자에 색을 나눠 준다. */
+.notes-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 24px 28px 72px; font-size: 1rem; line-height: 1.85; color: var(--text); word-break: keep-all; overflow-wrap: anywhere;
+  --c: var(--accent); }
+/* 글이 아주 넓어져도 한 줄이 너무 길어지지 않게. */
+.notes-body > * { max-width: 760px; margin-left: auto; margin-right: auto; }
+
+.notes-body h2 { font-size: 1.4rem; line-height: 1.4; letter-spacing: -0.01em; color: #fff;
+  margin: 56px 0 16px; padding-top: 24px; border-top: 1px solid var(--border); }
+.notes-body h3 { font-size: 1.08rem; line-height: 1.5; color: #fff; margin: 32px 0 10px; padding-left: 10px;
+  border-left: 3px solid var(--c); }
+.notes-body p { margin: 0 0 16px; }
+.notes-body ul, .notes-body ol { margin: 0 0 16px; padding-left: 24px; }
+.notes-body li { margin-bottom: 8px; padding-left: 2px; }
+.notes-body li::marker { color: var(--c); font-weight: 700; }
+/* 굵은 글씨 = 핵심 용어. 형광펜처럼 따뜻한 색으로. */
+.notes-body b, .notes-body strong { color: var(--hl); font-weight: 700; }
+.notes-body i, .notes-body em { color: #fff; }
+.notes-body .lead { margin-bottom: 8px; padding: 14px 16px; font-size: 1.02rem; color: var(--fg);
+  background: linear-gradient(135deg, rgba(106, 169, 255, 0.14), rgba(183, 156, 255, 0.1)); border-radius: 12px; }
+.notes-body a { color: var(--accent); text-decoration: underline; text-decoration-color: rgba(106, 169, 255, 0.4);
+  text-underline-offset: 3px; }
+.notes-body a:hover { text-decoration-color: var(--accent); }
+
+.notes-body code { font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace; font-size: 0.86em;
+  color: var(--code); background: rgba(255, 126, 182, 0.1); padding: 2px 6px; border-radius: 5px; }
+.notes-body pre { margin: 0 0 18px; padding: 16px 18px; overflow-x: auto; background: #0b0d12;
+  border: 1px solid var(--border); border-radius: 10px; font-size: 0.84rem; line-height: 1.65; tab-size: 2; }
+.notes-body pre code { color: #d7dce5; background: none; padding: 0; font-size: inherit; }
+/* 코드 색 (highlight.ts 가 붙이는 클래스). */
+.tok-c { color: #6f7b8f; font-style: italic; }
+.tok-s { color: #b5e08a; }
+.tok-n { color: #ffc857; }
+.tok-k { color: #ff7eb6; }
+.tok-t { color: #5fd3a2; }
+.tok-f { color: #6aa9ff; }
+.tok-a { color: #b79cff; }
+
+/* 표가 글 폭보다 넓으면 표 안에서만 가로로 스크롤한다. */
+.notes-body table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.92rem; line-height: 1.65;
+  margin-bottom: 18px; border: 1px solid var(--border); border-radius: 10px; }
+.notes-body th, .notes-body td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.notes-body th { color: var(--c); font-weight: 700; background: rgba(255, 255, 255, 0.04); white-space: nowrap; }
+.notes-body tr:nth-child(odd) td { background: rgba(255, 255, 255, 0.02); }
+.notes-body tr:last-child td { border-bottom: 0; }
+/* 좁은 글 폭에서 칸이 한두 글자 폭으로 찌그러지지 않게. 모자라면 표가 가로로 스크롤된다. */
+.notes-body td { min-width: 7.5em; }
+
+/* 상자: 덧붙이는 말(.note), 요령(.tip), 주의(.warn). */
+.notes-body .note, .notes-body .tip, .notes-body .warn { margin-bottom: 18px; padding: 12px 16px; border-radius: 10px;
+  border-left: 4px solid var(--box); background: color-mix(in srgb, var(--box) 12%, transparent); color: var(--fg); }
+.notes-body .note { --box: #6aa9ff; }
+.notes-body .tip { --box: #5fd3a2; }
+.notes-body .warn { --box: #ff9966; }
+
+/* 단계: 구역마다 색이 하나씩 돌아가며 붙는다 (제목, 목록 점, 표 머리, 버튼). scene 은 읽는 중인 구역의 상태를 보여 준다. */
+.notes-body [data-step] { padding: 0 0 4px 16px; border-left: 3px solid transparent; transition: border-color 0.2s; }
+.notes-body [data-step]:nth-of-type(6n + 1) { --c: #6aa9ff; }
+.notes-body [data-step]:nth-of-type(6n + 2) { --c: #5fd3a2; }
+.notes-body [data-step]:nth-of-type(6n + 3) { --c: #ffc857; }
+.notes-body [data-step]:nth-of-type(6n + 4) { --c: #ff9966; }
+.notes-body [data-step]:nth-of-type(6n + 5) { --c: #ff7eb6; }
+.notes-body [data-step]:nth-of-type(6n) { --c: #b79cff; }
+.notes-body [data-step].current { border-left-color: var(--c); }
+.notes-body [data-step] > h2 { color: var(--c); }
+
+/* 글 속에서 scene 을 바꾸는 버튼 줄. */
+.notes-body .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px;
+  color: var(--muted); font-size: 0.88rem; line-height: 1.4; background: var(--card); border: 1px dashed var(--border); border-radius: 10px; }
+.notes-body button[data-set] { padding: 6px 13px; font: inherit; font-size: 0.88rem; color: var(--fg); cursor: pointer;
+  background: var(--hover); border: 1px solid #3a3a3a; border-radius: 999px; }
+.notes-body button[data-set]:hover, .notes-body button[data-set]:focus-visible { border-color: var(--c); outline: none; }
+.notes-body button[data-set].on { color: #10131a; font-weight: 700; background: var(--c); border-color: var(--c); }
+
+/* 글 끝의 이전/다음 장. */
+.chapter-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 20px;
+  border-top: 1px solid var(--border); }
+.notes-body .chapter-nav a { flex: 0 1 48%; padding: 10px 14px; color: var(--fg); text-decoration: none;
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+.chapter-nav a:hover, .chapter-nav a:focus-visible { border-color: var(--accent); outline: none; }
+.chapter-nav a.next { text-align: right; margin-left: auto; }
+.chapter-nav a span { display: block; color: var(--muted); font-size: 0.8rem; }
 
 /* 목차 항목에 올렸을 때 옆에 뜨는 미리보기. 크기는 Gallery.tsx 의 PREVIEW_HEIGHT 와 맞춘다. */
 .preview { position: fixed; z-index: 10; width: 320px; height: 180px; object-fit: cover;
@@ -99,3 +181,43 @@ html, body { overflow: hidden; }
 .notice { margin: 16px; padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
 .notice p { color: var(--muted); margin-top: 6px; font-size: 0.9rem; }
 .canvas-error { position: absolute; inset: 0 auto auto 0; color: #f88; white-space: pre-wrap; }
+
+/* ── 좁은 화면 (폰, 세로 태블릿). Gallery.tsx 의 NARROW 와 맞춘다. ──
+   위에 scene, 아래에 글. 목차는 왼쪽에서 나오는 서랍. 폭 조절 구분선은 없다. */
+@media (max-width: 860px) {
+  .divider, .preview { display: none; }
+
+  .sidebar { position: fixed; z-index: 30; inset: 0 auto 0 0; width: min(84vw, 320px) !important;
+    transform: translateX(-100%); transition: transform 0.2s ease; }
+  .menu-open .sidebar { transform: none; box-shadow: 0 0 40px rgba(0, 0, 0, 0.6); }
+  .backdrop { display: block; position: fixed; z-index: 20; inset: 0; background: rgba(0, 0, 0, 0.5); }
+  .toc-item { padding: 12px; }
+
+  .topbar { display: flex; align-items: center; gap: 4px; flex: none; padding: 4px 6px;
+    background: var(--card); border-bottom: 1px solid var(--border); }
+  .topbar h1 { flex: 1; min-width: 0; font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar button { flex: none; min-width: 40px; height: 40px; padding: 0 10px; font: inherit; font-size: 0.85rem;
+    color: var(--fg); cursor: pointer; background: none; border: 0; border-radius: 8px; }
+  .topbar button:active { background: var(--hover); }
+
+  .main { flex-direction: column; }
+  /* scene: 16:9, 다만 글 읽을 자리가 남도록 화면 높이의 42% 까지만. 글을 접으면 남은 화면 전부. */
+  .stage { flex: none; width: 100%; min-width: 0; aspect-ratio: 16 / 9; max-height: 42dvh; border-bottom: 1px solid var(--border); }
+  .scene-only .stage { flex: 1; aspect-ratio: auto; max-height: none; border-bottom: 0; }
+  .notes-toggle, .notes-header { display: none; }
+  .notes { flex: 1; width: auto !important; max-width: none; }
+  .notes-body { padding: 16px 16px 56px; line-height: 1.8; }
+  .notes-body h2 { font-size: 1.25rem; margin-top: 44px; }
+  .notes-body [data-step] { margin-left: -8px; padding-left: 10px; }
+  .notes-body button[data-set] { padding: 8px 14px; }
+
+  .step-chip { top: 8px; right: 8px; max-width: calc(100% - 120px); }
+  .params { top: 8px; left: 8px; max-width: calc(100% - 16px); max-height: calc(100% - 16px); }
+}
+
+/* 가로로 눕힌 폰: 높이가 모자라므로 scene 과 글을 반반 나란히. */
+@media (max-width: 860px) and (orientation: landscape) and (max-height: 500px) {
+  .main { flex-direction: row; }
+  .stage { flex: 1 0 0; width: auto; aspect-ratio: auto; max-height: none; border-bottom: 0; border-right: 1px solid var(--border); }
+  .notes { flex: 1; }
+}
