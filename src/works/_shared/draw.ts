@@ -33,6 +33,8 @@ export interface Draw {
   readonly h: number
   /** CSS 픽셀 하나가 캔버스 픽셀 몇 개인가. 굵기와 반지름은 CSS 픽셀로 받는다. */
   readonly dpr: number
+  /** 그림 칸이 낮을 때 (휴대폰의 세로 화면) true. 글자를 작게, 줄 간격을 좁게 쓴다. */
+  readonly compact: boolean
   /** 포인터의 위치(캔버스 픽셀)와 눌림 상태. */
   readonly pointer: { x: number; y: number; down: boolean }
   begin(): void
@@ -146,10 +148,14 @@ export function createDraw(canvas: HTMLCanvasElement, device: GPUDevice, gpu: Gp
     get dpr() {
       return canvas.width / Math.max(1, canvas.clientWidth)
     },
+    get compact() {
+      return canvas.clientHeight < 300
+    },
     pointer,
     begin() {
       count = 0
       used = 0
+      overlay.style.fontSize = draw.compact ? '0.66rem' : '0.82rem'
     },
     tri(x0, y0, x1, y1, x2, y2, c0, c1 = c0, c2 = c0) {
       vertex(x0, y0, c0)

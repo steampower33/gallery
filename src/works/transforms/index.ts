@@ -141,8 +141,8 @@ export function frame(): void {
   // 행렬의 숫자. 열마다 색을 맞춘다.
   const f = (n: number) => (Math.abs(n) < 0.005 ? 0 : n).toFixed(2).padStart(6, '\u2007')
   const left = 14 * d.dpr
-  const top = 22 * d.dpr
-  const row = 22 * d.dpr
+  const top = (d.compact ? 44 : 58) * d.dpr
+  const row = (d.compact ? 14 : 22) * d.dpr
   const col = 62 * d.dpr
   d.label(left, top, shown.undo > 0.5 ? '역행렬 · 행렬 =' : '행렬 =', COLORS.dim, 'l')
   for (let r = 0; r < 3; r++) {

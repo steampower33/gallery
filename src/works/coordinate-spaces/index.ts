@@ -263,8 +263,8 @@ export function frame(): void {
 
   // ---- 글자 ----
   const left = 14 * d.dpr
-  const top = 22 * d.dpr
-  const row = 22 * d.dpr
+  const top = (d.compact ? 44 : 58) * d.dpr
+  const row = (d.compact ? 14 : 22) * d.dpr
   const f = (n: number) => n.toFixed(2)
   const v3 = (p: readonly number[]) => `(${p.slice(0, 3).map(f).join(', ')})`
   const stage = Math.round(s)

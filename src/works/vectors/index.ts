@@ -129,8 +129,8 @@ export function frame(time: number): void {
     d.line(0, cy - i * unit, d.w, cy - i * unit, c, i === 0 ? 1.5 : 1)
   }
 
-  const top = 22 * d.dpr // 화면 위쪽에 값을 적는 줄
-  const info = (line: number, s: string, color: Color = COLORS.text) => d.label(14 * d.dpr, top + line * 22 * d.dpr, s, color, 'l')
+  const top = (d.compact ? 44 : 58) * d.dpr // 화면 위쪽에 값을 적는 줄
+  const info = (line: number, s: string, color: Color = COLORS.text) => d.label(14 * d.dpr, top + line * (d.compact ? 14 : 22) * d.dpr, s, color, 'l')
 
   if (view === 0) {
     dashed(O, [a[0], 0], COLORS.dim)
@@ -275,8 +275,8 @@ function drawCross3d(d: Draw, a: Vec2, b: Vec2, time: number, unit: number): voi
   label(a3, 'a', COLORS.red)
   label(b3, 'b', COLORS.blue)
   label(shown, 'a × b', color)
-  const top = 22 * d.dpr
-  const info = (n: number, s: string, col: Color = COLORS.text) => d.label(14 * d.dpr, top + n * 22 * d.dpr, s, col, 'l')
+  const top = (d.compact ? 44 : 58) * d.dpr
+  const info = (n: number, s: string, col: Color = COLORS.text) => d.label(14 * d.dpr, top + n * (d.compact ? 14 : 22) * d.dpr, s, col, 'l')
   info(0, `a × b = ${vec(c)}`, color)
   info(1, `길이 = 평행사변형의 넓이 = ${fmt(Math.abs(c[2]))}  (그림에서는 절반 길이)`)
   info(2, `(a × b) · a = ${fmt(dot([c[0], c[1]], a))},  (a × b) · b = ${fmt(dot([c[0], c[1]], b))}`)
