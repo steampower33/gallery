@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "audio": "node tools/tts/build-audio.mjs",
+    "audio:setup": "python tools/tts/setup.py"
   },
   "dependencies": {
     "katex": "^0.19.4",
@@ -18,10 +20,12 @@
   "devDependencies": {
     "@types/markdown-it": "^14.2.0",
     "@types/markdown-it-container": "^4.0.1",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "@webgpu/types": "^0.1.74",
+    "jsdom": "^31.3.0",
     "markdown-it": "^15.2.2",
     "markdown-it-cjk-friendly": "^3.0.0",
     "markdown-it-container": "^4.0.0",

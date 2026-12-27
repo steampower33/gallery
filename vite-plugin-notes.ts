@@ -6,6 +6,7 @@
 //   $a^2$, $$ ... $$                      수식 (KaTeX)
 //   ::: step <id> <제목>  ...  :::        단계 구역. 읽는 동안 scene 이 steps[id] 상태가 된다
 //   ::: note | tip | warn | lead | try    상자 (try 는 글 속 버튼 줄)
+//   ::: silent  ...  :::                  읽어주기가 건너뛰는 구역 (참고 자료 목록처럼 소리로 듣기 어려운 것)
 //   [[라벨|key=값, key=값]]               누르면 파라미터를 바꾸는 버튼
 // 줄 안에서는 HTML 도 그대로 쓸 수 있다.
 
@@ -69,7 +70,7 @@ md.use(container, 'step', {
     return `<section data-step="${md.utils.escapeHtml(id)}"${titleAttr}>\n`
   },
 })
-for (const name of ['note', 'tip', 'warn', 'lead', 'try']) md.use(container, name)
+for (const name of ['note', 'tip', 'warn', 'lead', 'try', 'silent']) md.use(container, name)
 
 // [[라벨|key=값, key=값]] → <button data-set="key=값, key=값">라벨</button>
 md.inline.ruler.before('link', 'set_button', (state, silent) => {
@@ -100,12 +101,15 @@ md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
   return renderLink(tokens, idx, options, env, self)
 }
 
+/** Markdown 글을 HTML 조각으로. 오디오 생성 스크립트(tools/tts)도 같은 변환을 쓴다. */
+export const renderNotes = (markdown: string): string => md.render(markdown)
+
 export default function notes(): Plugin {
   return {
     name: 'gallery-notes',
     transform(code, id) {
       if (!id.endsWith('.md')) return null
-      return { code: `export default ${JSON.stringify(md.render(code))}`, map: null }
+      return { code: `export default ${JSON.stringify(renderNotes(code))}`, map: null }
     },
   }
 }

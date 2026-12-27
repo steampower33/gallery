@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, type MouseEvent, type ReactNode } from 'react'
 import { highlightNotes } from '../highlight'
 import Reader from './Reader'
+import type { AudioManifest } from '../works'
 
 /** 지금 읽고 있는 단계. */
 export interface StepInfo {
@@ -35,6 +36,8 @@ export default function Notes({
   onSet,
   onStep,
   onEnd,
+  title,
+  loadAudio,
   children,
 }: {
   html: string
@@ -46,6 +49,9 @@ export default function Notes({
   onStep: (step: StepInfo | null) => void
   /** 글을 끝까지 내렸을 때 (읽음 표시). */
   onEnd?: () => void
+  /** 장 제목과, 미리 만든 오디오가 있으면 그것을 불러오는 함수 (읽어주기용). */
+  title: string
+  loadAudio?: () => Promise<AudioManifest>
   /** 글 끝에 붙는 것 (이전/다음 장). */
   children?: ReactNode
 }) {
@@ -123,7 +129,7 @@ export default function Notes({
         <article dangerouslySetInnerHTML={{ __html: rendered }} />
         {children}
       </div>
-      <Reader bodyRef={bodyRef} html={rendered} hidden={hidden} />
+      <Reader bodyRef={bodyRef} html={rendered} hidden={hidden} title={title} loadAudio={loadAudio} />
     </>
   )
 }

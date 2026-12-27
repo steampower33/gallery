@@ -2,3 +2,7 @@ node_modules
 dist
 *.local
 .DS_Store
+
+# 읽어주기 오디오를 만드는 모델, 가상 환경, 문단 음성 캐시 (npm run audio:setup)
+.tts/
+tts-samples/

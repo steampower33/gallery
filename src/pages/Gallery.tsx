@@ -8,7 +8,7 @@ import type { SupportStatus } from '../gpu/device'
 import { useEmbed } from '../useEmbed'
 import { useWebGPUSupport } from '../useWebGPUSupport'
 import { useWorkParams } from '../useWorkParams'
-import { findChapter, isWritten, parts, written, type Chapter as ChapterInfo, type WrittenChapter } from '../works'
+import { audioOf, findChapter, isWritten, parts, written, type Chapter as ChapterInfo, type WrittenChapter } from '../works'
 import type { WorkModule } from '../works/types'
 
 // 양옆 패널의 폭 (CSS px). 구분선을 끌어서 바꾸고, 다음 방문 때도 유지한다. 넓은 화면에서만 쓴다.
@@ -215,7 +215,16 @@ function Chapter({
                 ✕
               </button>
             </header>
-            <Notes html={notes} hidden={notesHidden} values={values} onSet={set} onStep={setStep} onEnd={onRead}>
+            <Notes
+              html={notes}
+              hidden={notesHidden}
+              values={values}
+              onSet={set}
+              onStep={setStep}
+              onEnd={onRead}
+              title={chapter.title}
+              loadAudio={audioOf(chapter.id)}
+            >
               <nav className="chapter-nav">
                 {prev ? (
                   <Link to={`/works/${prev.id}`}>

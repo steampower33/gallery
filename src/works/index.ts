@@ -149,6 +149,29 @@ export const parts: readonly Part[] = [
   },
 ]
 
+/** 미리 만든 읽어주기 오디오의 정보 (src/works/<id>/audio.json, tools/tts/build-audio.mjs 가 만든다). */
+export interface AudioManifest {
+  /** gallery-audio 저장소 안의 파일 이름. */
+  file: string
+  voice: string
+  /** 전체 길이 (초). */
+  duration: number
+  /** 읽는 문단마다 [시작, 끝] 초. 순서는 reading.ts 의 readableBlocks 와 같다. */
+  blocks: [number, number][]
+}
+
+// 오디오 파일은 별도 저장소(gallery-audio)의 GitHub Pages 에서 온다: https://steampower33.github.io/gallery-audio/
+// 이 사이트와 같은 오리진이라 경로만 쓴다. 개발 서버에서는 vite.config.ts 가 옆 폴더(../gallery-audio)를 이 경로로 내준다.
+export const audioUrl = (file: string) => `/gallery-audio/${file}`
+
+// 오디오가 있는 장만 여기에 잡힌다. 있는지는 바로 알 수 있고, 내용은 들을 때 불러온다.
+const audioManifests = import.meta.glob<AudioManifest>('./*/audio.json', { import: 'default' })
+
+/** 그 장의 오디오 정보를 불러오는 함수. 오디오가 없으면 undefined. */
+export function audioOf(id: string): (() => Promise<AudioManifest>) | undefined {
+  return audioManifests[`./${id}/audio.json`]
+}
+
 export const isWritten = (c: Chapter): c is WrittenChapter => !!c.load
 
 /** 쓴 장들, 목차 순서대로. 이전/다음 장과 첫 화면에 쓴다. */

@@ -191,6 +191,8 @@ a.toc-item:hover, a.toc-item:focus-visible { background: var(--hover); outline: 
   font: inherit; font-size: 0.9rem; color: var(--fg); cursor: pointer; background: none; border: 0; border-radius: 999px; }
 .reader button:hover, .reader button:focus-visible { background: var(--hover); outline: none; }
 .reader-rate { font-variant-numeric: tabular-nums; color: var(--accent) !important; }
+.reader button:disabled { color: var(--muted); cursor: default; }
+.reader-note { align-self: center; padding: 0 10px 0 4px; color: var(--muted); font-size: 0.72rem; white-space: nowrap; }
 .notes-body .reading { background: rgba(106, 169, 255, 0.13); box-shadow: 0 0 0 6px rgba(106, 169, 255, 0.13);
   border-radius: 4px; }
 

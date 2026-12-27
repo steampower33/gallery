@@ -1,0 +1,6 @@
+{
+  "audioDir": "../gallery-audio",
+  "voice": "M1",
+  "speed": 1.05,
+  "steps": 8
+}
