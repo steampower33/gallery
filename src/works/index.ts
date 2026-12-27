@@ -23,6 +23,7 @@ import projectionThumbnail from './projection/thumbnail.svg'
 import quaternionsThumbnail from './quaternions/thumbnail.svg'
 import rasterizationThumbnail from './rasterization/thumbnail.svg'
 import rayIntersectionThumbnail from './ray-intersection/thumbnail.svg'
+import renderingEquationThumbnail from './rendering-equation/thumbnail.svg'
 import stencilThumbnail from './stencil/thumbnail.svg'
 import textureFilteringThumbnail from './texture-filtering/thumbnail.svg'
 import transformsThumbnail from './transforms/thumbnail.svg'
@@ -197,7 +198,13 @@ export const parts: readonly Part[] = [
         thumbnail: blinnPhongThumbnail,
         load: () => import('./blinn-phong'),
       },
-      todo('rendering-equation', '렌더링 방정식과 BRDF'),
+      {
+        id: 'rendering-equation',
+        title: '렌더링 방정식과 BRDF',
+        description: '한 점에서 나가는 빛은 반구에서 들어온 빛을 모두 더한 것이다. 그 식과 BRDF, 표본으로 어림하는 법',
+        thumbnail: renderingEquationThumbnail,
+        load: () => import('./rendering-equation'),
+      },
       todo('pbr', 'PBR: 미세면 모델'),
       todo('ibl', '이미지 기반 조명과 구면 조화'),
       todo('color-hdr', '선형 색 공간, HDR, 톤 매핑'),
