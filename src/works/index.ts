@@ -18,6 +18,7 @@ import projectionThumbnail from './projection/thumbnail.svg'
 import quaternionsThumbnail from './quaternions/thumbnail.svg'
 import rasterizationThumbnail from './rasterization/thumbnail.svg'
 import rayIntersectionThumbnail from './ray-intersection/thumbnail.svg'
+import stencilThumbnail from './stencil/thumbnail.svg'
 import transformsThumbnail from './transforms/thumbnail.svg'
 import tvStaticThumbnail from './tv-static/thumbnail.svg'
 import vectorsThumbnail from './vectors/thumbnail.svg'
@@ -131,7 +132,13 @@ export const parts: readonly Part[] = [
         thumbnail: blendingThumbnail,
         load: () => import('./blending'),
       },
-      todo('stencil', '스텐실 버퍼'),
+      {
+        id: 'stencil',
+        title: '스텐실 버퍼',
+        description: '픽셀마다 적어 둔 정수로 그릴 곳을 가린다: 가리개, 테두리, 겹친 횟수 세기',
+        thumbnail: stencilThumbnail,
+        load: () => import('./stencil'),
+      },
     ],
   },
   {
