@@ -109,7 +109,7 @@ export function frame(): void {
   const view = values.view
   const { buffers, triangles, count } = render()
   const testing = values.test === 1 || view >= 2
-  const [left, right] = fitTwoGrids(d, COLS, ROWS, d.compact ? 62 : 108, d.compact ? 14 : 20)
+  const [left, right] = fitTwoGrids(d, COLS, ROWS, d.compact ? 82 : 108, d.compact ? 14 : 20)
   const top = (d.compact ? 44 : 58) * d.dpr
   const row = (d.compact ? 14 : 22) * d.dpr
   const info = (n: number, s: string, color: Color = COLORS.text) => d.label(14 * d.dpr, top + n * row, s, color, 'l')
