@@ -14,6 +14,7 @@ import denoisingThumbnail from './denoising/thumbnail.svg'
 import lowDiscrepancyThumbnail from './low-discrepancy/thumbnail.svg'
 import mipmapsThumbnail from './mipmaps/thumbnail.svg'
 import normalMappingThumbnail from './normal-mapping/thumbnail.svg'
+import parallaxMappingThumbnail from './parallax-mapping/thumbnail.svg'
 import pathTracingThumbnail from './path-tracing/thumbnail.svg'
 import perspectiveCorrectThumbnail from './perspective-correct/thumbnail.svg'
 import projectionThumbnail from './projection/thumbnail.svg'
@@ -168,7 +169,13 @@ export const parts: readonly Part[] = [
         thumbnail: normalMappingThumbnail,
         load: () => import('./normal-mapping'),
       },
-      todo('parallax-mapping', '시차 매핑'),
+      {
+        id: 'parallax-mapping',
+        title: '시차 매핑',
+        description: '높이 맵을 따라 텍스처 좌표를 밀어서, 평평한 면에 깊이와 가림을 만든다',
+        thumbnail: parallaxMappingThumbnail,
+        load: () => import('./parallax-mapping'),
+      },
       todo('environment-mapping', '큐브맵과 환경 매핑'),
     ],
   },
