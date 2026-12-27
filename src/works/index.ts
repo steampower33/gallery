@@ -10,6 +10,7 @@ import bvhThumbnail from './bvh/thumbnail.svg'
 import environmentMappingThumbnail from './environment-mapping/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
+import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
 import clippingCullingThumbnail from './clipping-culling/thumbnail.svg'
 import colorHdrThumbnail from './color-hdr/thumbnail.svg'
 import coordinateSpacesThumbnail from './coordinate-spaces/thumbnail.svg'
@@ -242,7 +243,13 @@ export const parts: readonly Part[] = [
         thumbnail: shadowMappingThumbnail,
         load: () => import('./shadow-mapping'),
       },
-      todo('cascaded-shadows', 'CSM과 VSM'),
+      {
+        id: 'cascaded-shadows',
+        title: 'CSM과 VSM',
+        description: '넓은 장면의 그림자를 거리마다 다른 섀도 맵으로 나누는 법, 섀도 맵을 흐리게 걸러 쓰는 법',
+        thumbnail: cascadedShadowsThumbnail,
+        load: () => import('./cascaded-shadows'),
+      },
       todo('ambient-occlusion', '앰비언트 오클루전'),
       todo('ssr', '스크린 공간 반사'),
       todo('light-probes', '라이트 프로브와 라이트맵'),
