@@ -12,6 +12,7 @@ import lowDiscrepancyThumbnail from './low-discrepancy/thumbnail.svg'
 import pathTracingThumbnail from './path-tracing/thumbnail.svg'
 import projectionThumbnail from './projection/thumbnail.svg'
 import quaternionsThumbnail from './quaternions/thumbnail.svg'
+import rasterizationThumbnail from './rasterization/thumbnail.svg'
 import rayIntersectionThumbnail from './ray-intersection/thumbnail.svg'
 import transformsThumbnail from './transforms/thumbnail.svg'
 import tvStaticThumbnail from './tv-static/thumbnail.svg'
@@ -91,7 +92,13 @@ export const parts: readonly Part[] = [
   {
     title: '래스터화 파이프라인',
     chapters: [
-      todo('rasterization', '삼각형 래스터화'),
+      {
+        id: 'rasterization',
+        title: '삼각형 래스터화',
+        description: '삼각형이 어느 픽셀을 덮는지 가리는 법: 변 함수, 채우기 규칙, 계단과 MSAA',
+        thumbnail: rasterizationThumbnail,
+        load: () => import('./rasterization'),
+      },
       todo('depth-buffer', '깊이 버퍼와 깊이 테스트'),
       todo('perspective-correct', '원근 보정 보간'),
       todo('clipping-culling', '클리핑과 백페이스 컬링'),
