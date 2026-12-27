@@ -2,6 +2,7 @@
 // 여기에는 목차에 필요한 정보만 두고, 장의 코드와 글은 load() 로 열 때 불러온다 (장이 늘어도 첫 로딩이 그대로).
 // load 가 없는 장은 아직 쓰지 않은 "예정" 장이다. 목차에 자리만 잡아 둔다.
 
+import blinnPhongThumbnail from './blinn-phong/thumbnail.svg'
 import type { WorkModule } from './types'
 import barycentricThumbnail from './barycentric/thumbnail.svg'
 import blendingThumbnail from './blending/thumbnail.svg'
@@ -189,7 +190,13 @@ export const parts: readonly Part[] = [
   {
     title: '셰이딩과 조명',
     chapters: [
-      todo('blinn-phong', 'Lambert, Phong, Blinn-Phong'),
+      {
+        id: 'blinn-phong',
+        title: 'Lambert, Phong, Blinn-Phong',
+        description: '주변광, 확산, 반사광 세 항으로 표면의 밝기를 계산하는 고전 조명 모델',
+        thumbnail: blinnPhongThumbnail,
+        load: () => import('./blinn-phong'),
+      },
       todo('rendering-equation', '렌더링 방정식과 BRDF'),
       todo('pbr', 'PBR: 미세면 모델'),
       todo('ibl', '이미지 기반 조명과 구면 조화'),
