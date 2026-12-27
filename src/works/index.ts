@@ -5,6 +5,7 @@
 import type { WorkModule } from './types'
 import bvhThumbnail from './bvh/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
+import denoisingThumbnail from './denoising/thumbnail.svg'
 import lowDiscrepancyThumbnail from './low-discrepancy/thumbnail.svg'
 import pathTracingThumbnail from './path-tracing/thumbnail.svg'
 import rayIntersectionThumbnail from './ray-intersection/thumbnail.svg'
@@ -124,7 +125,13 @@ export const parts: readonly Part[] = [
         thumbnail: lowDiscrepancyThumbnail,
         load: () => import('./low-discrepancy'),
       },
-      todo('denoising', '디노이징과 시간적 누적'),
+      {
+        id: 'denoising',
+        title: '디노이징과 시간적 누적',
+        description: '픽셀당 경로 하나짜리 그림을 시간과 공간에서 평균 내기',
+        thumbnail: denoisingThumbnail,
+        load: () => import('./denoising'),
+      },
     ],
   },
   {
