@@ -2,6 +2,7 @@
 // 여기에는 목차에 필요한 정보만 두고, 장의 코드와 글은 load() 로 열 때 불러온다 (장이 늘어도 첫 로딩이 그대로).
 // load 가 없는 장은 아직 쓰지 않은 "예정" 장이다. 목차에 자리만 잡아 둔다.
 
+import ambientOcclusionThumbnail from './ambient-occlusion/thumbnail.svg'
 import blinnPhongThumbnail from './blinn-phong/thumbnail.svg'
 import type { WorkModule } from './types'
 import barycentricThumbnail from './barycentric/thumbnail.svg'
@@ -250,7 +251,13 @@ export const parts: readonly Part[] = [
         thumbnail: cascadedShadowsThumbnail,
         load: () => import('./cascaded-shadows'),
       },
-      todo('ambient-occlusion', '앰비언트 오클루전'),
+      {
+        id: 'ambient-occlusion',
+        title: '앰비언트 오클루전',
+        description: '구석과 틈은 하늘이 가려져서 어둡다. 그것을 화면에 보이는 깊이만으로 어림하는 법',
+        thumbnail: ambientOcclusionThumbnail,
+        load: () => import('./ambient-occlusion'),
+      },
       todo('ssr', '스크린 공간 반사'),
       todo('light-probes', '라이트 프로브와 라이트맵'),
     ],
