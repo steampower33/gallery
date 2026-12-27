@@ -33,6 +33,7 @@ export default function Notes({
   values,
   onSet,
   onStep,
+  onEnd,
   children,
 }: {
   html: string
@@ -42,6 +43,8 @@ export default function Notes({
   onSet: (patch: Record<string, number>) => void
   /** 읽는 단계가 바뀔 때. 단계가 없는 글이면 null 로 한 번 불린다. 참조가 바뀌지 않는 함수여야 한다. */
   onStep: (step: StepInfo | null) => void
+  /** 글을 끝까지 내렸을 때 (읽음 표시). */
+  onEnd?: () => void
   /** 글 끝에 붙는 것 (이전/다음 장). */
   children?: ReactNode
 }) {
@@ -49,6 +52,8 @@ export default function Notes({
   // 코드 블록에 색을 입힌 HTML.
   const rendered = useMemo(() => highlightNotes(html), [html])
   const savedScroll = useRef(0)
+  const onEndRef = useRef(onEnd)
+  onEndRef.current = onEnd
 
   // 스크롤 위치 → 읽는 단계.
   useEffect(() => {
@@ -62,6 +67,7 @@ export default function Notes({
     const update = () => {
       raf = 0
       savedScroll.current = body.scrollTop
+      if (body.scrollTop + body.clientHeight >= body.scrollHeight - 48) onEndRef.current?.()
       const line = body.getBoundingClientRect().top + body.clientHeight * READ_LINE
       let found = sections[0] ?? null
       for (const s of sections) if (s.getBoundingClientRect().top <= line) found = s

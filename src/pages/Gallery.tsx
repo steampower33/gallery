@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import { Link, NavLink, useParams, useSearchParams } from 'react-router'
 import Divider from '../components/Divider'
 import GpuCanvas from '../components/GpuCanvas'
@@ -8,8 +8,8 @@ import type { SupportStatus } from '../gpu/device'
 import { useEmbed } from '../useEmbed'
 import { useWebGPUSupport } from '../useWebGPUSupport'
 import { useWorkParams } from '../useWorkParams'
-import { findWork, works } from '../works'
-import type { Work } from '../works/types'
+import { findChapter, isWritten, parts, written, type Chapter as ChapterInfo, type WrittenChapter } from '../works'
+import type { WorkModule } from '../works/types'
 
 // 양옆 패널의 폭 (CSS px). 구분선을 끌어서 바꾸고, 다음 방문 때도 유지한다. 넓은 화면에서만 쓴다.
 const SIDEBAR = { key: 'gallery.sidebarWidth', min: 180, max: 520, initial: 280 }
@@ -54,6 +54,51 @@ function useMediaQuery(query: string): boolean {
   )
 }
 
+/** 장의 코드와 글을 불러온다. 불러오는 동안은 null. */
+function useChapterModule(chapter: WrittenChapter | undefined) {
+  const [state, setState] = useState<{ id: string; module?: WorkModule; error?: string } | null>(null)
+  useEffect(() => {
+    if (!chapter) return
+    let alive = true
+    chapter.load().then(
+      (module) => alive && setState({ id: chapter.id, module }),
+      (e: unknown) => alive && setState({ id: chapter.id, error: e instanceof Error ? e.message : String(e) }),
+    )
+    return () => {
+      alive = false
+    }
+  }, [chapter])
+  return state && state.id === chapter?.id ? state : null
+}
+
+const READ_KEY = 'gallery.read'
+
+/** 끝까지 읽은 장의 id 들. localStorage 에 남긴다. */
+function useReadChapters() {
+  const [read, setRead] = useState<ReadonlySet<string>>(() => {
+    try {
+      const saved: unknown = JSON.parse(localStorage.getItem(READ_KEY) ?? '[]')
+      if (Array.isArray(saved)) return new Set(saved.filter((x): x is string => typeof x === 'string'))
+    } catch {
+      // 못 읽으면 빈 목록.
+    }
+    return new Set<string>()
+  })
+  const markRead = useCallback((id: string) => {
+    setRead((prev) => {
+      if (prev.has(id)) return prev
+      const next = new Set(prev).add(id)
+      try {
+        localStorage.setItem(READ_KEY, JSON.stringify([...next]))
+      } catch {
+        // 저장 실패는 무시.
+      }
+      return next
+    })
+  }, [])
+  return [read, markRead] as const
+}
+
 /** scene 자리에 들어갈 것: 캔버스, 또는 WebGPU 를 못 쓸 때의 안내. */
 function Scene({
   work,
@@ -62,18 +107,18 @@ function Scene({
   showParams,
   collapsed,
 }: {
-  work: Work
+  work: WorkModule
   support: SupportStatus | 'checking'
   stepId: string | null
   showParams: boolean
   collapsed: boolean
 }) {
-  const { values, set, reset } = useWorkParams(work.module, stepId)
+  const { values, set, reset } = useWorkParams(work, stepId)
   if (support === 'checking') return null
   if (support !== 'supported') return <Unsupported status={support} />
   return (
     <GpuCanvas
-      work={work.module}
+      work={work}
       values={values}
       onChange={(key, value) => set({ [key]: value })}
       onReset={reset}
@@ -88,29 +133,33 @@ function Scene({
  * 예제가 바뀌면 key 로 통째로 새로 만든다 (캔버스, 파라미터 값, 글의 스크롤 위치).
  */
 function Chapter({
+  chapter,
   work,
   support,
   narrow,
   notesHidden,
   onNotesHidden,
   onDragChange,
+  onRead,
 }: {
-  work: Work
+  chapter: WrittenChapter
+  work: WorkModule
   support: SupportStatus | 'checking'
   narrow: boolean
   notesHidden: boolean
   onNotesHidden: (hidden: boolean) => void
   onDragChange: (dragging: boolean) => void
+  onRead: () => void
 }) {
   const [notesWidth, setNotesWidth] = useStoredWidth(NOTES)
   const [step, setStep] = useState<StepInfo | null>(null)
-  const { values, set, reset } = useWorkParams(work.module, step?.id ?? null)
-  const notes = work.module.notes
+  const { values, set, reset } = useWorkParams(work, step?.id ?? null)
+  const notes = work.notes
   const reading = !!notes && !notesHidden
 
-  const index = works.indexOf(work)
-  const prev = works[index - 1]
-  const next = works[index + 1]
+  const index = written.indexOf(chapter)
+  const prev = written[index - 1]
+  const next = written[index + 1]
 
   let scene
   if (support === 'checking') scene = null
@@ -118,7 +167,7 @@ function Chapter({
   else
     scene = (
       <GpuCanvas
-        work={work.module}
+        work={work}
         values={values}
         onChange={(key, value) => set({ [key]: value })}
         onReset={reset}
@@ -161,17 +210,17 @@ function Chapter({
           )}
           <aside className="notes" hidden={notesHidden} style={{ width: notesWidth }}>
             <header className="notes-header">
-              <h2>{work.module.meta.title}</h2>
+              <h2>{chapter.title}</h2>
               <button type="button" aria-label="설명 닫기" onClick={() => onNotesHidden(true)}>
                 ✕
               </button>
             </header>
-            <Notes html={notes} hidden={notesHidden} values={values} onSet={set} onStep={setStep}>
+            <Notes html={notes} hidden={notesHidden} values={values} onSet={set} onStep={setStep} onEnd={onRead}>
               <nav className="chapter-nav">
                 {prev ? (
                   <Link to={`/works/${prev.id}`}>
                     <span>← 이전</span>
-                    {prev.module.meta.title}
+                    {prev.title}
                   </Link>
                 ) : (
                   <span />
@@ -179,7 +228,7 @@ function Chapter({
                 {next && (
                   <Link to={`/works/${next.id}`} className="next">
                     <span>다음 →</span>
-                    {next.module.meta.title}
+                    {next.title}
                   </Link>
                 )}
               </nav>
@@ -203,12 +252,15 @@ export default function Gallery() {
   const embed = useEmbed()
   const support = useWebGPUSupport()
   const narrow = useMediaQuery(NARROW)
-  const work = id ? findWork(id) : undefined
+  const chapter = id ? findChapter(id) : undefined
+  const loaded = useChapterModule(chapter)
+  const work = loaded?.module
+  const [read, markRead] = useReadChapters()
 
   const [sidebarWidth, setSidebarWidth] = useStoredWidth(SIDEBAR)
   const [dragging, setDragging] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [preview, setPreview] = useState<{ work: Work; top: number } | null>(null)
+  const [preview, setPreview] = useState<{ src: string; top: number } | null>(null)
 
   const notesHidden = search.get('notes') === '0'
   const setNotesHidden = (hidden: boolean) => setSearch(hidden ? { notes: '0' } : {}, { replace: true })
@@ -223,7 +275,10 @@ export default function Gallery() {
     return () => window.removeEventListener('keydown', onKey)
   }, [menuOpen])
 
-  const missing = <div className="notice">예제를 찾을 수 없습니다: {id}</div>
+  // scene 자리에 대신 보여 줄 것: 없는 장, 불러오기 실패. 불러오는 중이면 비워 둔다.
+  let fallback = null
+  if (!chapter) fallback = <div className="notice">장을 찾을 수 없습니다: {id}</div>
+  else if (loaded?.error) fallback = <div className="notice">장을 불러오지 못했습니다: {loaded.error}</div>
 
   // 블로그 iframe 임베드: 목차와 글 없이 scene 만.
   //   ?controls=1  슬라이더를 보여 준다
@@ -231,9 +286,9 @@ export default function Gallery() {
   if (embed) {
     return (
       <div className="embed">
-        {work ? (
+        {chapter && work ? (
           <Scene
-            key={work.id}
+            key={chapter.id}
             work={work}
             support={support}
             stepId={search.get('step')}
@@ -241,23 +296,23 @@ export default function Gallery() {
             collapsed={narrow}
           />
         ) : (
-          missing
+          fallback
         )}
       </div>
     )
   }
 
-  const showPreview = (w: Work, el: HTMLElement) => {
-    // 지금 보고 있는 예제는 미리보기가 필요 없다.
-    if (w.id === work?.id) return setPreview(null)
+  const showPreview = (c: ChapterInfo, el: HTMLElement) => {
+    // 지금 보고 있는 장은 미리보기가 필요 없다.
+    if (c.id === chapter?.id || !c.thumbnail) return setPreview(null)
     const top = Math.max(
       PREVIEW_GAP,
       Math.min(el.getBoundingClientRect().top, window.innerHeight - PREVIEW_HEIGHT - PREVIEW_GAP),
     )
-    setPreview({ work: w, top })
+    setPreview({ src: c.thumbnail, top })
   }
 
-  const hasNotes = !!work?.module.notes
+  const hasNotes = !!work?.notes
   const layoutClass = ['layout', dragging && 'dragging', menuOpen && 'menu-open'].filter(Boolean).join(' ')
 
   return (
@@ -268,23 +323,51 @@ export default function Gallery() {
           <a href="https://steampower33.github.io/">← 블로그</a>
         </header>
         <nav className="toc" onMouseLeave={() => setPreview(null)}>
-          {works.map((w) => (
-            <NavLink
-              key={w.id}
-              to={`/works/${w.id}`}
-              className={({ isActive }) => (isActive ? 'toc-item active' : 'toc-item')}
-              onMouseEnter={(e) => showPreview(w, e.currentTarget)}
-              onFocus={(e) => showPreview(w, e.currentTarget)}
-              onBlur={() => setPreview(null)}
-              onClick={() => {
-                setPreview(null)
-                setMenuOpen(false)
-              }}
-            >
-              <span className="toc-title">{w.module.meta.title}</span>
-              <span className="toc-desc">{w.module.meta.description}</span>
-            </NavLink>
-          ))}
+          {parts.map((part) => {
+            const done = part.chapters.filter(isWritten).length
+            return (
+              // 쓴 장이 있는 부만 펼쳐 둔다.
+              <details key={part.title} className="toc-part" open={done > 0}>
+                <summary>
+                  <span>{part.title}</span>
+                  <span className="toc-count">
+                    {done} / {part.chapters.length}
+                  </span>
+                </summary>
+                {part.chapters.map((c) =>
+                  isWritten(c) ? (
+                    <NavLink
+                      key={c.id}
+                      to={`/works/${c.id}`}
+                      className={({ isActive }) => (isActive ? 'toc-item active' : 'toc-item')}
+                      onMouseEnter={(e) => showPreview(c, e.currentTarget)}
+                      onFocus={(e) => showPreview(c, e.currentTarget)}
+                      onBlur={() => setPreview(null)}
+                      onClick={() => {
+                        setPreview(null)
+                        setMenuOpen(false)
+                      }}
+                    >
+                      <span className="toc-title">
+                        {c.title}
+                        {c.draft && <span className="toc-badge">작성 중</span>}
+                        {read.has(c.id) && (
+                          <span className="toc-read" aria-label="읽음">
+                            ✓
+                          </span>
+                        )}
+                      </span>
+                      {c.description && <span className="toc-desc">{c.description}</span>}
+                    </NavLink>
+                  ) : (
+                    <span key={c.id} className="toc-item planned">
+                      {c.title}
+                    </span>
+                  ),
+                )}
+              </details>
+            )
+          })}
         </nav>
       </aside>
       {menuOpen && <div className="backdrop" onClick={() => setMenuOpen(false)} />}
@@ -311,26 +394,28 @@ export default function Gallery() {
           <button type="button" aria-label="목차 열기" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
             ☰
           </button>
-          <h1>{work?.module.meta.title ?? 'Gallery'}</h1>
+          <h1>{chapter?.title ?? 'Gallery'}</h1>
           {hasNotes && (
             <button type="button" onClick={() => setNotesHidden(!notesHidden)}>
               {notesHidden ? '글 보기' : '크게 보기'}
             </button>
           )}
         </header>
-        {work ? (
+        {chapter && work ? (
           <Chapter
-            key={work.id}
+            key={chapter.id}
+            chapter={chapter}
             work={work}
             support={support}
             narrow={narrow}
             notesHidden={notesHidden}
             onNotesHidden={setNotesHidden}
             onDragChange={setDragging}
+            onRead={() => markRead(chapter.id)}
           />
         ) : (
           <div className="main scene-only">
-            <main className="stage">{missing}</main>
+            <main className="stage">{fallback}</main>
           </div>
         )}
       </div>
@@ -338,7 +423,7 @@ export default function Gallery() {
       {preview && !narrow && (
         <img
           className="preview"
-          src={preview.work.module.meta.thumbnail}
+          src={preview.src}
           alt=""
           style={{ left: sidebarWidth + PREVIEW_GAP, top: preview.top }}
         />

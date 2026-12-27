@@ -34,15 +34,28 @@ html, body { overflow: hidden; }
 .sidebar-header a { color: var(--muted); font-size: 0.85rem; text-decoration: none; white-space: nowrap; }
 .sidebar-header a:hover { color: var(--fg); }
 
-/* 예제가 많아지면 목차 안에서만 스크롤한다. */
-.toc { flex: 1; min-height: 0; overflow-y: auto; padding: 8px; }
-.toc-item { display: block; padding: 10px 12px; border-radius: 6px; text-decoration: none;
+/* 목차: 부(접히는 묶음) 아래에 장. 목차 안에서만 스크롤한다. */
+.toc { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px; }
+.toc-part { margin-bottom: 2px; }
+.toc-part summary { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 6px; cursor: pointer;
+  user-select: none; list-style: none; font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+.toc-part summary::-webkit-details-marker { display: none; }
+.toc-part summary::before { content: '▸'; flex: none; width: 10px; font-size: 0.7rem; transition: transform 0.15s; }
+.toc-part[open] summary::before { transform: rotate(90deg); }
+.toc-part summary:hover, .toc-part summary:focus-visible { background: var(--hover); color: var(--fg); outline: none; }
+.toc-part summary span:first-of-type { flex: 1; min-width: 0; }
+.toc-count { flex: none; font-weight: 400; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.toc-item { display: block; margin-left: 10px; padding: 8px 12px; border-radius: 6px; text-decoration: none;
   border-left: 2px solid transparent; }
-.toc-item:hover, .toc-item:focus-visible { background: var(--hover); outline: none; }
+a.toc-item:hover, a.toc-item:focus-visible { background: var(--hover); outline: none; }
 .toc-item.active { background: var(--hover); border-left-color: var(--accent); }
-.toc-title { display: block; font-size: 0.95rem; }
+.toc-title { display: flex; align-items: center; gap: 6px; font-size: 0.95rem; }
 .toc-desc { display: block; margin-top: 2px; color: var(--muted); font-size: 0.8rem;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 아직 쓰지 않은 장: 자리만 잡아 둔다. */
+.toc-item.planned { padding: 5px 12px; color: #666; font-size: 0.85rem; }
+.toc-badge { flex: none; padding: 1px 6px; font-size: 0.7rem; color: #ffc857; border: 1px solid rgba(255, 200, 87, 0.4); border-radius: 999px; }
+.toc-read { flex: none; margin-left: auto; color: #5fd3a2; font-size: 0.8rem; }
 
 .divider { flex: none; width: 5px; cursor: col-resize; background: var(--border); touch-action: none; }
 .divider:hover, .divider:focus-visible, .divider.active { background: var(--accent); outline: none; }
@@ -191,7 +204,8 @@ html, body { overflow: hidden; }
     transform: translateX(-100%); transition: transform 0.2s ease; }
   .menu-open .sidebar { transform: none; box-shadow: 0 0 40px rgba(0, 0, 0, 0.6); }
   .backdrop { display: block; position: fixed; z-index: 20; inset: 0; background: rgba(0, 0, 0, 0.5); }
-  .toc-item { padding: 12px; }
+  .toc-part summary { padding: 12px 10px; }
+  a.toc-item { padding: 11px 12px; }
 
   .topbar { display: flex; align-items: center; gap: 4px; flex: none; padding: 4px 6px;
     background: var(--card); border-bottom: 1px solid var(--border); }

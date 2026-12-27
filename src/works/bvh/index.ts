@@ -4,19 +4,12 @@
 //   trace.wgsl 프래그먼트 셰이더에서 BVH 탐색
 // 설명 글: notes.html
 
-import type { GpuContext, ParamDef, WorkMeta } from '../types'
-import thumbnail from './thumbnail.svg'
+import type { GpuContext, ParamDef } from '../types'
 import shaderCode from './trace.wgsl?raw'
 import builderCode from './bvh.ts?raw'
 import notesHtml from './notes.html?raw'
 import { buildBvh } from './bvh'
 import { buildScene } from './scene'
-
-export const meta: WorkMeta = {
-  title: 'BVH',
-  description: '경계 상자 트리로 광선-삼각형 교차를 빠르게 찾기',
-  thumbnail,
-}
 
 const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 export const notes = notesHtml

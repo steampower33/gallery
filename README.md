@@ -29,20 +29,27 @@ src/
   pages/Gallery.tsx    화면 배치 (목차, scene, 글), 임베드
   components/Notes.tsx 글 본문: 읽는 단계 추적, 글 속 버튼
   useWorkParams.ts     파라미터 값 (슬라이더, 글 속 버튼, 단계가 모두 여기를 거친다)
-  works/types.ts       예제 인터페이스 (WorkModule, WorkMeta, Work)
-  works/index.ts       예제 목록 등록
-  works/<id>/          예제 하나 = 폴더 하나
+  works/types.ts       예제 인터페이스 (WorkModule)
+  works/index.ts       목차: 부(part)와 장(chapter). 제목, 설명, 썸네일, 불러오는 함수
+  works/<id>/          장 하나 = 폴더 하나
 ```
 
-## 새 예제 추가
+## 목차
 
-1. `src/works/<id>/index.ts`를 만든다. `<id>`는 URL에 쓰이므로 영문 소문자와 `-`로 짓는다.
+`src/works/index.ts`의 `parts`가 책의 목차다. 부 아래에 장이 있고, 다룰 개념은 전부 미리 올려 두었다.
+
+- `load`가 없는 장은 **예정** 장이다. 목차에 흐리게 자리만 잡고 열 수는 없다.
+- `load`가 있으면 쓴 장이다. `draft: true`를 붙이면 "작성 중" 표시가 붙는다.
+- 장의 코드와 글은 `load()`로 열 때 불러온다. 장이 늘어나도 첫 로딩 크기는 그대로다.
+- 글을 끝까지 내린 장은 목차에 ✓가 붙는다 (브라우저 localStorage에 저장).
+- 부 제목 옆의 `1 / 6`은 쓴 장 수 / 전체 장 수다.
+
+## 새 장 추가
+
+1. `src/works/<id>/index.ts`를 만든다. `<id>`는 URL에 쓰이므로 목차에 이미 적힌 id를 그대로 쓴다 (새 개념이면 영문 소문자와 `-`로 짓는다).
 
    ```ts
-   import type { GpuContext, WorkMeta } from '../types'
-   import thumbnail from './thumbnail.png'
-
-   export const meta: WorkMeta = { title: '제목', description: '설명', thumbnail }
+   import type { GpuContext } from '../types'
 
    export async function init(canvas: HTMLCanvasElement, device: GPUDevice, gpu: GpuContext) {
      // 버퍼, 텍스처, 파이프라인 생성
@@ -98,15 +105,21 @@ src/
    - 단계가 바뀌면 파라미터가 "기본값 + 그 단계의 값"으로 돌아간다. 슬라이더나 버튼으로 바꾼 값은 그 단계에 머무는 동안만 유지된다.
    - `section` 밖의 글(참고 자료 등)은 직전 단계의 상태를 그대로 둔다. 그래서 마지막 단계는 보통 기본 상태(`{}`)로 둔다.
 
-2. `src/works/index.ts`에 등록한다. 인터페이스가 맞지 않으면 타입 에러가 난다.
+2. `src/works/index.ts`의 `parts`에서 그 장의 `todo(...)`를 실제 항목으로 바꾼다. `load`가 돌려주는 모듈이 인터페이스와 맞지 않으면 타입 에러가 난다.
 
    ```ts
-   import * as myWork from './my-work'
-   export const works: readonly Work[] = [
-     { id: 'tv-static', module: tvStatic },
-     { id: 'my-work', module: myWork },
-   ]
+   import myWorkThumbnail from './my-work/thumbnail.svg'
+
+   {
+     id: 'my-work',
+     title: '제목',
+     description: '목차에 보이는 한 줄 설명',
+     thumbnail: myWorkThumbnail, // 선택. 목차에 올렸을 때 뜨는 미리보기
+     load: () => import('./my-work'),
+   },
    ```
+
+   썸네일만 여기서 바로 import 하고, 나머지는 `load()`가 불릴 때 따로 받아 온다.
 
 ### 예제 실행 규칙
 

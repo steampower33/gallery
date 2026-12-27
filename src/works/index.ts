@@ -1,15 +1,159 @@
-// 예제 목록. 새 예제를 만들면 여기에 import 하고 배열에 추가한다.
-// id 는 URL(#/works/<id>)에 쓰이므로 폴더 이름과 같게 둔다.
+// 책의 목차. 부(part) 아래에 장(chapter)이 있고, 장 하나가 예제 폴더 하나(src/works/<id>/)다.
+// 여기에는 목차에 필요한 정보만 두고, 장의 코드와 글은 load() 로 열 때 불러온다 (장이 늘어도 첫 로딩이 그대로).
+// load 가 없는 장은 아직 쓰지 않은 "예정" 장이다. 목차에 자리만 잡아 둔다.
 
-import type { Work } from './types'
-import * as tvStatic from './tv-static'
-import * as bvh from './bvh'
+import type { WorkModule } from './types'
+import bvhThumbnail from './bvh/thumbnail.svg'
+import tvStaticThumbnail from './tv-static/thumbnail.svg'
 
-export const works: readonly Work[] = [
-  { id: 'tv-static', module: tvStatic },
-  { id: 'bvh', module: bvh },
+export interface Chapter {
+  /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
+  id: string
+  title: string
+  /** 목차에서 제목 아래에 보이는 한 줄. */
+  description?: string
+  /** 목차에 올렸을 때 뜨는 미리보기 이미지. */
+  thumbnail?: string
+  /** 장을 불러온다. 없으면 예정 장. */
+  load?: () => Promise<WorkModule>
+  /** 쓰는 중인 장. 열 수는 있고 목차에 "작성 중"으로 표시된다. */
+  draft?: boolean
+}
+export type WrittenChapter = Chapter & { load: () => Promise<WorkModule> }
+
+export interface Part {
+  title: string
+  chapters: readonly Chapter[]
+}
+
+/** 예정 장. */
+const todo = (id: string, title: string): Chapter => ({ id, title })
+
+export const parts: readonly Part[] = [
+  {
+    title: '수학 기초',
+    chapters: [
+      todo('vectors', '벡터, 내적, 외적'),
+      todo('transforms', '행렬 변환과 동차 좌표'),
+      todo('coordinate-spaces', '좌표계 변환: Model에서 Screen까지'),
+      todo('projection', '원근 투영과 직교 투영, 깊이 정밀도'),
+      todo('quaternions', '쿼터니언과 회전 보간'),
+      todo('barycentric', '무게중심 좌표'),
+    ],
+  },
+  {
+    title: '래스터화 파이프라인',
+    chapters: [
+      todo('rasterization', '삼각형 래스터화'),
+      todo('depth-buffer', '깊이 버퍼와 깊이 테스트'),
+      todo('perspective-correct', '원근 보정 보간'),
+      todo('clipping-culling', '클리핑과 백페이스 컬링'),
+      todo('blending', '블렌딩과 투명도 정렬'),
+      todo('stencil', '스텐실 버퍼'),
+    ],
+  },
+  {
+    title: '텍스처링',
+    chapters: [
+      todo('texture-filtering', 'UV 매핑과 텍스처 필터링'),
+      todo('mipmaps', '밉맵과 비등방성 필터링'),
+      todo('normal-mapping', '노멀 매핑과 탄젠트 공간'),
+      todo('parallax-mapping', '시차 매핑'),
+      todo('environment-mapping', '큐브맵과 환경 매핑'),
+    ],
+  },
+  {
+    title: '셰이딩과 조명',
+    chapters: [
+      todo('blinn-phong', 'Lambert, Phong, Blinn-Phong'),
+      todo('rendering-equation', '렌더링 방정식과 BRDF'),
+      todo('pbr', 'PBR: 미세면 모델'),
+      todo('ibl', '이미지 기반 조명과 구면 조화'),
+      todo('color-hdr', '선형 색 공간, HDR, 톤 매핑'),
+    ],
+  },
+  {
+    title: '그림자와 전역 조명',
+    chapters: [
+      todo('shadow-mapping', '섀도 매핑과 PCF'),
+      todo('cascaded-shadows', 'CSM과 VSM'),
+      todo('ambient-occlusion', '앰비언트 오클루전'),
+      todo('ssr', '스크린 공간 반사'),
+      todo('light-probes', '라이트 프로브와 라이트맵'),
+    ],
+  },
+  {
+    title: '레이 트레이싱',
+    chapters: [
+      todo('ray-intersection', '광선과 도형의 교차'),
+      {
+        id: 'bvh',
+        title: 'BVH',
+        description: '경계 상자 트리로 광선-삼각형 교차를 빠르게 찾기',
+        thumbnail: bvhThumbnail,
+        load: () => import('./bvh'),
+      },
+      todo('path-tracing', '패스 트레이싱과 몬테카를로 적분'),
+      todo('importance-sampling', '중요도 샘플링과 MIS'),
+      todo('low-discrepancy', '저불일치 수열과 블루 노이즈'),
+      todo('denoising', '디노이징과 시간적 누적'),
+    ],
+  },
+  {
+    title: '렌더링 구조',
+    chapters: [
+      todo('deferred', '포워드와 디퍼드 렌더링'),
+      todo('clustered-lighting', 'Forward+와 클러스터드 라이팅'),
+      todo('culling', '프러스텀 컬링과 오클루전 컬링'),
+      todo('instancing-lod', '인스턴싱과 LOD'),
+      todo('gpu-driven', '컴퓨트 셰이더와 GPU 드리븐 렌더링'),
+    ],
+  },
+  {
+    title: '안티에일리어싱과 후처리',
+    chapters: [
+      todo('sampling-theory', '샘플링 이론과 에일리어싱'),
+      todo('antialiasing', 'MSAA, FXAA, TAA'),
+      todo('bloom', '블룸'),
+      todo('depth-of-field', '피사계 심도와 모션 블러'),
+      todo('blur', '가우시안 블러와 분리 가능한 필터'),
+    ],
+  },
+  {
+    title: '절차적 생성과 기하',
+    chapters: [
+      {
+        id: 'tv-static',
+        title: 'TV Static',
+        description: '신호 없는 채널의 아날로그 TV 지지직 화면',
+        thumbnail: tvStaticThumbnail,
+        load: () => import('./tv-static'),
+      },
+      todo('noise', '노이즈: value, Perlin, simplex, Worley, fBm'),
+      todo('sdf-raymarching', 'SDF와 레이 마칭'),
+      todo('curves', '베지어, B-스플라인, 서브디비전'),
+      todo('marching-cubes', '마칭 큐브'),
+      todo('tessellation', '테셀레이션과 변위 매핑'),
+    ],
+  },
+  {
+    title: '볼륨과 시뮬레이션',
+    chapters: [
+      todo('volume-rendering', '볼륨 렌더링과 참여 매질'),
+      todo('atmosphere', '대기 산란'),
+      todo('particles', '파티클 시스템'),
+      todo('fluids', '유체 시뮬레이션'),
+      todo('cloth', '천 시뮬레이션'),
+      todo('skinning', '스키닝과 스켈레탈 애니메이션'),
+    ],
+  },
 ]
 
-export function findWork(id: string): Work | undefined {
-  return works.find((w) => w.id === id)
+export const isWritten = (c: Chapter): c is WrittenChapter => !!c.load
+
+/** 쓴 장들, 목차 순서대로. 이전/다음 장과 첫 화면에 쓴다. */
+export const written: readonly WrittenChapter[] = parts.flatMap((p) => p.chapters).filter(isWritten)
+
+export function findChapter(id: string): WrittenChapter | undefined {
+  return written.find((c) => c.id === id)
 }

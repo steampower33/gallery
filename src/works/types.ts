@@ -1,13 +1,6 @@
 // 예제(work) 인터페이스 정의.
-// src/works/<id>/index.ts 가 이 형태로 export 하고, src/works/index.ts 에서 등록한다.
-
-/** 목차, 호버 미리보기, 설명 패널 제목에 쓰이는 정보. */
-export interface WorkMeta {
-  title: string
-  description: string
-  /** 썸네일 이미지 URL. 예제 폴더의 이미지를 import 해서 넣는다 (Vite가 base 경로를 붙여 줌). */
-  thumbnail: string
-}
+// src/works/<id>/index.ts 가 이 형태로 export 하고, src/works/index.ts 의 목차에 등록한다.
+// 제목과 설명 같은 목차 정보는 목차 쪽에 있다 (장을 불러오지 않고도 목차를 그릴 수 있게).
 
 /** 화면의 슬라이더로 조절할 수 있는 숫자 하나. */
 export interface ParamDef {
@@ -30,7 +23,6 @@ export interface GpuContext {
 
 /** 예제 모듈이 export 해야 하는 것들. */
 export interface WorkModule {
-  meta: WorkMeta
   /**
    * 리소스(버퍼, 텍스처, 파이프라인 등)를 만든다. async 여도 된다.
    * 호출 시점에 canvas.width/height 는 이미 실제 픽셀 크기로 맞춰져 있다.
@@ -58,10 +50,4 @@ export interface WorkModule {
    * notes 안의 <section data-step="id"> 를 읽는 동안 scene 이 그 상태가 된다 (적지 않은 파라미터는 기본값).
    */
   steps?: Readonly<Record<string, Readonly<Record<string, number>>>>
-}
-
-/** 목록에 등록된 예제. id 는 URL(/works/:id)과 폴더 이름에 쓰인다. */
-export interface Work {
-  id: string
-  module: WorkModule
 }
