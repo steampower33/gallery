@@ -6,6 +6,7 @@ import type { WorkModule } from './types'
 import barycentricThumbnail from './barycentric/thumbnail.svg'
 import blendingThumbnail from './blending/thumbnail.svg'
 import bvhThumbnail from './bvh/thumbnail.svg'
+import environmentMappingThumbnail from './environment-mapping/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import clippingCullingThumbnail from './clipping-culling/thumbnail.svg'
 import coordinateSpacesThumbnail from './coordinate-spaces/thumbnail.svg'
@@ -176,7 +177,13 @@ export const parts: readonly Part[] = [
         thumbnail: parallaxMappingThumbnail,
         load: () => import('./parallax-mapping'),
       },
-      todo('environment-mapping', '큐브맵과 환경 매핑'),
+      {
+        id: 'environment-mapping',
+        title: '큐브맵과 환경 매핑',
+        description: '방향으로 읽는 여섯 장짜리 텍스처로 하늘, 반사, 굴절을 그린다',
+        thumbnail: environmentMappingThumbnail,
+        load: () => import('./environment-mapping'),
+      },
     ],
   },
   {
