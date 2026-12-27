@@ -27,6 +27,7 @@ import quaternionsThumbnail from './quaternions/thumbnail.svg'
 import rasterizationThumbnail from './rasterization/thumbnail.svg'
 import rayIntersectionThumbnail from './ray-intersection/thumbnail.svg'
 import renderingEquationThumbnail from './rendering-equation/thumbnail.svg'
+import shadowMappingThumbnail from './shadow-mapping/thumbnail.svg'
 import stencilThumbnail from './stencil/thumbnail.svg'
 import textureFilteringThumbnail from './texture-filtering/thumbnail.svg'
 import transformsThumbnail from './transforms/thumbnail.svg'
@@ -234,7 +235,13 @@ export const parts: readonly Part[] = [
   {
     title: '그림자와 전역 조명',
     chapters: [
-      todo('shadow-mapping', '섀도 매핑과 PCF'),
+      {
+        id: 'shadow-mapping',
+        title: '섀도 매핑과 PCF',
+        description: '빛에서 본 깊이를 적어 두고 견줘서 그늘을 정한다. 얼룩, 편향, 계단, 그리고 부드럽게 거르는 법',
+        thumbnail: shadowMappingThumbnail,
+        load: () => import('./shadow-mapping'),
+      },
       todo('cascaded-shadows', 'CSM과 VSM'),
       todo('ambient-occlusion', '앰비언트 오클루전'),
       todo('ssr', '스크린 공간 반사'),
