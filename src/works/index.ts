@@ -11,6 +11,7 @@ import depthBufferThumbnail from './depth-buffer/thumbnail.svg'
 import denoisingThumbnail from './denoising/thumbnail.svg'
 import lowDiscrepancyThumbnail from './low-discrepancy/thumbnail.svg'
 import pathTracingThumbnail from './path-tracing/thumbnail.svg'
+import perspectiveCorrectThumbnail from './perspective-correct/thumbnail.svg'
 import projectionThumbnail from './projection/thumbnail.svg'
 import quaternionsThumbnail from './quaternions/thumbnail.svg'
 import rasterizationThumbnail from './rasterization/thumbnail.svg'
@@ -107,7 +108,13 @@ export const parts: readonly Part[] = [
         thumbnail: depthBufferThumbnail,
         load: () => import('./depth-buffer'),
       },
-      todo('perspective-correct', '원근 보정 보간'),
+      {
+        id: 'perspective-correct',
+        title: '원근 보정 보간',
+        description: '화면에서 그대로 섞으면 무늬가 휘는 까닭과, 거리로 나눠서 바로잡는 법',
+        thumbnail: perspectiveCorrectThumbnail,
+        load: () => import('./perspective-correct'),
+      },
       todo('clipping-culling', '클리핑과 백페이스 컬링'),
       todo('blending', '블렌딩과 투명도 정렬'),
       todo('stencil', '스텐실 버퍼'),
