@@ -1,0 +1,274 @@
+// 도형 그림을 그리는 장들이 함께 쓰는 작은 그리기 도구.
+// 선, 화살표, 원, 삼각형을 매 프레임 CPU 에서 삼각형으로 만들어 한 번에 그린다 (WebGPU 의 선은 1픽셀이라 두꺼운 선은 사각형으로 만든다).
+// 글자는 캔버스 위에 얹은 HTML 로 보여 준다. 좌표는 모두 캔버스 픽셀이고 왼쪽 위가 (0, 0) 이다.
+
+import type { GpuContext } from '../types'
+
+export type Color = readonly [number, number, number, number?]
+
+/** 장들이 함께 쓰는 색. */
+export const COLORS = {
+  bg: [0.05, 0.06, 0.09, 1],
+  grid: [0.16, 0.18, 0.24, 1],
+  axis: [0.32, 0.35, 0.44, 1],
+  dim: [0.5, 0.53, 0.62, 1],
+  text: [0.9, 0.91, 0.94, 1],
+  red: [1.0, 0.45, 0.38, 1],
+  green: [0.45, 0.85, 0.5, 1],
+  blue: [0.4, 0.65, 1.0, 1],
+  yellow: [1.0, 0.82, 0.4, 1],
+  purple: [0.75, 0.55, 1.0, 1],
+} as const satisfies Record<string, Color>
+
+const SHADER = /* wgsl */ `
+struct V { @builtin(position) pos: vec4f, @location(0) color: vec4f }
+@vertex fn vs(@location(0) pos: vec2f, @location(1) color: vec4f) -> V { return V(vec4f(pos, 0.0, 1.0), color); }
+@fragment fn fs(v: V) -> @location(0) vec4f { return vec4f(v.color.rgb * v.color.a, v.color.a); }
+`
+const FLOATS_PER_VERTEX = 6
+
+export interface Draw {
+  /** 캔버스의 픽셀 크기. */
+  readonly w: number
+  readonly h: number
+  /** CSS 픽셀 하나가 캔버스 픽셀 몇 개인가. 굵기와 반지름은 CSS 픽셀로 받는다. */
+  readonly dpr: number
+  /** 포인터의 위치(캔버스 픽셀)와 눌림 상태. */
+  readonly pointer: { x: number; y: number; down: boolean }
+  begin(): void
+  tri(x0: number, y0: number, x1: number, y1: number, x2: number, y2: number, c0: Color, c1?: Color, c2?: Color): void
+  line(x0: number, y0: number, x1: number, y1: number, color: Color, width?: number): void
+  /** points 는 [x0, y0, x1, y1, ...]. */
+  polyline(points: readonly number[], color: Color, width?: number, closed?: boolean): void
+  /** 꼭짓점들을 부채꼴로 이어 채운다 (볼록한 도형만). */
+  fill(points: readonly number[], color: Color): void
+  circle(x: number, y: number, radius: number, color: Color): void
+  ring(x: number, y: number, radius: number, color: Color, width?: number): void
+  arrow(x0: number, y0: number, x1: number, y1: number, color: Color, width?: number): void
+  /** 글자. align 은 글자가 놓일 쪽: 'c' 가운데, 'l' 점의 오른쪽으로, 'r' 점의 왼쪽으로. */
+  label(x: number, y: number, text: string, color?: Color, align?: 'c' | 'l' | 'r'): void
+  end(): void
+  dispose(): void
+}
+
+const css = (c: Color) => `rgb(${Math.round(c[0] * 255)},${Math.round(c[1] * 255)},${Math.round(c[2] * 255)})`
+
+export function createDraw(canvas: HTMLCanvasElement, device: GPUDevice, gpu: GpuContext): Draw {
+  const module = device.createShaderModule({ code: SHADER })
+  const pipeline = device.createRenderPipeline({
+    layout: 'auto',
+    vertex: {
+      module,
+      entryPoint: 'vs',
+      buffers: [
+        {
+          arrayStride: FLOATS_PER_VERTEX * 4,
+          attributes: [
+            { shaderLocation: 0, offset: 0, format: 'float32x2' },
+            { shaderLocation: 1, offset: 8, format: 'float32x4' },
+          ],
+        },
+      ],
+    },
+    fragment: {
+      module,
+      entryPoint: 'fs',
+      targets: [
+        {
+          format: gpu.format,
+          // 반투명한 면을 겹쳐 그릴 수 있게 섞는다 (색에 알파를 미리 곱해 둔 방식).
+          blend: {
+            color: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' },
+            alpha: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' },
+          },
+        },
+      ],
+    },
+    multisample: { count: 4 }, // 비스듬한 선의 계단을 줄인다
+  })
+
+  let data = new Float32Array(FLOATS_PER_VERTEX * 6000)
+  let count = 0 // 지금까지 쌓은 float 수
+  let buffer = device.createBuffer({ size: data.byteLength, usage: GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST })
+  let msaa: GPUTexture | null = null
+
+  // 글자용 HTML. 프레임마다 필요한 만큼 꺼내 쓰고 남는 것은 숨긴다.
+  const overlay = document.createElement('div')
+  overlay.style.cssText =
+    'position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;' +
+    'font-size:0.82rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;' +
+    'text-shadow:0 0 4px #0d0f17,0 0 4px #0d0f17'
+  canvas.parentElement?.appendChild(overlay)
+  const labels: HTMLDivElement[] = []
+  let used = 0
+
+  const pointer = { x: -1e6, y: -1e6, down: false }
+  const move = (e: PointerEvent) => {
+    const rect = canvas.getBoundingClientRect()
+    pointer.x = ((e.clientX - rect.left) * canvas.width) / Math.max(1, rect.width)
+    pointer.y = ((e.clientY - rect.top) * canvas.height) / Math.max(1, rect.height)
+  }
+  const down = (e: PointerEvent) => {
+    move(e)
+    pointer.down = true
+    canvas.setPointerCapture(e.pointerId)
+  }
+  const up = () => {
+    pointer.down = false
+  }
+  canvas.style.touchAction = 'none'
+  canvas.addEventListener('pointerdown', down)
+  canvas.addEventListener('pointermove', move)
+  canvas.addEventListener('pointerup', up)
+  canvas.addEventListener('pointercancel', up)
+
+  const vertex = (x: number, y: number, c: Color) => {
+    if (count + FLOATS_PER_VERTEX > data.length) {
+      const bigger = new Float32Array(data.length * 2)
+      bigger.set(data)
+      data = bigger
+    }
+    data[count++] = (x / canvas.width) * 2 - 1
+    data[count++] = 1 - (y / canvas.height) * 2
+    data[count++] = c[0]
+    data[count++] = c[1]
+    data[count++] = c[2]
+    data[count++] = c[3] ?? 1
+  }
+
+  const draw: Draw = {
+    get w() {
+      return canvas.width
+    },
+    get h() {
+      return canvas.height
+    },
+    get dpr() {
+      return canvas.width / Math.max(1, canvas.clientWidth)
+    },
+    pointer,
+    begin() {
+      count = 0
+      used = 0
+    },
+    tri(x0, y0, x1, y1, x2, y2, c0, c1 = c0, c2 = c0) {
+      vertex(x0, y0, c0)
+      vertex(x1, y1, c1)
+      vertex(x2, y2, c2)
+    },
+    line(x0, y0, x1, y1, color, width = 2) {
+      const dx = x1 - x0
+      const dy = y1 - y0
+      const len = Math.hypot(dx, dy)
+      if (len < 1e-6) return
+      const half = (width * draw.dpr) / 2
+      const nx = (-dy / len) * half
+      const ny = (dx / len) * half
+      draw.tri(x0 + nx, y0 + ny, x0 - nx, y0 - ny, x1 + nx, y1 + ny, color)
+      draw.tri(x1 + nx, y1 + ny, x0 - nx, y0 - ny, x1 - nx, y1 - ny, color)
+    },
+    polyline(points, color, width = 2, closed = false) {
+      const n = points.length / 2
+      for (let i = 0; i + 1 < n; i++) draw.line(points[i * 2]!, points[i * 2 + 1]!, points[i * 2 + 2]!, points[i * 2 + 3]!, color, width)
+      if (closed && n > 2) draw.line(points[n * 2 - 2]!, points[n * 2 - 1]!, points[0]!, points[1]!, color, width)
+    },
+    fill(points, color) {
+      for (let i = 1; i + 1 < points.length / 2; i++) {
+        draw.tri(points[0]!, points[1]!, points[i * 2]!, points[i * 2 + 1]!, points[i * 2 + 2]!, points[i * 2 + 3]!, color)
+      }
+    },
+    circle(x, y, radius, color) {
+      const r = radius * draw.dpr
+      const steps = 24
+      for (let i = 0; i < steps; i++) {
+        const a0 = (i / steps) * Math.PI * 2
+        const a1 = ((i + 1) / steps) * Math.PI * 2
+        draw.tri(x, y, x + Math.cos(a0) * r, y + Math.sin(a0) * r, x + Math.cos(a1) * r, y + Math.sin(a1) * r, color)
+      }
+    },
+    ring(x, y, radius, color, width = 2) {
+      const r = radius * draw.dpr
+      const steps = 48
+      for (let i = 0; i < steps; i++) {
+        const a0 = (i / steps) * Math.PI * 2
+        const a1 = ((i + 1) / steps) * Math.PI * 2
+        draw.line(x + Math.cos(a0) * r, y + Math.sin(a0) * r, x + Math.cos(a1) * r, y + Math.sin(a1) * r, color, width)
+      }
+    },
+    arrow(x0, y0, x1, y1, color, width = 3) {
+      const dx = x1 - x0
+      const dy = y1 - y0
+      const len = Math.hypot(dx, dy)
+      if (len < 1e-6) return
+      const ux = dx / len
+      const uy = dy / len
+      const head = Math.min(len, width * 4 * draw.dpr) // 화살촉의 길이
+      const bx = x1 - ux * head
+      const by = y1 - uy * head
+      draw.line(x0, y0, bx, by, color, width)
+      const side = head * 0.5
+      draw.tri(x1, y1, bx - uy * side, by + ux * side, bx + uy * side, by - ux * side, color)
+    },
+    label(x, y, text, color = COLORS.text, align = 'c') {
+      let el = labels[used]
+      if (!el) {
+        el = document.createElement('div')
+        el.style.cssText = 'position:absolute;left:0;top:0;will-change:transform'
+        overlay.appendChild(el)
+        labels.push(el)
+      }
+      used++
+      if (el.textContent !== text) el.textContent = text
+      el.style.display = ''
+      el.style.color = css(color)
+      const shift = align === 'c' ? '-50%' : align === 'r' ? '-100%' : '0'
+      el.style.transform = `translate(${x / draw.dpr}px, ${y / draw.dpr}px) translate(${shift}, -50%)`
+    },
+    end() {
+      for (let i = used; i < labels.length; i++) labels[i]!.style.display = 'none'
+
+      if (buffer.size < count * 4) {
+        buffer.destroy()
+        buffer = device.createBuffer({ size: data.byteLength, usage: GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST })
+      }
+      device.queue.writeBuffer(buffer, 0, data, 0, count)
+      if (!msaa || msaa.width !== canvas.width || msaa.height !== canvas.height) {
+        msaa?.destroy()
+        msaa = device.createTexture({
+          size: [canvas.width, canvas.height],
+          sampleCount: 4,
+          format: gpu.format,
+          usage: GPUTextureUsage.RENDER_ATTACHMENT,
+        })
+      }
+      const encoder = device.createCommandEncoder()
+      const bg = COLORS.bg
+      const pass = encoder.beginRenderPass({
+        colorAttachments: [
+          {
+            view: msaa.createView(),
+            resolveTarget: gpu.context.getCurrentTexture().createView(),
+            clearValue: { r: bg[0], g: bg[1], b: bg[2], a: 1 },
+            loadOp: 'clear',
+            storeOp: 'discard',
+          },
+        ],
+      })
+      pass.setPipeline(pipeline)
+      pass.setVertexBuffer(0, buffer)
+      pass.draw(count / FLOATS_PER_VERTEX)
+      pass.end()
+      device.queue.submit([encoder.finish()])
+    },
+    dispose() {
+      canvas.removeEventListener('pointerdown', down)
+      canvas.removeEventListener('pointermove', move)
+      canvas.removeEventListener('pointerup', up)
+      canvas.removeEventListener('pointercancel', up)
+      overlay.remove()
+      msaa?.destroy()
+      buffer.destroy()
+    },
+  }
+  return draw
+}

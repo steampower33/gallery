@@ -10,6 +10,7 @@ import lowDiscrepancyThumbnail from './low-discrepancy/thumbnail.svg'
 import pathTracingThumbnail from './path-tracing/thumbnail.svg'
 import rayIntersectionThumbnail from './ray-intersection/thumbnail.svg'
 import tvStaticThumbnail from './tv-static/thumbnail.svg'
+import vectorsThumbnail from './vectors/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -38,7 +39,13 @@ export const parts: readonly Part[] = [
   {
     title: '수학 기초',
     chapters: [
-      todo('vectors', '벡터, 내적, 외적'),
+      {
+        id: 'vectors',
+        title: '벡터, 내적, 외적',
+        description: '화살표 두 개로 길이, 각도, 넓이, 수직 방향을 구한다',
+        thumbnail: vectorsThumbnail,
+        load: () => import('./vectors'),
+      },
       todo('transforms', '행렬 변환과 동차 좌표'),
       todo('coordinate-spaces', '좌표계 변환: Model에서 Screen까지'),
       todo('projection', '원근 투영과 직교 투영, 깊이 정밀도'),
