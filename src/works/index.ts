@@ -7,6 +7,7 @@ import barycentricThumbnail from './barycentric/thumbnail.svg'
 import bvhThumbnail from './bvh/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import coordinateSpacesThumbnail from './coordinate-spaces/thumbnail.svg'
+import depthBufferThumbnail from './depth-buffer/thumbnail.svg'
 import denoisingThumbnail from './denoising/thumbnail.svg'
 import lowDiscrepancyThumbnail from './low-discrepancy/thumbnail.svg'
 import pathTracingThumbnail from './path-tracing/thumbnail.svg'
@@ -99,7 +100,13 @@ export const parts: readonly Part[] = [
         thumbnail: rasterizationThumbnail,
         load: () => import('./rasterization'),
       },
-      todo('depth-buffer', '깊이 버퍼와 깊이 테스트'),
+      {
+        id: 'depth-buffer',
+        title: '깊이 버퍼와 깊이 테스트',
+        description: '겹친 삼각형 가운데 가까운 것을 픽셀마다 가린다: 깊이 테스트, 그리는 순서, Z-파이팅',
+        thumbnail: depthBufferThumbnail,
+        load: () => import('./depth-buffer'),
+      },
       todo('perspective-correct', '원근 보정 보간'),
       todo('clipping-culling', '클리핑과 백페이스 컬링'),
       todo('blending', '블렌딩과 투명도 정렬'),
