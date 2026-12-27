@@ -18,6 +18,7 @@ import mipmapsThumbnail from './mipmaps/thumbnail.svg'
 import normalMappingThumbnail from './normal-mapping/thumbnail.svg'
 import parallaxMappingThumbnail from './parallax-mapping/thumbnail.svg'
 import pathTracingThumbnail from './path-tracing/thumbnail.svg'
+import pbrThumbnail from './pbr/thumbnail.svg'
 import perspectiveCorrectThumbnail from './perspective-correct/thumbnail.svg'
 import projectionThumbnail from './projection/thumbnail.svg'
 import quaternionsThumbnail from './quaternions/thumbnail.svg'
@@ -205,7 +206,13 @@ export const parts: readonly Part[] = [
         thumbnail: renderingEquationThumbnail,
         load: () => import('./rendering-equation'),
       },
-      todo('pbr', 'PBR: 미세면 모델'),
+      {
+        id: 'pbr',
+        title: 'PBR: 미세면 모델',
+        description: '표면을 작은 거울들의 모임으로 보고, 거칠기와 금속성 두 숫자로 재질을 정하는 물리 기반 조명',
+        thumbnail: pbrThumbnail,
+        load: () => import('./pbr'),
+      },
       todo('ibl', '이미지 기반 조명과 구면 조화'),
       todo('color-hdr', '선형 색 공간, HDR, 톤 매핑'),
     ],
