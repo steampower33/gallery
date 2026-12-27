@@ -8,6 +8,7 @@ import barycentricThumbnail from './barycentric/thumbnail.svg'
 import blendingThumbnail from './blending/thumbnail.svg'
 import bvhThumbnail from './bvh/thumbnail.svg'
 import environmentMappingThumbnail from './environment-mapping/thumbnail.svg'
+import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import clippingCullingThumbnail from './clipping-culling/thumbnail.svg'
 import coordinateSpacesThumbnail from './coordinate-spaces/thumbnail.svg'
@@ -213,7 +214,13 @@ export const parts: readonly Part[] = [
         thumbnail: pbrThumbnail,
         load: () => import('./pbr'),
       },
-      todo('ibl', '이미지 기반 조명과 구면 조화'),
+      {
+        id: 'ibl',
+        title: '이미지 기반 조명과 구면 조화',
+        description: '주변 풍경 전체를 광원으로 쓴다. 숫자 아홉 개로 줄인 확산, 미리 흐려 둔 풍경과 표로 구하는 반사광',
+        thumbnail: iblThumbnail,
+        load: () => import('./ibl'),
+      },
       todo('color-hdr', '선형 색 공간, HDR, 톤 매핑'),
     ],
   },
