@@ -4,6 +4,7 @@
 
 import type { WorkModule } from './types'
 import bvhThumbnail from './bvh/thumbnail.svg'
+import rayIntersectionThumbnail from './ray-intersection/thumbnail.svg'
 import tvStaticThumbnail from './tv-static/thumbnail.svg'
 
 export interface Chapter {
@@ -85,7 +86,13 @@ export const parts: readonly Part[] = [
   {
     title: '레이 트레이싱',
     chapters: [
-      todo('ray-intersection', '광선과 도형의 교차'),
+      {
+        id: 'ray-intersection',
+        title: '광선과 도형의 교차',
+        description: '구, 평면, 삼각형, 상자에 광선이 맞는 자리 구하기',
+        thumbnail: rayIntersectionThumbnail,
+        load: () => import('./ray-intersection'),
+      },
       {
         id: 'bvh',
         title: 'BVH',

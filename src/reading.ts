@@ -17,6 +17,9 @@ export function readableBlocks(root: ParentNode): HTMLElement[] {
   return blocks
 }
 
+/** 수식 안에서 한 낱말로 읽을 이름들. */
+const MATH_WORDS = new Set(['log', 'ln', 'exp', 'det', 'max', 'min', 'sin', 'cos', 'tan', 'sqrt'])
+
 /** 문단에서 읽을 글자만 남긴다: 수식은 TeX 원문을 풀어서, 코드 블록과 버튼과 안쪽 목록은 뺀다. */
 export function spokenText(el: Element): string {
   const copy = el.cloneNode(true) as Element
@@ -25,8 +28,13 @@ export function spokenText(el: Element): string {
     const tex = math.querySelector('annotation')?.textContent ?? ''
     const plain = tex
       .replace(/\\[,;:! ]/g, ' ')
-      .replace(/\\([a-zA-Z]+)/g, '$1 ')
+      .replace(/\\(mathbf|mathrm|mathit|text|operatorname)\b/g, ' ')
+      .replace(/\\cdot\b/g, ' 내적 ') // 이 책에서 가운뎃점은 벡터의 내적에만 쓴다
+      .replace(/\s-\s/g, ' 빼기 ')
+      .replace(/\\([a-zA-Z]+)/g, ' $1 ')
       .replace(/[{}_^\\]/g, ' ')
+      // 붙어 있는 글자는 변수의 곱이다 (tD, oc). 함수 이름이 아니면 한 글자씩 읽는다.
+      .replace(/[A-Za-z]{2,}/g, (word) => (MATH_WORDS.has(word) ? word : word.split('').join(' ')))
     // 뒤는 띄우지 않는다: 수식 바로 뒤에 붙은 조사(P를, N은)가 떨어지지 않게.
     math.replaceWith(` ${plain.trim()}`)
   }
