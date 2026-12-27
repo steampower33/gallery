@@ -89,7 +89,7 @@ a.toc-item:hover, a.toc-item:focus-visible { background: var(--hover); outline: 
 .params button:hover { color: var(--fg); border-color: var(--muted); }
 
 /* 글: scene 오른쪽. 글 안에서만 스크롤한다. 접을 때는 스크롤 위치를 지키려고 지우지 않고 숨긴다. */
-.notes { flex: 0 1 auto; min-width: 0; display: flex; flex-direction: column; min-height: 0; max-width: 60vw; background: var(--bg); }
+.notes { position: relative; flex: 0 1 auto; min-width: 0; display: flex; flex-direction: column; min-height: 0; max-width: 60vw; background: var(--bg); }
 .notes[hidden] { display: none; }
 .notes-header { display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 12px 12px 12px 24px; border-bottom: 1px solid var(--border); }
@@ -182,6 +182,18 @@ a.toc-item:hover, a.toc-item:focus-visible { background: var(--hover); outline: 
 .notes-body button[data-set]:hover, .notes-body button[data-set]:focus-visible { border-color: var(--c); outline: none; }
 .notes-body button[data-set].on { color: #10131a; font-weight: 700; background: var(--c); border-color: var(--c); }
 
+/* 글 읽어주기: 글 영역 오른쪽 아래에 떠 있는 조작부, 읽는 중인 문단 강조. */
+.reader { position: absolute; right: 20px; bottom: 18px; z-index: 2; display: flex; gap: 2px; padding: 4px;
+  background: rgba(28, 28, 28, 0.92); border: 1px solid #3a3a3a; border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5); backdrop-filter: blur(6px); }
+.reader.active { border-color: var(--accent); }
+.reader button { display: flex; align-items: center; gap: 6px; min-width: 38px; height: 38px; padding: 0 12px; justify-content: center;
+  font: inherit; font-size: 0.9rem; color: var(--fg); cursor: pointer; background: none; border: 0; border-radius: 999px; }
+.reader button:hover, .reader button:focus-visible { background: var(--hover); outline: none; }
+.reader-rate { font-variant-numeric: tabular-nums; color: var(--accent) !important; }
+.notes-body .reading { background: rgba(106, 169, 255, 0.13); box-shadow: 0 0 0 6px rgba(106, 169, 255, 0.13);
+  border-radius: 4px; }
+
 /* 글 끝의 이전/다음 장. */
 .chapter-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 20px;
   border-top: 1px solid var(--border); }
@@ -235,6 +247,8 @@ a.toc-item:hover, a.toc-item:focus-visible { background: var(--hover); outline: 
   .notes-body [data-step] { margin-left: -8px; padding-left: 10px; }
   .notes-body button[data-set] { padding: 8px 14px; }
 
+  .reader { right: 12px; bottom: 14px; }
+  .reader button { min-width: 44px; height: 44px; }
   .step-chip { top: 8px; right: 8px; max-width: calc(100% - 120px); }
   .params { top: 8px; left: 8px; max-width: calc(100% - 16px); max-height: calc(100% - 16px); }
 }

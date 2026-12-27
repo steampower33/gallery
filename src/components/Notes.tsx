@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, type MouseEvent, type ReactNode } from 'react'
 import { highlightNotes } from '../highlight'
+import Reader from './Reader'
 
 /** 지금 읽고 있는 단계. */
 export interface StepInfo {
@@ -116,10 +117,13 @@ export default function Notes({
   }
 
   return (
-    <div ref={bodyRef} className="notes-body" onClick={onClick}>
-      {/* 글은 저장소 안의 예제 폴더에서 온 HTML 조각이다 (외부 입력 아님). */}
-      <article dangerouslySetInnerHTML={{ __html: rendered }} />
-      {children}
-    </div>
+    <>
+      <div ref={bodyRef} className="notes-body" onClick={onClick}>
+        {/* 글은 저장소 안의 예제 폴더에서 온 HTML 조각이다 (외부 입력 아님). */}
+        <article dangerouslySetInnerHTML={{ __html: rendered }} />
+        {children}
+      </div>
+      <Reader bodyRef={bodyRef} html={rendered} hidden={hidden} />
+    </>
   )
 }
