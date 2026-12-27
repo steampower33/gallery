@@ -6,6 +6,7 @@ import type { WorkModule } from './types'
 import barycentricThumbnail from './barycentric/thumbnail.svg'
 import bvhThumbnail from './bvh/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
+import clippingCullingThumbnail from './clipping-culling/thumbnail.svg'
 import coordinateSpacesThumbnail from './coordinate-spaces/thumbnail.svg'
 import depthBufferThumbnail from './depth-buffer/thumbnail.svg'
 import denoisingThumbnail from './denoising/thumbnail.svg'
@@ -115,7 +116,13 @@ export const parts: readonly Part[] = [
         thumbnail: perspectiveCorrectThumbnail,
         load: () => import('./perspective-correct'),
       },
-      todo('clipping-culling', '클리핑과 백페이스 컬링'),
+      {
+        id: 'clipping-culling',
+        title: '클리핑과 백페이스 컬링',
+        description: '보이는 영역 밖을 잘라 내는 법과, 등을 돌린 삼각형을 통째로 버리는 법',
+        thumbnail: clippingCullingThumbnail,
+        load: () => import('./clipping-culling'),
+      },
       todo('blending', '블렌딩과 투명도 정렬'),
       todo('stencil', '스텐실 버퍼'),
     ],
