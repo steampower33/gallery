@@ -116,7 +116,7 @@ a.toc-item:hover, a.toc-item:focus-visible { background: var(--hover); outline: 
 /* 굵은 글씨 = 핵심 용어. 형광펜처럼 따뜻한 색으로. */
 .notes-body b, .notes-body strong { color: var(--hl); font-weight: 700; }
 .notes-body i, .notes-body em { color: #fff; }
-.notes-body .lead { margin-bottom: 8px; padding: 14px 16px; font-size: 1.02rem; color: var(--fg);
+.notes-body .lead { margin-bottom: 24px; padding: 14px 16px; font-size: 1.02rem; color: var(--fg);
   background: linear-gradient(135deg, rgba(106, 169, 255, 0.14), rgba(183, 156, 255, 0.1)); border-radius: 12px; }
 .notes-body a { color: var(--accent); text-decoration: underline; text-decoration-color: rgba(106, 169, 255, 0.4);
   text-underline-offset: 3px; }
@@ -153,6 +153,15 @@ a.toc-item:hover, a.toc-item:focus-visible { background: var(--hover); outline: 
 .notes-body .tip { --box: #5fd3a2; }
 .notes-body .warn { --box: #ff9966; }
 
+/* 상자 안의 마지막 문단은 아래 여백 없이. */
+.notes-body :is(.lead, .note, .tip, .warn, .try) > :last-child { margin-bottom: 0; }
+
+/* 수식 (KaTeX). 가운데 수식이 글 폭보다 넓으면 그 안에서만 가로로 스크롤한다. */
+.notes-body .katex { font-size: 1.08em; color: #fff; }
+.notes-body .math { margin: 0 0 18px; padding: 14px 12px; overflow-x: auto; overflow-y: hidden;
+  background: rgba(255, 255, 255, 0.03); border-radius: 10px; }
+.notes-body .math .katex-display { margin: 0; }
+
 /* 단계: 구역마다 색이 하나씩 돌아가며 붙는다 (제목, 목록 점, 표 머리, 버튼). scene 은 읽는 중인 구역의 상태를 보여 준다. */
 .notes-body [data-step] { padding: 0 0 4px 16px; border-left: 3px solid transparent; transition: border-color 0.2s; }
 .notes-body [data-step]:nth-of-type(6n + 1) { --c: #6aa9ff; }
@@ -165,8 +174,9 @@ a.toc-item:hover, a.toc-item:focus-visible { background: var(--hover); outline: 
 .notes-body [data-step] > h2 { color: var(--c); }
 
 /* 글 속에서 scene 을 바꾸는 버튼 줄. */
-.notes-body .try { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px;
-  color: var(--muted); font-size: 0.88rem; line-height: 1.4; background: var(--card); border: 1px dashed var(--border); border-radius: 10px; }
+.notes-body .try { margin-bottom: 16px; padding: 10px 12px; color: var(--muted); font-size: 0.88rem; line-height: 1.4;
+  background: var(--card); border: 1px dashed var(--border); border-radius: 10px; }
+.notes-body .try > p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .notes-body button[data-set] { padding: 6px 13px; font: inherit; font-size: 0.88rem; color: var(--fg); cursor: pointer;
   background: var(--hover); border: 1px solid #3a3a3a; border-radius: 999px; }
 .notes-body button[data-set]:hover, .notes-body button[data-set]:focus-visible { border-color: var(--c); outline: none; }

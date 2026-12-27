@@ -23,12 +23,14 @@ WebGPU는 보안 컨텍스트에서만 동작한다. `localhost`는 괜찮지만
 ## 구조
 
 ```
+vite-plugin-notes.ts   notes.md → HTML (Markdown, 수식, 단계 구역, 글 속 버튼)
 src/
   gpu/device.ts        어댑터/디바이스 초기화, 캔버스 컨텍스트 설정
   gpu/runner.ts        리사이즈, rAF 루프, 예제 정리
   pages/Gallery.tsx    화면 배치 (목차, scene, 글), 임베드
   components/Notes.tsx 글 본문: 읽는 단계 추적, 글 속 버튼
   useWorkParams.ts     파라미터 값 (슬라이더, 글 속 버튼, 단계가 모두 여기를 거친다)
+  highlight.ts         글 속 코드 블록 색 입히기
   works/types.ts       예제 인터페이스 (WorkModule)
   works/index.ts       목차: 부(part)와 장(chapter). 제목, 설명, 썸네일, 불러오는 함수
   works/<id>/          장 하나 = 폴더 하나
@@ -68,7 +70,7 @@ src/
 
    ```ts
    import type { ParamDef } from '../types'
-   import notesHtml from './notes.html?raw'
+   import notesHtml from './notes.md'
 
    // scene 위에 슬라이더 패널이 생긴다. 값이 바뀌면 setParam 이 불린다.
    export const params: readonly ParamDef[] = [
@@ -76,11 +78,32 @@ src/
    ]
    export function setParam(key: string, value: number) {}
 
-   // scene 옆(좁은 화면에서는 아래)에 본문으로 나오는 HTML 조각.
+   // scene 옆(좁은 화면에서는 아래)에 본문으로 나오는 글. notes.md 가 빌드할 때 HTML 문자열로 바뀌어 들어온다.
    export const notes = notesHtml
    ```
 
-   설명 글 안에서는 `href="#..."` 같은 페이지 안 링크를 쓰지 않는다 (해시 라우팅과 겹친다).
+   **글은 Markdown 으로 쓴다** (`notes.md`). `vite-plugin-notes.ts`가 빌드할 때 HTML 로 바꾸므로 브라우저에는 변환기가 실리지 않는다. 표준 Markdown(표 포함)에 아래 문법을 더했다.
+
+   ````md
+   문장 속 수식 $E = mc^2$, 굵은 **핵심 용어**, `코드`.
+
+   $$
+   C = C_t + \frac{S(L)}{S(P)}\,N_L\,C_i
+   $$
+
+   ::: note
+   덧붙이는 말. `tip`(요령), `warn`(주의), `lead`(도입 문단)도 같은 방식이다.
+   :::
+
+   ```wgsl
+   fn main() -> f32 { return 1.0; }   // 코드 블록에는 색이 입혀진다
+   ```
+   ````
+
+   - 수식은 KaTeX 문법이다. 틀린 수식은 빌드 에러가 된다.
+   - 굵은 글씨는 노란 강조색으로 보이므로 핵심 용어에만 쓴다.
+   - 바깥 링크는 자동으로 새 탭에서 열린다. `[글자](#...)` 같은 페이지 안 링크는 쓰지 않는다 (해시 라우팅과 겹친다).
+   - 줄 안에서 HTML 을 그대로 써도 된다.
 
    **단계형 글.** 글을 구역으로 나누고 구역마다 scene 상태를 정하면, 그 구역을 읽는 동안 scene 이 그 상태가 된다. 완성된 결과만 보여 주지 않고 개념을 한 단계씩 쌓아 갈 때 쓴다. `src/works/bvh`가 예시다.
 
@@ -92,18 +115,25 @@ src/
    }
    ```
 
-   ```html
-   <section data-step="boxes" data-title="상자 씌우기">
-     <h2>2. 상자 씌우기</h2>
-     <p>...</p>
-     <!-- 누르면 파라미터를 바꾸는 버튼. 지금 값과 같으면 눌린 모양이 된다. -->
-     <p class="try">깊이: <button data-set="depth=1">1</button><button data-set="depth=3">3</button></p>
-   </section>
+   ```md
+   :::: step boxes 상자 씌우기
+
+   ## 2. 상자 씌우기
+
+   본문...
+
+   ::: try
+   깊이: [[1|depth=1]] [[3|depth=3]] [[끄기|boxes=0, depth=0]]
+   :::
+
+   ::::
    ```
 
-   - 글 영역 위에서 35% 지점을 지난 마지막 구역이 "읽는 단계"다. scene 오른쪽 위에 `2 / 5 · 상자 씌우기`처럼 표시된다 (`data-title`이 없으면 구역의 첫 `h2`).
+   - `:::: step <id> <제목>`은 콜론 **네 개**다. 안에 `::: try`나 `::: note`(세 개)를 넣을 수 있게 하기 위해서다.
+   - `[[라벨|key=값, key=값]]`은 누르면 파라미터를 바꾸는 버튼이다. 지금 값과 같으면 눌린 모양이 된다.
+   - 글 영역 위에서 35% 지점을 지난 마지막 구역이 "읽는 단계"다. scene 오른쪽 위에 `2 / 5 · 상자 씌우기`처럼 표시된다 (제목을 생략하면 구역의 첫 `##` 제목).
    - 단계가 바뀌면 파라미터가 "기본값 + 그 단계의 값"으로 돌아간다. 슬라이더나 버튼으로 바꾼 값은 그 단계에 머무는 동안만 유지된다.
-   - `section` 밖의 글(참고 자료 등)은 직전 단계의 상태를 그대로 둔다. 그래서 마지막 단계는 보통 기본 상태(`{}`)로 둔다.
+   - 단계 구역 밖의 글(참고 자료 등)은 직전 단계의 상태를 그대로 둔다. 그래서 마지막 단계는 보통 기본 상태(`{}`)로 둔다.
 
 2. `src/works/index.ts`의 `parts`에서 그 장의 `todo(...)`를 실제 항목으로 바꾼다. `load`가 돌려주는 모듈이 인터페이스와 맞지 않으면 타입 에러가 난다.
 

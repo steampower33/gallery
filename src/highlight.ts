@@ -15,6 +15,7 @@ const TYPE = /^(?:[fiu](?:8|16|32|64)|bool|vec[234][fiuh]?|mat[234]x[234][fh]?|a
 
 const TOKEN = new RegExp(
   [
+    '(&quot;(?:(?!&quot;)[^\\n])*&quot;)', // 0 큰따옴표 문자열 (Markdown 변환기가 " 를 &quot; 로 바꾼다)
     '(&[a-z]+;|&#\\d+;)', // 1 엔티티: 그대로
     '(\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/)', // 2 주석
     '(\'(?:[^\'\\\\\\n]|\\\\.)*\'|"(?:[^"\\\\\\n]|\\\\.)*"|`(?:[^`\\\\]|\\\\.)*`)', // 3 문자열
@@ -26,7 +27,8 @@ const TOKEN = new RegExp(
 )
 
 function highlightCode(code: string): string {
-  return code.replace(TOKEN, (m, entity, comment, str, attr, num, ident, call) => {
+  return code.replace(TOKEN, (m, quoted, entity, comment, str, attr, num, ident, call) => {
+    if (quoted) return `<span class="tok-s">${m}</span>`
     if (entity) return m
     if (comment) return `<span class="tok-c">${m}</span>`
     if (str) return `<span class="tok-s">${m}</span>`

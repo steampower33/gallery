@@ -1,9 +1,9 @@
 // 신호 없는 아날로그 TV 화면. 전체 화면 삼각형 하나를 프래그먼트 셰이더로 칠한다.
-// 설명 글: notes.html
+// 설명 글: notes.md
 
 import type { GpuContext, ParamDef } from '../types'
 import shaderCode from './static.wgsl?raw'
-import notesHtml from './notes.html?raw'
+import notesHtml from './notes.md'
 
 // 설명 글 안의 자리표시자를 실제 셰이더 코드로 바꾼다 (글과 코드가 어긋나지 않게).
 const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

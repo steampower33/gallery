@@ -2,12 +2,12 @@
 //   scene.ts   장면(삼각형) 생성
 //   bvh.ts     CPU 에서 BVH 만들기
 //   trace.wgsl 프래그먼트 셰이더에서 BVH 탐색
-// 설명 글: notes.html
+// 설명 글: notes.md
 
 import type { GpuContext, ParamDef } from '../types'
 import shaderCode from './trace.wgsl?raw'
 import builderCode from './bvh.ts?raw'
-import notesHtml from './notes.html?raw'
+import notesHtml from './notes.md'
 import { buildBvh } from './bvh'
 import { buildScene } from './scene'
 
@@ -34,7 +34,7 @@ export const params: readonly ParamDef[] = [
   { key: 'detail', label: '장면 디테일 (삼각형 수)', min: 1, max: 5, step: 1, value: values.detail },
 ]
 
-// 글(notes.html)의 단계별 scene 상태. 적지 않은 값은 위의 기본값이다.
+// 글(notes.md)의 단계별 scene 상태. 적지 않은 값은 위의 기본값이다.
 export const steps = {
   scene: { boxDepth: 0 }, // 장면만
   root: { boxDepth: 1 }, // 장면 전체를 감싼 상자 하나
