@@ -19,6 +19,7 @@ import quaternionsThumbnail from './quaternions/thumbnail.svg'
 import rasterizationThumbnail from './rasterization/thumbnail.svg'
 import rayIntersectionThumbnail from './ray-intersection/thumbnail.svg'
 import stencilThumbnail from './stencil/thumbnail.svg'
+import textureFilteringThumbnail from './texture-filtering/thumbnail.svg'
 import transformsThumbnail from './transforms/thumbnail.svg'
 import tvStaticThumbnail from './tv-static/thumbnail.svg'
 import vectorsThumbnail from './vectors/thumbnail.svg'
@@ -144,7 +145,13 @@ export const parts: readonly Part[] = [
   {
     title: '텍스처링',
     chapters: [
-      todo('texture-filtering', 'UV 매핑과 텍스처 필터링'),
+      {
+        id: 'texture-filtering',
+        title: 'UV 매핑과 텍스처 필터링',
+        description: '텍스처 좌표가 텍셀로 바뀌는 과정, 가장 가까운 텍셀과 이중 선형 보간, 텍스처 밖의 좌표',
+        thumbnail: textureFilteringThumbnail,
+        load: () => import('./texture-filtering'),
+      },
       todo('mipmaps', '밉맵과 비등방성 필터링'),
       todo('normal-mapping', '노멀 매핑과 탄젠트 공간'),
       todo('parallax-mapping', '시차 매핑'),
