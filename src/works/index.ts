@@ -4,6 +4,7 @@
 
 import type { WorkModule } from './types'
 import barycentricThumbnail from './barycentric/thumbnail.svg'
+import blendingThumbnail from './blending/thumbnail.svg'
 import bvhThumbnail from './bvh/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import clippingCullingThumbnail from './clipping-culling/thumbnail.svg'
@@ -123,7 +124,13 @@ export const parts: readonly Part[] = [
         thumbnail: clippingCullingThumbnail,
         load: () => import('./clipping-culling'),
       },
-      todo('blending', '블렌딩과 투명도 정렬'),
+      {
+        id: 'blending',
+        title: '블렌딩과 투명도 정렬',
+        description: '반투명한 것을 섞는 식과, 그리는 순서가 다시 중요해지는 까닭',
+        thumbnail: blendingThumbnail,
+        load: () => import('./blending'),
+      },
       todo('stencil', '스텐실 버퍼'),
     ],
   },
