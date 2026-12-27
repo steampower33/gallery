@@ -4,6 +4,7 @@
 
 import type { WorkModule } from './types'
 import bvhThumbnail from './bvh/thumbnail.svg'
+import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import pathTracingThumbnail from './path-tracing/thumbnail.svg'
 import rayIntersectionThumbnail from './ray-intersection/thumbnail.svg'
 import tvStaticThumbnail from './tv-static/thumbnail.svg'
@@ -108,7 +109,13 @@ export const parts: readonly Part[] = [
         thumbnail: pathTracingThumbnail,
         load: () => import('./path-tracing'),
       },
-      todo('importance-sampling', '중요도 샘플링과 MIS'),
+      {
+        id: 'importance-sampling',
+        title: '중요도 샘플링과 MIS',
+        description: '조명을 직접 겨냥하고, 두 가지 뽑는 방법을 섞어 노이즈 줄이기',
+        thumbnail: importanceSamplingThumbnail,
+        load: () => import('./importance-sampling'),
+      },
       todo('low-discrepancy', '저불일치 수열과 블루 노이즈'),
       todo('denoising', '디노이징과 시간적 누적'),
     ],
