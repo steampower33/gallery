@@ -31,6 +31,7 @@ import rayIntersectionThumbnail from './ray-intersection/thumbnail.svg'
 import renderingEquationThumbnail from './rendering-equation/thumbnail.svg'
 import shadowMappingThumbnail from './shadow-mapping/thumbnail.svg'
 import stencilThumbnail from './stencil/thumbnail.svg'
+import ssrThumbnail from './ssr/thumbnail.svg'
 import textureFilteringThumbnail from './texture-filtering/thumbnail.svg'
 import transformsThumbnail from './transforms/thumbnail.svg'
 import tvStaticThumbnail from './tv-static/thumbnail.svg'
@@ -258,7 +259,13 @@ export const parts: readonly Part[] = [
         thumbnail: ambientOcclusionThumbnail,
         load: () => import('./ambient-occlusion'),
       },
-      todo('ssr', '스크린 공간 반사'),
+      {
+        id: 'ssr',
+        title: '스크린 공간 반사',
+        description: '화면에 이미 그려진 깊이와 색만으로 반사를 찾는 법, 그리고 화면에 없는 것은 비치지 않는다는 한계',
+        thumbnail: ssrThumbnail,
+        load: () => import('./ssr'),
+      },
       todo('light-probes', '라이트 프로브와 라이트맵'),
     ],
   },
