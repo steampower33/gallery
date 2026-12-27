@@ -4,6 +4,7 @@
 
 import type { WorkModule } from './types'
 import bvhThumbnail from './bvh/thumbnail.svg'
+import pathTracingThumbnail from './path-tracing/thumbnail.svg'
 import rayIntersectionThumbnail from './ray-intersection/thumbnail.svg'
 import tvStaticThumbnail from './tv-static/thumbnail.svg'
 
@@ -100,7 +101,13 @@ export const parts: readonly Part[] = [
         thumbnail: bvhThumbnail,
         load: () => import('./bvh'),
       },
-      todo('path-tracing', '패스 트레이싱과 몬테카를로 적분'),
+      {
+        id: 'path-tracing',
+        title: '패스 트레이싱과 몬테카를로 적분',
+        description: '무작위 경로를 평균 내어 튕겨 다니는 빛까지 계산하기',
+        thumbnail: pathTracingThumbnail,
+        load: () => import('./path-tracing'),
+      },
       todo('importance-sampling', '중요도 샘플링과 MIS'),
       todo('low-discrepancy', '저불일치 수열과 블루 노이즈'),
       todo('denoising', '디노이징과 시간적 누적'),

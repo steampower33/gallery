@@ -17,6 +17,12 @@ export function readableBlocks(root: ParentNode): HTMLElement[] {
   return blocks
 }
 
+/** 수식 기호의 읽는 법. */
+const MATH_NAMES: Record<string, string> = {
+  theta: '세타', pi: '파이', omega: '오메가', Omega: '오메가', alpha: '알파', beta: '베타', phi: '파이', lambda: '람다',
+  cos: '코사인', sin: '사인', tan: '탄젠트', sqrt: '루트', propto: '비례', approx: '약', times: '곱하기', infty: '무한대',
+}
+
 /** 수식 안에서 한 낱말로 읽을 이름들. */
 const MATH_WORDS = new Set(['log', 'ln', 'exp', 'det', 'max', 'min', 'sin', 'cos', 'tan', 'sqrt'])
 
@@ -31,6 +37,7 @@ export function spokenText(el: Element): string {
       .replace(/\\(mathbf|mathrm|mathit|text|operatorname)\b/g, ' ')
       .replace(/\\cdot\b/g, ' 내적 ') // 이 책에서 가운뎃점은 벡터의 내적에만 쓴다
       .replace(/\s-\s/g, ' 빼기 ')
+      .replace(/\\([a-zA-Z]+)/g, (m, name: string) => (name in MATH_NAMES ? ` ${MATH_NAMES[name]} ` : m))
       .replace(/\\([a-zA-Z]+)/g, ' $1 ')
       .replace(/[{}_^\\]/g, ' ')
       // 붙어 있는 글자는 변수의 곱이다 (tD, oc). 함수 이름이 아니면 한 글자씩 읽는다.
