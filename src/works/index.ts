@@ -12,6 +12,7 @@ import coordinateSpacesThumbnail from './coordinate-spaces/thumbnail.svg'
 import depthBufferThumbnail from './depth-buffer/thumbnail.svg'
 import denoisingThumbnail from './denoising/thumbnail.svg'
 import lowDiscrepancyThumbnail from './low-discrepancy/thumbnail.svg'
+import mipmapsThumbnail from './mipmaps/thumbnail.svg'
 import pathTracingThumbnail from './path-tracing/thumbnail.svg'
 import perspectiveCorrectThumbnail from './perspective-correct/thumbnail.svg'
 import projectionThumbnail from './projection/thumbnail.svg'
@@ -152,7 +153,13 @@ export const parts: readonly Part[] = [
         thumbnail: textureFilteringThumbnail,
         load: () => import('./texture-filtering'),
       },
-      todo('mipmaps', '밉맵과 비등방성 필터링'),
+      {
+        id: 'mipmaps',
+        title: '밉맵과 비등방성 필터링',
+        description: '멀리서 무늬가 깨지는 까닭, 미리 줄여 둔 텍스처, 단계 고르기와 비스듬한 면',
+        thumbnail: mipmapsThumbnail,
+        load: () => import('./mipmaps'),
+      },
       todo('normal-mapping', '노멀 매핑과 탄젠트 공간'),
       todo('parallax-mapping', '시차 매핑'),
       todo('environment-mapping', '큐브맵과 환경 매핑'),
