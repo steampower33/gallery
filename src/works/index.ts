@@ -5,6 +5,7 @@
 import type { WorkModule } from './types'
 import bvhThumbnail from './bvh/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
+import lowDiscrepancyThumbnail from './low-discrepancy/thumbnail.svg'
 import pathTracingThumbnail from './path-tracing/thumbnail.svg'
 import rayIntersectionThumbnail from './ray-intersection/thumbnail.svg'
 import tvStaticThumbnail from './tv-static/thumbnail.svg'
@@ -116,7 +117,13 @@ export const parts: readonly Part[] = [
         thumbnail: importanceSamplingThumbnail,
         load: () => import('./importance-sampling'),
       },
-      todo('low-discrepancy', '저불일치 수열과 블루 노이즈'),
+      {
+        id: 'low-discrepancy',
+        title: '저불일치 수열과 블루 노이즈',
+        description: '뭉치지 않게 뽑은 표본과, 눈에 덜 거슬리게 흩은 노이즈',
+        thumbnail: lowDiscrepancyThumbnail,
+        load: () => import('./low-discrepancy'),
+      },
       todo('denoising', '디노이징과 시간적 누적'),
     ],
   },
