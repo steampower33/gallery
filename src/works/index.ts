@@ -16,6 +16,7 @@ import bloomThumbnail from './bloom/thumbnail.svg'
 import depthOfFieldThumbnail from './depth-of-field/thumbnail.svg'
 import blurThumbnail from './blur/thumbnail.svg'
 import noiseThumbnail from './noise/thumbnail.svg'
+import sdfRaymarchingThumbnail from './sdf-raymarching/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -431,7 +432,13 @@ export const parts: readonly Part[] = [
         thumbnail: noiseThumbnail,
         load: () => import('./noise'),
       },
-      todo('sdf-raymarching', 'SDF와 레이 마칭'),
+      {
+        id: 'sdf-raymarching',
+        title: 'SDF와 레이 마칭',
+        description: '도형을 가장 가까운 표면까지의 거리로 적고, 그 거리만큼 걸어서 그리는 법. 삼각형 없이 장면을 만든다',
+        thumbnail: sdfRaymarchingThumbnail,
+        load: () => import('./sdf-raymarching'),
+      },
       todo('curves', '베지어, B-스플라인, 서브디비전'),
       todo('marching-cubes', '마칭 큐브'),
       todo('tessellation', '테셀레이션과 변위 매핑'),
