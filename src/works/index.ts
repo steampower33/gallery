@@ -14,6 +14,7 @@ import samplingTheoryThumbnail from './sampling-theory/thumbnail.svg'
 import antialiasingThumbnail from './antialiasing/thumbnail.svg'
 import bloomThumbnail from './bloom/thumbnail.svg'
 import depthOfFieldThumbnail from './depth-of-field/thumbnail.svg'
+import blurThumbnail from './blur/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -403,7 +404,13 @@ export const parts: readonly Part[] = [
         thumbnail: depthOfFieldThumbnail,
         load: () => import('./depth-of-field'),
       },
-      todo('blur', '가우시안 블러와 분리 가능한 필터'),
+      {
+        id: 'blur',
+        title: '가우시안 블러와 분리 가능한 필터',
+        description: '이웃 수백 개를 읽어야 하는 흐림을 가로와 세로로 나누고, 덜 읽고, 작게 줄여서 싸게 만드는 법',
+        thumbnail: blurThumbnail,
+        load: () => import('./blur'),
+      },
     ],
   },
   {
