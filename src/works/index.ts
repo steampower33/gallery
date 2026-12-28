@@ -18,6 +18,7 @@ import blurThumbnail from './blur/thumbnail.svg'
 import noiseThumbnail from './noise/thumbnail.svg'
 import sdfRaymarchingThumbnail from './sdf-raymarching/thumbnail.svg'
 import curvesThumbnail from './curves/thumbnail.svg'
+import marchingCubesThumbnail from './marching-cubes/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -447,7 +448,13 @@ export const parts: readonly Part[] = [
         thumbnail: curvesThumbnail,
         load: () => import('./curves'),
       },
-      todo('marching-cubes', '마칭 큐브'),
+      {
+        id: 'marching-cubes',
+        title: '마칭 큐브',
+        description: '공간에 퍼진 값에서 표면을 뽑아 삼각형으로 만드는 법. 칸마다 모서리 여덟만 보면 된다',
+        thumbnail: marchingCubesThumbnail,
+        load: () => import('./marching-cubes'),
+      },
       todo('tessellation', '테셀레이션과 변위 매핑'),
     ],
   },
