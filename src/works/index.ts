@@ -13,6 +13,7 @@ import gpuDrivenThumbnail from './gpu-driven/thumbnail.svg'
 import samplingTheoryThumbnail from './sampling-theory/thumbnail.svg'
 import antialiasingThumbnail from './antialiasing/thumbnail.svg'
 import bloomThumbnail from './bloom/thumbnail.svg'
+import depthOfFieldThumbnail from './depth-of-field/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -395,7 +396,13 @@ export const parts: readonly Part[] = [
         thumbnail: bloomThumbnail,
         load: () => import('./bloom'),
       },
-      todo('depth-of-field', '피사계 심도와 모션 블러'),
+      {
+        id: 'depth-of-field',
+        title: '피사계 심도와 모션 블러',
+        description: '렌즈에 크기가 있고 셔터가 잠깐 열려 있어서 생기는 흐림. 또렷한 그림 한 장으로 흉내 내는 법과 그 한계',
+        thumbnail: depthOfFieldThumbnail,
+        load: () => import('./depth-of-field'),
+      },
       todo('blur', '가우시안 블러와 분리 가능한 필터'),
     ],
   },
