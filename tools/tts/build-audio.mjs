@@ -76,7 +76,8 @@ if (!jobs.length) process.exit(0)
 const python = [join(TTS, 'venv/Scripts/python.exe'), join(TTS, 'venv/bin/python')].find(existsSync)
 if (!python) throw new Error('.tts/venv 가 없다. 먼저 `npm run audio:setup` 을 실행한다.')
 
-const jobPath = join(TTS, 'job.json')
+// 두 장을 나란히 만들어도 서로 덮어쓰지 않게 작업마다 이름을 달리한다.
+const jobPath = join(TTS, `job-${process.pid}.json`)
 writeFileSync(
   jobPath,
   JSON.stringify({
@@ -90,6 +91,7 @@ writeFileSync(
   }),
 )
 const run = spawnSync(python, [join(import.meta.dirname, 'synth.py'), jobPath], { stdio: 'inherit' })
+rmSync(jobPath, { force: true })
 if (run.status !== 0) throw new Error('음성 생성 실패')
 
 for (const job of jobs) {
