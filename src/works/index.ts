@@ -12,6 +12,7 @@ import environmentMappingThumbnail from './environment-mapping/thumbnail.svg'
 import gpuDrivenThumbnail from './gpu-driven/thumbnail.svg'
 import samplingTheoryThumbnail from './sampling-theory/thumbnail.svg'
 import antialiasingThumbnail from './antialiasing/thumbnail.svg'
+import bloomThumbnail from './bloom/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -387,7 +388,13 @@ export const parts: readonly Part[] = [
         thumbnail: antialiasingThumbnail,
         load: () => import('./antialiasing'),
       },
-      todo('bloom', '블룸'),
+      {
+        id: 'bloom',
+        title: '블룸',
+        description: '화면이 낼 수 없는 밝기를 번짐으로 느끼게 하는 법. 그림을 여러 크기로 줄였다 키우며 빛을 퍼뜨린다',
+        thumbnail: bloomThumbnail,
+        load: () => import('./bloom'),
+      },
       todo('depth-of-field', '피사계 심도와 모션 블러'),
       todo('blur', '가우시안 블러와 분리 가능한 필터'),
     ],
