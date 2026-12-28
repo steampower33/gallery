@@ -15,6 +15,7 @@ import antialiasingThumbnail from './antialiasing/thumbnail.svg'
 import bloomThumbnail from './bloom/thumbnail.svg'
 import depthOfFieldThumbnail from './depth-of-field/thumbnail.svg'
 import blurThumbnail from './blur/thumbnail.svg'
+import noiseThumbnail from './noise/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -423,7 +424,13 @@ export const parts: readonly Part[] = [
         thumbnail: tvStaticThumbnail,
         load: () => import('./tv-static'),
       },
-      todo('noise', '노이즈: value, Perlin, simplex, Worley, fBm'),
+      {
+        id: 'noise',
+        title: '노이즈: value, Perlin, simplex, Worley, fBm',
+        description: '마구잡이이면서 매끄러운 무늬를 만드는 법. 겹치고 접고 비틀어 땅과 구름과 대리석을 만든다',
+        thumbnail: noiseThumbnail,
+        load: () => import('./noise'),
+      },
       todo('sdf-raymarching', 'SDF와 레이 마칭'),
       todo('curves', '베지어, B-스플라인, 서브디비전'),
       todo('marching-cubes', '마칭 큐브'),
