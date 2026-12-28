@@ -34,6 +34,7 @@ import rayIntersectionThumbnail from './ray-intersection/thumbnail.svg'
 import renderingEquationThumbnail from './rendering-equation/thumbnail.svg'
 import shadowMappingThumbnail from './shadow-mapping/thumbnail.svg'
 import stencilThumbnail from './stencil/thumbnail.svg'
+import instancingLodThumbnail from './instancing-lod/thumbnail.svg'
 import lightProbesThumbnail from './light-probes/thumbnail.svg'
 import ssrThumbnail from './ssr/thumbnail.svg'
 import textureFilteringThumbnail from './texture-filtering/thumbnail.svg'
@@ -350,7 +351,13 @@ export const parts: readonly Part[] = [
         thumbnail: cullingThumbnail,
         load: () => import('./culling'),
       },
-      todo('instancing-lod', '인스턴싱과 LOD'),
+      {
+        id: 'instancing-lod',
+        title: '인스턴싱과 LOD',
+        description: '같은 메시 수천 개를 그리기 명령 하나로 그리는 법, 멀리 있는 것은 성긴 메시로 바꿔 그리는 법',
+        thumbnail: instancingLodThumbnail,
+        load: () => import('./instancing-lod'),
+      },
       todo('gpu-driven', '컴퓨트 셰이더와 GPU 드리븐 렌더링'),
     ],
   },
