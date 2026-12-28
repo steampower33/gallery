@@ -9,6 +9,7 @@ import barycentricThumbnail from './barycentric/thumbnail.svg'
 import blendingThumbnail from './blending/thumbnail.svg'
 import bvhThumbnail from './bvh/thumbnail.svg'
 import environmentMappingThumbnail from './environment-mapping/thumbnail.svg'
+import gpuDrivenThumbnail from './gpu-driven/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -358,7 +359,13 @@ export const parts: readonly Part[] = [
         thumbnail: instancingLodThumbnail,
         load: () => import('./instancing-lod'),
       },
-      todo('gpu-driven', '컴퓨트 셰이더와 GPU 드리븐 렌더링'),
+      {
+        id: 'gpu-driven',
+        title: '컴퓨트 셰이더와 GPU 드리븐 렌더링',
+        description: '무엇을 그릴지를 컴퓨트 셰이더가 정하고, 그 결과를 CPU를 거치지 않고 간접 그리기로 바로 그리는 법',
+        thumbnail: gpuDrivenThumbnail,
+        load: () => import('./gpu-driven'),
+      },
     ],
   },
   {
