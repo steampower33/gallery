@@ -17,6 +17,7 @@ import depthOfFieldThumbnail from './depth-of-field/thumbnail.svg'
 import blurThumbnail from './blur/thumbnail.svg'
 import noiseThumbnail from './noise/thumbnail.svg'
 import sdfRaymarchingThumbnail from './sdf-raymarching/thumbnail.svg'
+import curvesThumbnail from './curves/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -439,7 +440,13 @@ export const parts: readonly Part[] = [
         thumbnail: sdfRaymarchingThumbnail,
         load: () => import('./sdf-raymarching'),
       },
-      todo('curves', '베지어, B-스플라인, 서브디비전'),
+      {
+        id: 'curves',
+        title: '베지어, B-스플라인, 서브디비전',
+        description: '점 몇 개로 매끄러운 곡선과 곡면을 만드는 법. 섞은 것을 또 섞고, 모서리를 거듭 깎는다',
+        thumbnail: curvesThumbnail,
+        load: () => import('./curves'),
+      },
       todo('marching-cubes', '마칭 큐브'),
       todo('tessellation', '테셀레이션과 변위 매핑'),
     ],
