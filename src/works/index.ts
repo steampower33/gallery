@@ -10,6 +10,7 @@ import blendingThumbnail from './blending/thumbnail.svg'
 import bvhThumbnail from './bvh/thumbnail.svg'
 import environmentMappingThumbnail from './environment-mapping/thumbnail.svg'
 import gpuDrivenThumbnail from './gpu-driven/thumbnail.svg'
+import samplingTheoryThumbnail from './sampling-theory/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -371,7 +372,13 @@ export const parts: readonly Part[] = [
   {
     title: '안티에일리어싱과 후처리',
     chapters: [
-      todo('sampling-theory', '샘플링 이론과 에일리어싱'),
+      {
+        id: 'sampling-theory',
+        title: '샘플링 이론과 에일리어싱',
+        description: '띄엄띄엄 재면 왜 없던 무늬와 계단이 생기는지, 샘플을 늘리고 흩뜨리고 걸러서 줄이는 법',
+        thumbnail: samplingTheoryThumbnail,
+        load: () => import('./sampling-theory'),
+      },
       todo('antialiasing', 'MSAA, FXAA, TAA'),
       todo('bloom', '블룸'),
       todo('depth-of-field', '피사계 심도와 모션 블러'),
