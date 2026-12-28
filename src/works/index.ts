@@ -13,6 +13,7 @@ import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
 import clippingCullingThumbnail from './clipping-culling/thumbnail.svg'
+import clusteredLightingThumbnail from './clustered-lighting/thumbnail.svg'
 import colorHdrThumbnail from './color-hdr/thumbnail.svg'
 import coordinateSpacesThumbnail from './coordinate-spaces/thumbnail.svg'
 import deferredThumbnail from './deferred/thumbnail.svg'
@@ -334,7 +335,13 @@ export const parts: readonly Part[] = [
         thumbnail: deferredThumbnail,
         load: () => import('./deferred'),
       },
-      todo('clustered-lighting', 'Forward+와 클러스터드 라이팅'),
+      {
+        id: 'clustered-lighting',
+        title: 'Forward+와 클러스터드 라이팅',
+        description: '화면을 칸으로, 다시 깊이로 나눠 칸마다 닿는 광원의 목록을 만들어서 광원 수백 개를 다루는 법',
+        thumbnail: clusteredLightingThumbnail,
+        load: () => import('./clustered-lighting'),
+      },
       todo('culling', '프러스텀 컬링과 오클루전 컬링'),
       todo('instancing-lod', '인스턴싱과 LOD'),
       todo('gpu-driven', '컴퓨트 셰이더와 GPU 드리븐 렌더링'),
