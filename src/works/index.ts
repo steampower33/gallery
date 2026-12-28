@@ -15,6 +15,7 @@ import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
 import clippingCullingThumbnail from './clipping-culling/thumbnail.svg'
 import colorHdrThumbnail from './color-hdr/thumbnail.svg'
 import coordinateSpacesThumbnail from './coordinate-spaces/thumbnail.svg'
+import deferredThumbnail from './deferred/thumbnail.svg'
 import depthBufferThumbnail from './depth-buffer/thumbnail.svg'
 import denoisingThumbnail from './denoising/thumbnail.svg'
 import lowDiscrepancyThumbnail from './low-discrepancy/thumbnail.svg'
@@ -326,7 +327,13 @@ export const parts: readonly Part[] = [
   {
     title: '렌더링 구조',
     chapters: [
-      todo('deferred', '포워드와 디퍼드 렌더링'),
+      {
+        id: 'deferred',
+        title: '포워드와 디퍼드 렌더링',
+        description: '표면의 정보를 먼저 G-버퍼에 적고 조명은 나중에 계산해서, 광원이 많아도 보이는 픽셀만 계산하는 법',
+        thumbnail: deferredThumbnail,
+        load: () => import('./deferred'),
+      },
       todo('clustered-lighting', 'Forward+와 클러스터드 라이팅'),
       todo('culling', '프러스텀 컬링과 오클루전 컬링'),
       todo('instancing-lod', '인스턴싱과 LOD'),
