@@ -11,6 +11,7 @@ import bvhThumbnail from './bvh/thumbnail.svg'
 import environmentMappingThumbnail from './environment-mapping/thumbnail.svg'
 import gpuDrivenThumbnail from './gpu-driven/thumbnail.svg'
 import samplingTheoryThumbnail from './sampling-theory/thumbnail.svg'
+import antialiasingThumbnail from './antialiasing/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -379,7 +380,13 @@ export const parts: readonly Part[] = [
         thumbnail: samplingTheoryThumbnail,
         load: () => import('./sampling-theory'),
       },
-      todo('antialiasing', 'MSAA, FXAA, TAA'),
+      {
+        id: 'antialiasing',
+        title: 'MSAA, FXAA, TAA',
+        description: '덮인 정도만 여러 번 재기, 다 그린 그림 다듬기, 지난 프레임과 섞기. 저마다 고치는 것과 못 고치는 것',
+        thumbnail: antialiasingThumbnail,
+        load: () => import('./antialiasing'),
+      },
       todo('bloom', '블룸'),
       todo('depth-of-field', '피사계 심도와 모션 블러'),
       todo('blur', '가우시안 블러와 분리 가능한 필터'),
