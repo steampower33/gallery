@@ -16,6 +16,7 @@ import clippingCullingThumbnail from './clipping-culling/thumbnail.svg'
 import clusteredLightingThumbnail from './clustered-lighting/thumbnail.svg'
 import colorHdrThumbnail from './color-hdr/thumbnail.svg'
 import coordinateSpacesThumbnail from './coordinate-spaces/thumbnail.svg'
+import cullingThumbnail from './culling/thumbnail.svg'
 import deferredThumbnail from './deferred/thumbnail.svg'
 import depthBufferThumbnail from './depth-buffer/thumbnail.svg'
 import denoisingThumbnail from './denoising/thumbnail.svg'
@@ -342,7 +343,13 @@ export const parts: readonly Part[] = [
         thumbnail: clusteredLightingThumbnail,
         load: () => import('./clustered-lighting'),
       },
-      todo('culling', '프러스텀 컬링과 오클루전 컬링'),
+      {
+        id: 'culling',
+        title: '프러스텀 컬링과 오클루전 컬링',
+        description: '시야 밖에 있거나 다른 것에 가려져서 그릴 필요가 없는 물체를, 그리기 전에 걸러 내는 법',
+        thumbnail: cullingThumbnail,
+        load: () => import('./culling'),
+      },
       todo('instancing-lod', '인스턴싱과 LOD'),
       todo('gpu-driven', '컴퓨트 셰이더와 GPU 드리븐 렌더링'),
     ],
