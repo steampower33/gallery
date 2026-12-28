@@ -19,6 +19,7 @@ import noiseThumbnail from './noise/thumbnail.svg'
 import sdfRaymarchingThumbnail from './sdf-raymarching/thumbnail.svg'
 import curvesThumbnail from './curves/thumbnail.svg'
 import marchingCubesThumbnail from './marching-cubes/thumbnail.svg'
+import tessellationThumbnail from './tessellation/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -455,7 +456,13 @@ export const parts: readonly Part[] = [
         thumbnail: marchingCubesThumbnail,
         load: () => import('./marching-cubes'),
       },
-      todo('tessellation', '테셀레이션과 변위 매핑'),
+      {
+        id: 'tessellation',
+        title: '테셀레이션과 변위 매핑',
+        description: '큰 조각을 필요한 만큼 잘게 나누고 진짜로 밀어 올리는 법. 가까운 곳만 잘게, 틈은 없이',
+        thumbnail: tessellationThumbnail,
+        load: () => import('./tessellation'),
+      },
     ],
   },
   {
