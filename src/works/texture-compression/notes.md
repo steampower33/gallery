@@ -221,6 +221,7 @@ BC7은 블록마다 16바이트를 쓰고, **여덟 가지 방식** 가운데 �
 - [Basis Universal](https://github.com/BinomialLLC/basis_universal): 어느 형식으로든 바꾸는 중간 형식
 - [ARM — ASTC Format Overview](https://github.com/ARM-software/astc-encoder/blob/main/Docs/FormatOverview.md): 블록의 크기를 고르는 형식
 - [Ignacio Castaño — normal map compression](https://www.ludicon.com/castano/blog/?p=1602): 법선 맵을 줄이는 여러 방법
+- [작은 신경망 셰이더](#/works/neural-shader): 재질 한 벌을 신경망에게 외우게 하는 압축
 :::
 
 ## 근거와 참고 자료

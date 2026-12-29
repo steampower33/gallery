@@ -235,6 +235,7 @@ $c_i$는 색, $\alpha_i$는 그 픽셀에서의 진하기다. 앞의 것들이 �
 - [Kerbl 외 — 3D Gaussian Splatting for Real-Time Radiance Field Rendering](https://arxiv.org/abs/2308.04079): 원래의 논문
 - [Yu 외 — Mip-Splatting](https://arxiv.org/abs/2311.16493): 거리가 달라져도 반짝이지 않게
 - [Radl 외 — StopThePop](https://arxiv.org/abs/2402.00525): 돌릴 때 튀지 않게
+- [NeRF](#/works/nerf): 신경망으로 같은 문제를 푸는, 먼저 나온 길
 :::
 
 ## 근거와 참고 자료

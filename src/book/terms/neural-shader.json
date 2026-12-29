@@ -1,0 +1,6 @@
+[
+  {"term": "활성화 함수", "en": "activation function", "mean": "곱하고 더한 값을 꺾거나 출렁이게 하여 곡선을 만들 수 있게 하는 함수", "step": "neuron"},
+  {"term": "신경망 텍스처 압축", "en": "neural texture compression", "mean": "재질 한 벌을 성긴 표와 작은 신경망으로 바꾸어 픽셀마다 풀어 쓰는 압축", "step": "table"},
+  {"term": "협력 벡터", "en": "cooperative vectors", "mean": "셰이더 안에서 그래픽 카드의 행렬 회로를 부르는 기능", "step": "width"},
+  {"term": "확률적 거르기", "en": "stochastic filtering", "mean": "픽셀이 덮은 넓이에서 아무 데나 한 번만 읽고, 여러 프레임을 모아 평균에 이르는 방법", "step": "far"}
+]

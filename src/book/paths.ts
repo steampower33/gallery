@@ -68,6 +68,6 @@ export const paths: readonly ReadingPath[] = [
     id: 'neural',
     title: '신경망과 그래픽',
     goal: '사진에서 공간을 배우고, 셰이더 안에서 신경망을 돌리기까지',
-    chapters: ['rasterization', 'volume-rendering', 'nerf', 'gaussian-splatting', 'texture-compression', 'denoising', 'upscaling'],
+    chapters: ['rasterization', 'volume-rendering', 'nerf', 'gaussian-splatting', 'texture-compression', 'neural-shader', 'denoising', 'upscaling'],
   },
 ]

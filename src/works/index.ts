@@ -50,6 +50,7 @@ import renderGraphThumbnail from './render-graph/thumbnail.svg'
 import rigidBody3dThumbnail from './rigid-body-3d/thumbnail.svg'
 import particleWaterThumbnail from './particle-water/thumbnail.svg'
 import nerfThumbnail from './nerf/thumbnail.svg'
+import neuralShaderThumbnail from './neural-shader/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -729,6 +730,13 @@ export const parts: readonly Part[] = [
         description: '사진 몇 장만 보고 신경망이 공간을 통째로 배운다. 광선을 따라 쌓기, 틀린 만큼 고치기, 물결로 바꾸기, 격자',
         thumbnail: nerfThumbnail,
         load: () => import('./nerf'),
+      },
+      {
+        id: 'neural-shader',
+        title: '작은 신경망 셰이더',
+        description: '재질 한 벌을 외운 신경망이 픽셀마다 그 자리에서 풀어낸다. 꺾은선 더하기, 표와 함께 배우기, 눈금 줄이기, 값과 거르기',
+        thumbnail: neuralShaderThumbnail,
+        load: () => import('./neural-shader'),
       },
     ],
   },
