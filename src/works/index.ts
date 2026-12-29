@@ -87,6 +87,7 @@ import vectorsThumbnail from './vectors/thumbnail.svg'
 import csgThumbnail from './csg/thumbnail.svg'
 import meshSimplificationThumbnail from './mesh-simplification/thumbnail.svg'
 import sparseVoxelsThumbnail from './sparse-voxels/thumbnail.svg'
+import floatingPointThumbnail from './floating-point/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -774,6 +775,18 @@ export const parts: readonly Part[] = [
         description: '3차원 격자에서 비어 있는 곳은 적지 않는 법. 벽돌로 묶기, 해시, 나무와 타일, 비트 가면, 빈 벽돌을 건너뛰는 광선',
         thumbnail: sparseVoxelsThumbnail,
         load: () => import('./sparse-voxels'),
+      },
+    ],
+  },
+  {
+    title: '수치 계산',
+    chapters: [
+      {
+        id: 'floating-point',
+        title: '부동소수점 오차',
+        description: '컴퓨터의 실수는 눈금이 있는 자다. 멀리 가면 떨리는 까닭, 0.1이 없는 까닭, 뺄셈이 위험한 까닭과 고치는 법',
+        thumbnail: floatingPointThumbnail,
+        load: () => import('./floating-point'),
       },
     ],
   },
