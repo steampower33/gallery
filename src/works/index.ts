@@ -37,6 +37,7 @@ import areaLightsThumbnail from './area-lights/thumbnail.svg'
 import toonThumbnail from './toon/thumbnail.svg'
 import oitThumbnail from './oit/thumbnail.svg'
 import oceanThumbnail from './ocean/thumbnail.svg'
+import terrainThumbnail from './terrain/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -619,7 +620,13 @@ export const parts: readonly Part[] = [
         thumbnail: oceanThumbnail,
         load: () => import('./ocean'),
       },
-      todo('terrain', '지형'),
+      {
+        id: 'terrain',
+        title: '지형',
+        description: '노이즈로 산을 세우고 물로 깎는다. 가까운 곳만 촘촘한 고리 모양 격자와 그 사이의 틈 메우기',
+        thumbnail: terrainThumbnail,
+        load: () => import('./terrain'),
+      },
       todo('rigid-body', '강체 물리'),
     ],
   },
