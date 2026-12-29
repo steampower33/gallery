@@ -34,6 +34,7 @@ import upscalingThumbnail from './upscaling/thumbnail.svg'
 import subsurfaceThumbnail from './subsurface/thumbnail.svg'
 import anisotropyThumbnail from './anisotropy/thumbnail.svg'
 import areaLightsThumbnail from './area-lights/thumbnail.svg'
+import toonThumbnail from './toon/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -590,7 +591,13 @@ export const parts: readonly Part[] = [
         thumbnail: areaLightsThumbnail,
         load: () => import('./area-lights'),
       },
-      todo('toon', '툰 렌더링과 외곽선'),
+      {
+        id: 'toon',
+        title: '툰 렌더링과 외곽선',
+        description: '빛을 두 단으로 끊고 가장자리에 먹선을 긋는다. 뒤집은 껍질과 그림에서 선을 찾는 법',
+        thumbnail: toonThumbnail,
+        load: () => import('./toon'),
+      },
       todo('oit', '순서 무관 투명도'),
     ],
   },
