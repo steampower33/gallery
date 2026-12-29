@@ -27,6 +27,7 @@ import fluidsThumbnail from './fluids/thumbnail.svg'
 import clothThumbnail from './cloth/thumbnail.svg'
 import skinningThumbnail from './skinning/thumbnail.svg'
 import gpuSortThumbnail from './gpu-sort/thumbnail.svg'
+import gaussianSplattingThumbnail from './gaussian-splatting/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -529,7 +530,13 @@ export const parts: readonly Part[] = [
         thumbnail: gpuSortThumbnail,
         load: () => import('./gpu-sort'),
       },
-      todo('gaussian-splatting', '가우시안 스플래팅'),
+      {
+        id: 'gaussian-splatting',
+        title: '가우시안 스플래팅',
+        description: '삼각형 없이, 흐릿한 타원체 수만 개를 겹쳐 장면을 그린다. 사진에서 배우는 원리도 그림 한 장으로 돌려 본다',
+        thumbnail: gaussianSplattingThumbnail,
+        load: () => import('./gaussian-splatting'),
+      },
       todo('virtual-geometry', '가시성 버퍼와 가상 지오메트리'),
       todo('restir', 'ReSTIR: 표본을 물려받기'),
       todo('upscaling', '업스케일링'),
