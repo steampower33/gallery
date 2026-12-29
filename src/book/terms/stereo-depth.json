@@ -1,0 +1,7 @@
+[
+  {"term": "시차", "en": "disparity", "mean": "두 사진에서 같은 점이 옆으로 움직인 픽셀 수", "step": "scene"},
+  {"term": "에피폴라 선", "en": "epipolar line", "mean": "한 사진의 점이 다른 사진에서 있을 수 있는 자리를 이은 줄", "step": "line"},
+  {"term": "기선", "en": "baseline", "mean": "두 카메라 사이의 거리", "step": "distance"},
+  {"term": "반전역 정합", "en": "semi-global matching", "mean": "여러 방향의 줄을 따라 매끄러운 답을 고르는 방법", "step": "smooth"},
+  {"term": "가려짐", "en": "occlusion", "mean": "앞의 물체에 막혀 한쪽 카메라에는 안 보이는 것", "step": "hidden"}
+]

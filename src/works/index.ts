@@ -95,6 +95,7 @@ import leastSquaresThumbnail from './least-squares/thumbnail.svg'
 import edgeDetectionThumbnail from './edge-detection/thumbnail.svg'
 import cameraModelThumbnail from './camera-model/thumbnail.svg'
 import featureMatchingThumbnail from './feature-matching/thumbnail.svg'
+import stereoDepthThumbnail from './stereo-depth/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -848,6 +849,13 @@ export const parts: readonly Part[] = [
         description: '두 사진에서 같은 점을 찾아 잇는다. 모서리 고르기, 무늬를 비트로 적기, 틀린 짝을 투표로 걸러 내고 파노라마 붙이기',
         thumbnail: featureMatchingThumbnail,
         load: () => import('./feature-matching'),
+      },
+      {
+        id: 'stereo-depth',
+        title: '스테레오와 깊이',
+        description: '나란히 찍은 두 사진에서 픽셀마다 거리를 잰다. 창 견주기, 이웃과 말을 맞추는 SGM, 한쪽 눈에만 보이는 곳',
+        thumbnail: stereoDepthThumbnail,
+        load: () => import('./stereo-depth'),
       },
     ],
   },
