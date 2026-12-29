@@ -29,6 +29,7 @@ import skinningThumbnail from './skinning/thumbnail.svg'
 import gpuSortThumbnail from './gpu-sort/thumbnail.svg'
 import gaussianSplattingThumbnail from './gaussian-splatting/thumbnail.svg'
 import virtualGeometryThumbnail from './virtual-geometry/thumbnail.svg'
+import restirThumbnail from './restir/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -545,7 +546,13 @@ export const parts: readonly Part[] = [
         thumbnail: virtualGeometryThumbnail,
         load: () => import('./virtual-geometry'),
       },
-      todo('restir', 'ReSTIR: 표본을 물려받기'),
+      {
+        id: 'restir',
+        title: 'ReSTIR: 표본을 물려받기',
+        description: '등불이 수천 개여도 픽셀마다 그림자 광선 몇 개로 버틴다. 잘 고른 하나를 지난 프레임과 이웃에게서 물려받는 법',
+        thumbnail: restirThumbnail,
+        load: () => import('./restir'),
+      },
       todo('upscaling', '업스케일링'),
     ],
   },
