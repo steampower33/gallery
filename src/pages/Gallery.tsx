@@ -401,6 +401,11 @@ export default function Gallery({ page }: { page?: keyof typeof PAGES }) {
           ))}
         </nav>
         <nav className="toc" onMouseLeave={() => setPreview(null)}>
+          {/* 책과 따로 도는 쪽(game/index.html)이라 라우터를 거치지 않는다. */}
+          <a className="toc-item toc-game" href={`${import.meta.env.BASE_URL}game/`}>
+            <span className="toc-title">🦆 폭풍오리</span>
+            <span className="toc-desc">쉬어 가는 게임. 탄막을 피하다가 금빛 탄만 받아친다</span>
+          </a>
           {parts.map((part) => {
             const done = part.chapters.filter(isWritten).length
             return (

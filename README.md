@@ -6,6 +6,8 @@
 
 배포 주소: https://steampower33.github.io/gallery/
 
+책과 따로 도는 게임(폭풍오리)이 `game/index.html`과 `src/game/`에 있다: https://steampower33.github.io/gallery/game/
+
 ## 로컬 실행
 
 Node 20 이상 필요 (CI는 Node 24).
