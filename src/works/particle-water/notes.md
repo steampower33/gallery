@@ -205,6 +205,7 @@ $$\rho_i = \sum_j W\left(|\mathbf{x}_i - \mathbf{x}_j|\right) \qquad W(r) \propt
 - [Zhu, Bridson — Animating Sand as a Fluid (2005)](https://www.cs.ubc.ca/~rbridson/docs/zhu-siggraph05-sandfluid.pdf): 칸과 알갱이를 섞기
 - [The Affine Particle-In-Cell Method](https://disneyanimation.com/publications/the-affine-particle-in-cell-method/): 회전까지 싣고 다니는 알갱이
 - [A Moving Least Squares Material Point Method (2018)](https://yuanming.taichi.graphics/publication/2018-mlsmpm/): 짧은 코드로 물, 눈, 젤리를 함께
+- [블로그 — Bitonic Sort에서 Counting Sort로](https://steampower33.github.io/posts/gpu-sort-bitonic-vs-counting/): 이 방법의 이웃 찾기를 백만 개로 잰 기록
 :::
 
 ## 근거와 참고 자료

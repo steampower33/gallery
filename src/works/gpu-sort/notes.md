@@ -212,6 +212,7 @@ GPU에는 일꾼이 수천 명 있다. 픽셀마다 색을 칠하는 일은 쉽�
 - [Raph Levien — Prefix sum on portable compute shaders](https://raphlinus.github.io/gpu/2021/11/17/prefix-sum-portable.html): 여러 GPU에서 되게 하기의 어려움
 - [What's New in WebGPU (Chrome 134)](https://developer.chrome.com/blog/new-in-webgpu-134): 서브그룹
 - [Blelloch — Prefix Sums and Their Applications](https://www.cs.cmu.edu/~scandal/papers/CMU-CS-90-190.html): 누적합으로 할 수 있는 일들
+- [블로그 — Bitonic Sort에서 Counting Sort로](https://steampower33.github.io/posts/gpu-sort-bitonic-vs-counting/): 물 알갱이 백만 개를 두 방법으로 줄 세우고 잰 기록
 :::
 
 ## 근거와 참고 자료
