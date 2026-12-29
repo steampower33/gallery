@@ -102,6 +102,7 @@ import cnnThumbnail from './cnn/thumbnail.svg'
 import attentionThumbnail from './attention/thumbnail.svg'
 import nextTokenThumbnail from './next-token/thumbnail.svg'
 import fineTuningThumbnail from './fine-tuning/thumbnail.svg'
+import diffusionThumbnail from './diffusion/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -909,6 +910,13 @@ export const parts: readonly Part[] = [
         description: '이미 배운 모델을 조금만 고쳐 말투와 버릇을 바꾼다. 얇은 덧댐 LoRA, 잊어버리기, 사람이 고른 것에서 배우기',
         thumbnail: fineTuningThumbnail,
         load: () => import('./fine-tuning'),
+      },
+      {
+        id: 'diffusion',
+        title: '디퓨전',
+        description: '온통 잡음인 그림을 조금씩 맑게 해서 없던 그림을 만든다. 맑은 모습 맞히기, 걸음 수, 베끼지 않는 까닭, 말 듣게 밀기',
+        thumbnail: diffusionThumbnail,
+        load: () => import('./diffusion'),
       },
     ],
   },

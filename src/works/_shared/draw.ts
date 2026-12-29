@@ -60,7 +60,7 @@ export interface Draw {
   ring(x: number, y: number, radius: number, color: Color, width?: number): void
   arrow(x0: number, y0: number, x1: number, y1: number, color: Color, width?: number): void
   /** 글자. align 은 글자가 놓일 쪽: 'c' 가운데, 'l' 점의 오른쪽으로, 'r' 점의 왼쪽으로. */
-  label(x: number, y: number, text: string, color?: Color, align?: 'c' | 'l' | 'r'): void
+  label(x: number, y: number, text: string, color?: Color, align?: 'c' | 'l' | 'r', size?: number): void
   /** 사진 한 장을 네모에 맞춰 그린다. rgba 는 픽셀마다 네 수(0~255). 같은 key 에 같은 배열을 주면 다시 올리지 않으니, 내용이 바뀌면 새 배열을 준다. */
   image(key: string, rgba: Uint8ClampedArray<ArrayBuffer>, w: number, h: number, box: { x: number; y: number; w: number; h: number }, alpha?: number): void
   end(): void
@@ -235,7 +235,7 @@ export function createDraw(canvas: HTMLCanvasElement, device: GPUDevice, gpu: Gp
       const side = head * 0.5
       draw.tri(x1, y1, bx - uy * side, by + ux * side, bx + uy * side, by - ux * side, color)
     },
-    label(x, y, text, color = COLORS.text, align = 'c') {
+    label(x, y, text, color = COLORS.text, align = 'c', size = 1) {
       let el = labels[used]
       if (!el) {
         el = document.createElement('div')
@@ -247,6 +247,7 @@ export function createDraw(canvas: HTMLCanvasElement, device: GPUDevice, gpu: Gp
       if (el.textContent !== text) el.textContent = text
       el.style.display = ''
       el.style.color = css(color)
+      el.style.fontSize = size === 1 ? '' : `${size}em`
       const shift = align === 'c' ? '-50%' : align === 'r' ? '-100%' : '0'
       el.style.transform = `translate(${x / draw.dpr}px, ${y / draw.dpr}px) translate(${shift}, -50%)`
     },

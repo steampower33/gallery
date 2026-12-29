@@ -1,0 +1,7 @@
+[
+  {"term": "디퓨전 모델", "en": "diffusion model", "mean": "잡음을 조금씩 지우며 자료를 만들어 내는 모델", "step": "scene"},
+  {"term": "디노이저", "en": "denoiser", "mean": "잡음 섞인 것을 보고 맑은 모습을 맞히는 신경망", "step": "guess"},
+  {"term": "샘플링 걸음", "en": "sampling step", "mean": "맞힌 쪽으로 조금 옮기고 다시 묻는 일 한 번", "step": "walk"},
+  {"term": "암기", "en": "memorization", "mean": "배운 자료를 거의 그대로 내놓는 일", "step": "copy"},
+  {"term": "분류기 없는 유도", "en": "classifier-free guidance", "mean": "알려 준 답과 안 알려 준 답의 차이로 더 미는 방법", "step": "push"}
+]

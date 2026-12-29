@@ -6,12 +6,39 @@ import { COLORS, type Color, type Draw } from './draw'
 /** 코드 파일을 글 끝에 싣기 위해 HTML 에서 뜻이 있는 글자를 바꾼다. */
 export const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-/** 왼쪽 위의 설명 줄. n 은 몇째 줄인가. */
+/** 좁고 높은 화면(휴대폰에서 크게 볼 때)인가. 이때는 긴 설명을 두 줄로 나눌 자리를 남긴다. */
+const narrow = (d: Draw) => !d.compact && d.w / d.dpr < 560
+/** 글자 폭의 어림 (em): 한글은 0.88, 나머지는 0.55 */
+const ems = (text: string) => [...text].reduce((sum, c) => sum + (c > '\u2e80' ? 0.88 : c === ' ' ? 0.27 : 0.56), 0)
+
+/** 왼쪽 위의 설명 줄. n 은 몇째 줄인가. 화면보다 길면 글자를 조금 줄이고, 그래도 길면 나누거나 뒤쪽 설명을 뺀다. */
 export function info(d: Draw, n: number, text: string, color: Color = n ? COLORS.dim : COLORS.text): void {
-  d.label(14 * d.dpr, ((d.compact ? 48 : 58) + n * (d.compact ? 16 : 22)) * d.dpr, text, color, 'l')
+  const y = (d.compact ? 48 : 58) + n * (d.compact ? 16 : 22)
+  const room = d.w / d.dpr - 24
+  const em = d.compact ? 10.6 : 13.1
+  const size = (t: string) => Math.max(0.84, Math.min(1, room / (ems(t) * em)))
+  const fits = (t: string) => ems(t) * em * 0.84 <= room
+  const put = (t: string, at: number) => d.label(14 * d.dpr, at * d.dpr, t, color, 'l', size(t))
+  if (fits(text)) return put(text, y)
+  const parts = text.split(' · ')
+  let head = parts[0]!
+  let used = 1
+  while (used < parts.length && fits(`${head} · ${parts[used]}`)) head += ` · ${parts[used++]}`
+  if (!fits(head)) {
+    // 가운뎃점이 없는 긴 문장은 낱말 사이에서 나눈다
+    const words = text.split(' ')
+    let k = words.length
+    while (k > 1 && !fits(words.slice(0, k).join(' '))) k--
+    head = words.slice(0, k).join(' ')
+    put(narrow(d) && n ? head : `${head}…`, y)
+    if (narrow(d) && n) put(words.slice(k).join(' '), y + 17)
+    return
+  }
+  put(head, y)
+  if (narrow(d) && n && used < parts.length) put(parts.slice(used).join(' · '), y + 17)
 }
 /** 설명 줄 n 개가 차지하는 높이 (캔버스 픽셀). 그 아래부터 그림을 놓는다. */
-export const under = (d: Draw, n: number) => ((d.compact ? 42 : 52) + n * (d.compact ? 16 : 22)) * d.dpr
+export const under = (d: Draw, n: number) => ((d.compact ? 42 : narrow(d) ? 68 : 52) + n * (d.compact ? 16 : 22)) * d.dpr
 
 export const mix = (a: Color, b: Color, t: number): Color => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, (a[3] ?? 1) + ((b[3] ?? 1) - (a[3] ?? 1)) * t]
 export const fade = (c: Color, a: number): Color => [c[0], c[1], c[2], a]
