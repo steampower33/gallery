@@ -1,0 +1,6 @@
+[
+  {"term": "관성 텐서", "en": "inertia tensor", "mean": "어느 축으로 돌리든 얼마나 돌리기 어려운지를 알려 주는 값의 묶음", "step": "inertia"},
+  {"term": "테니스 라켓 정리", "en": "tennis racket theorem", "mean": "가운데 축으로 돌린 물체는 저절로 뒤집힌다는 것", "step": "racket"},
+  {"term": "분리 축", "en": "separating axis", "mean": "두 물체를 비추었을 때 그림자 사이에 틈이 보이는 방향. 있으면 닿지 않은 것이다", "step": "axes"},
+  {"term": "닿은 점 묶음", "en": "contact manifold", "mean": "두 물체가 닿은 면을 대신하는 몇 개의 점", "step": "manifold"}
+]

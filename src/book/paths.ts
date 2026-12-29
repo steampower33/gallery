@@ -56,7 +56,7 @@ export const paths: readonly ReadingPath[] = [
     id: 'motion',
     title: '움직이는 것들',
     goal: '뼈대, 걸음, 옷감, 물, 나무토막이 움직이는 방법',
-    chapters: ['transforms', 'quaternions', 'curves', 'skinning', 'inverse-kinematics', 'motion-blending', 'particles', 'cloth', 'rigid-body', 'fluids'],
+    chapters: ['transforms', 'quaternions', 'curves', 'skinning', 'inverse-kinematics', 'motion-blending', 'particles', 'cloth', 'rigid-body', 'rigid-body-3d', 'fluids'],
   },
   {
     id: 'sampling',

@@ -47,6 +47,7 @@ import decalsThumbnail from './decals/thumbnail.svg'
 import textureCompressionThumbnail from './texture-compression/thumbnail.svg'
 import motionBlurThumbnail from './motion-blur/thumbnail.svg'
 import renderGraphThumbnail from './render-graph/thumbnail.svg'
+import rigidBody3dThumbnail from './rigid-body-3d/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -681,6 +682,13 @@ export const parts: readonly Part[] = [
         description: '나무토막을 쌓고 무너뜨린다. 닿은 자리를 찾고, 밀기만 하는 충격량으로 여러 바퀴 고치는 법',
         thumbnail: rigidBodyThumbnail,
         load: () => import('./rigid-body'),
+      },
+      {
+        id: 'rigid-body-3d',
+        title: '3차원 강체',
+        description: '상자가 돌고 부딪히고 쌓인다. 관성 텐서, 뒤집히는 판, 열다섯 축, 면 잘라내기, 마찰과 탑',
+        thumbnail: rigidBody3dThumbnail,
+        load: () => import('./rigid-body-3d'),
       },
     ],
   },
