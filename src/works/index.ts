@@ -41,6 +41,7 @@ import terrainThumbnail from './terrain/thumbnail.svg'
 import rigidBodyThumbnail from './rigid-body/thumbnail.svg'
 import inverseKinematicsThumbnail from './inverse-kinematics/thumbnail.svg'
 import motionBlendingThumbnail from './motion-blending/thumbnail.svg'
+import textRenderingThumbnail from './text-rendering/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -226,6 +227,13 @@ export const parts: readonly Part[] = [
         description: '방향으로 읽는 여섯 장짜리 텍스처로 하늘, 반사, 굴절을 그린다',
         thumbnail: environmentMappingThumbnail,
         load: () => import('./environment-mapping'),
+      },
+      {
+        id: 'text-rendering',
+        title: '글자 그리기',
+        description: '윤곽선에서 거리장까지. 작은 텍스처로 큰 글자를 또렷하게, 세 채널로 모서리를, 곡선을 바로 풀어 끝없이 확대',
+        thumbnail: textRenderingThumbnail,
+        load: () => import('./text-rendering'),
       },
     ],
   },

@@ -1,0 +1,5 @@
+[
+  {"term": "글자 거리장", "en": "signed distance field font", "mean": "텍셀마다 윤곽까지의 거리를 부호와 함께 적어 둔 글자 텍스처", "step": "field"},
+  {"term": "세 채널 거리장", "en": "multi-channel SDF", "mean": "변을 채널 셋에 나누어 적고 중간값으로 읽어 모서리를 지키는 거리장", "step": "three"},
+  {"term": "감김수", "en": "winding number", "mean": "윤곽이 점의 둘레를 몇 번 감는지로, 0이 아니면 글자의 안이다", "step": "inside"}
+]
