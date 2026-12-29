@@ -98,6 +98,7 @@ import featureMatchingThumbnail from './feature-matching/thumbnail.svg'
 import stereoDepthThumbnail from './stereo-depth/thumbnail.svg'
 import bundleAdjustmentThumbnail from './bundle-adjustment/thumbnail.svg'
 import gradientDescentThumbnail from './gradient-descent/thumbnail.svg'
+import cnnThumbnail from './cnn/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -877,6 +878,13 @@ export const parts: readonly Part[] = [
         description: '신경망이 배우는 방법. 손실의 비탈을 내려가고, 기울기는 뒤에서부터 곱해 온다. 작은 신경망이 눈앞에서 점을 가른다',
         thumbnail: gradientDescentThumbnail,
         load: () => import('./gradient-descent'),
+      },
+      {
+        id: 'cnn',
+        title: 'CNN',
+        description: '작은 커널을 사진 어디서나 똑같이 쓰는 신경망. 숫자를 직접 써 보면 알아맞힌다. 배운 커널, 줄이기, 보이는 넓이',
+        thumbnail: cnnThumbnail,
+        load: () => import('./cnn'),
       },
     ],
   },

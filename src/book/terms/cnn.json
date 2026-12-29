@@ -1,0 +1,8 @@
+[
+  {"term": "합성곱 신경망", "en": "convolutional neural network", "mean": "작은 커널을 사진 어디서나 똑같이 쓰는 신경망", "step": "scene"},
+  {"term": "가중치 공유", "en": "weight sharing", "mean": "자리가 달라도 같은 숫자를 쓰는 것", "step": "share"},
+  {"term": "맥스 풀링", "en": "max pooling", "mean": "몇 칸에서 가장 큰 것 하나만 남겨 그림을 줄이는 층", "step": "pool"},
+  {"term": "수용 영역", "en": "receptive field", "mean": "뒤쪽 층의 한 칸이 처음 사진에서 보는 넓이", "step": "field"},
+  {"term": "소프트맥스", "en": "softmax", "mean": "점수들을 모두 더해 1이 되는 확률로 바꾸는 셈", "step": "odd"},
+  {"term": "자료 늘리기", "en": "data augmentation", "mean": "자료를 돌리고 옮기고 흔들어 불리는 일", "step": "learn"}
+]
