@@ -42,6 +42,7 @@ import rigidBodyThumbnail from './rigid-body/thumbnail.svg'
 import inverseKinematicsThumbnail from './inverse-kinematics/thumbnail.svg'
 import motionBlendingThumbnail from './motion-blending/thumbnail.svg'
 import textRenderingThumbnail from './text-rendering/thumbnail.svg'
+import virtualShadowMapsThumbnail from './virtual-shadow-maps/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -314,6 +315,13 @@ export const parts: readonly Part[] = [
         description: '벽에 튕겨 온 빛을 미리 계산해서 표면에 담는 라이트맵, 공간에 담아 움직이는 물체에 쓰는 라이트 프로브',
         thumbnail: lightProbesThumbnail,
         load: () => import('./light-probes'),
+      },
+      {
+        id: 'virtual-shadow-maps',
+        title: '가상 그림자 맵',
+        description: '화면에 필요한 조각만 그려 두고 다시 쓴다. 단계, 페이지 표, 저장소, 그리고 다시 그리기',
+        thumbnail: virtualShadowMapsThumbnail,
+        load: () => import('./virtual-shadow-maps'),
       },
     ],
   },

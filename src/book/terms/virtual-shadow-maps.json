@@ -1,0 +1,6 @@
+[
+  {"term": "가상 그림자 맵", "en": "virtual shadow map", "mean": "아주 큰 그림자 맵이 있는 척하고 화면에 필요한 조각만 만드는 방법", "step": "pages"},
+  {"term": "페이지 표", "en": "page table", "mean": "가상의 조각이 저장소의 어느 칸에 들어 있는지 적은 표", "step": "lookup"},
+  {"term": "클립맵", "en": "clipmap", "mean": "카메라를 가운데 두고 덮는 폭이 두 배씩 넓어지는 같은 해상도의 단계들", "step": "levels"},
+  {"term": "무효화", "en": "invalidation", "mean": "빛이나 물체가 움직여 맞지 않게 된 저장된 결과를 다시 그리도록 표시하는 일", "step": "moving"}
+]

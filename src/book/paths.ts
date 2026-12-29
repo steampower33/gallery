@@ -26,7 +26,7 @@ export const paths: readonly ReadingPath[] = [
     id: 'shadow',
     title: '그림자만',
     goal: '빛이 가려지는 일을 그리는 여러 방법과 저마다의 약점',
-    chapters: ['depth-buffer', 'stencil', 'shadow-mapping', 'cascaded-shadows', 'ambient-occlusion', 'area-lights', 'ray-intersection', 'restir'],
+    chapters: ['depth-buffer', 'stencil', 'shadow-mapping', 'cascaded-shadows', 'virtual-shadow-maps', 'ambient-occlusion', 'area-lights', 'ray-intersection', 'restir'],
   },
   {
     id: 'light',
