@@ -46,6 +46,7 @@ import virtualShadowMapsThumbnail from './virtual-shadow-maps/thumbnail.svg'
 import decalsThumbnail from './decals/thumbnail.svg'
 import textureCompressionThumbnail from './texture-compression/thumbnail.svg'
 import motionBlurThumbnail from './motion-blur/thumbnail.svg'
+import renderGraphThumbnail from './render-graph/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -426,6 +427,13 @@ export const parts: readonly Part[] = [
         description: '무엇을 그릴지를 컴퓨트 셰이더가 정하고, 그 결과를 CPU를 거치지 않고 간접 그리기로 바로 그리는 법',
         thumbnail: gpuDrivenThumbnail,
         load: () => import('./gpu-driven'),
+      },
+      {
+        id: 'render-graph',
+        title: '렌더 그래프',
+        description: '패스마다 읽고 쓰는 것만 적으면 나머지가 정해진다. 안 쓰는 패스 빼기, 메모리 겹쳐 쓰기, 장벽, 두 큐',
+        thumbnail: renderGraphThumbnail,
+        load: () => import('./render-graph'),
       },
     ],
   },

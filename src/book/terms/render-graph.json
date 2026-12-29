@@ -1,0 +1,6 @@
+[
+  {"term": "렌더 그래프", "en": "render graph, frame graph", "mean": "한 프레임의 패스들이 읽고 쓰는 것을 모두 적은 표. 이것으로 순서와 메모리를 정한다", "step": "declare"},
+  {"term": "메모리 겹쳐 쓰기", "en": "memory aliasing", "mean": "쓰이는 때가 겹치지 않는 자원들을 같은 메모리에 놓는 일", "step": "share"},
+  {"term": "장벽", "en": "barrier", "mean": "앞에서 쓴 것이 끝나기를 기다리고, 이제 다르게 쓸 것임을 GPU에 알리는 표시", "step": "barrier"},
+  {"term": "비동기 계산", "en": "async compute", "mean": "그리기와 다른 줄에서 계산 패스를 함께 돌리는 일", "step": "aside"}
+]
