@@ -92,6 +92,7 @@ import odeIntegratorsThumbnail from './ode-integrators/thumbnail.svg'
 import finiteDifferencesThumbnail from './finite-differences/thumbnail.svg'
 import linearSolversThumbnail from './linear-solvers/thumbnail.svg'
 import leastSquaresThumbnail from './least-squares/thumbnail.svg'
+import edgeDetectionThumbnail from './edge-detection/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -819,6 +820,18 @@ export const parts: readonly Part[] = [
         description: '어긋남의 제곱을 가장 작게 만드는 답 찾기. 직선 맞추기에서 가우스-뉴턴과 레벤버그-마쿼트, 두 조각 겹치기까지',
         thumbnail: leastSquaresThumbnail,
         load: () => import('./least-squares'),
+      },
+    ],
+  },
+  {
+    title: '컴퓨터 비전',
+    chapters: [
+      {
+        id: 'edge-detection',
+        title: '합성곱과 에지 검출',
+        description: '이웃 픽셀을 섞는 셈 하나로 흐리게도 또렷하게도 만든다. 밝기의 비탈에서 한 줄짜리 에지를 찾는 캐니까지',
+        thumbnail: edgeDetectionThumbnail,
+        load: () => import('./edge-detection'),
       },
     ],
   },

@@ -1,0 +1,7 @@
+[
+  {"term": "커널", "en": "kernel", "mean": "사진 위로 밀며 곱하고 더하는 작은 숫자판", "step": "slide"},
+  {"term": "합성곱", "en": "convolution", "mean": "커널을 밀고 다니며 겹친 것끼리 곱해서 더하는 셈", "step": "slide"},
+  {"term": "소벨 연산자", "en": "Sobel operator", "mean": "양옆의 차이로 밝기가 변하는 방향과 빠르기를 재는 커널", "step": "arrows"},
+  {"term": "비최대 억제", "en": "non-maximum suppression", "mean": "이웃과 견줘 가장 큰 것만 남기고 지우는 일", "step": "thin"},
+  {"term": "캐니 에지 검출기", "en": "Canny edge detector", "mean": "뭉개고 재고 가늘게 하고 두 문턱으로 잇는 에지 찾기", "step": "link"}
+]
