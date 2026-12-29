@@ -39,6 +39,7 @@ import oitThumbnail from './oit/thumbnail.svg'
 import oceanThumbnail from './ocean/thumbnail.svg'
 import terrainThumbnail from './terrain/thumbnail.svg'
 import rigidBodyThumbnail from './rigid-body/thumbnail.svg'
+import inverseKinematicsThumbnail from './inverse-kinematics/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -631,6 +632,18 @@ export const parts: readonly Part[] = [
         description: '나무토막을 쌓고 무너뜨린다. 닿은 자리를 찾고, 밀기만 하는 충격량으로 여러 바퀴 고치는 법',
         thumbnail: rigidBodyThumbnail,
         load: () => import('./rigid-body'),
+      },
+    ],
+  },
+  {
+    title: '애니메이션',
+    chapters: [
+      {
+        id: 'inverse-kinematics',
+        title: '역운동학',
+        description: '손이 갈 자리에서 관절의 각을 거꾸로 푼다. 두 뼈의 식, CCD, FABRIK, 야코비안과 땅을 딛는 발',
+        thumbnail: inverseKinematicsThumbnail,
+        load: () => import('./inverse-kinematics'),
       },
     ],
   },

@@ -1,0 +1,7 @@
+[
+  {"term": "정운동학", "en": "forward kinematics", "mean": "관절의 각을 어깨부터 차례로 이어 붙여 손의 자리를 구하는 일", "step": "forward"},
+  {"term": "역운동학", "en": "inverse kinematics", "mean": "손이 갈 자리를 먼저 정하고 관절이 돌 각을 거꾸로 구하는 일", "step": "two"},
+  {"term": "CCD", "en": "cyclic coordinate descent", "mean": "끝 관절부터 하나씩, 손이 목표 쪽을 가리키도록 돌리기를 되풀이하는 풀이", "step": "ccd"},
+  {"term": "FABRIK", "en": "forward and backward reaching inverse kinematics", "mean": "각을 잊고 관절의 자리를 양 끝에서 번갈아 당겨 뼈의 길이를 맞추는 풀이", "step": "fabrik"},
+  {"term": "감쇠 최소 제곱", "en": "damped least squares", "mean": "많이 돈 만큼 벌점을 매겨, 쭉 편 팔에서도 관절이 날뛰지 않게 하는 풀이", "step": "singular"}
+]
