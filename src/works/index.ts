@@ -30,6 +30,7 @@ import gpuSortThumbnail from './gpu-sort/thumbnail.svg'
 import gaussianSplattingThumbnail from './gaussian-splatting/thumbnail.svg'
 import virtualGeometryThumbnail from './virtual-geometry/thumbnail.svg'
 import restirThumbnail from './restir/thumbnail.svg'
+import upscalingThumbnail from './upscaling/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -553,7 +554,13 @@ export const parts: readonly Part[] = [
         thumbnail: restirThumbnail,
         load: () => import('./restir'),
       },
-      todo('upscaling', '업스케일링'),
+      {
+        id: 'upscaling',
+        title: '업스케일링',
+        description: '픽셀 넷 가운데 하나만 그리고 나머지는 되살린다. 표본을 흔들어 여러 프레임에 나눠 찍고 움직임을 따라 모으는 법',
+        thumbnail: upscalingThumbnail,
+        load: () => import('./upscaling'),
+      },
     ],
   },
   {
