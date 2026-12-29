@@ -1,0 +1,7 @@
+[
+  {"term": "CSG", "en": "constructive solid geometry", "mean": "도형끼리 더하고 빼고 겹쳐서 모양을 만드는 방법", "step": "scene"},
+  {"term": "감은 수", "en": "winding number", "mean": "한 점에서 볼 때 테두리가 몇 바퀴 도는지 센 수", "step": "winding"},
+  {"term": "이진 공간 분할", "en": "binary space partitioning", "mean": "평면으로 공간을 앞뒤로 가르기를 되풀이해 만든 나무", "step": "solid"},
+  {"term": "부호 판별식", "en": "geometric predicate", "mean": "점이 선의 왼쪽인지 오른쪽인지를 부호로 답하는 셈", "step": "sign"},
+  {"term": "매니폴드", "en": "manifold", "mean": "모든 변을 꼭 두 면이 함께 쓰는 닫힌 표면", "step": "edges"}
+]

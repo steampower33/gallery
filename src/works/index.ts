@@ -84,6 +84,7 @@ import textureFilteringThumbnail from './texture-filtering/thumbnail.svg'
 import transformsThumbnail from './transforms/thumbnail.svg'
 import tvStaticThumbnail from './tv-static/thumbnail.svg'
 import vectorsThumbnail from './vectors/thumbnail.svg'
+import csgThumbnail from './csg/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -750,6 +751,13 @@ export const parts: readonly Part[] = [
         description: '표면을 점이 아니라 높이로 적으면 구멍 둘이 저절로 하나가 된다. 식각, 소식이 오는 쪽, 거리로 되돌리기, 표면 근처만',
         thumbnail: levelSetThumbnail,
         load: () => import('./level-set'),
+      },
+      {
+        id: 'csg',
+        title: 'CSG와 메시 불리언',
+        description: '도형을 더하고 빼고 겹친 곳만 남기기. 점에게 묻기, 변 자르기, 감은 수, 믿을 수 없는 부호, 변의 짝 맞추기',
+        thumbnail: csgThumbnail,
+        load: () => import('./csg'),
       },
     ],
   },
