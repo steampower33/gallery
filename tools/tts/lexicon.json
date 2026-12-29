@@ -358,5 +358,10 @@
   "NeRF": "너프",
   "dB": "데시벨",
   "Sethian": "세시안",
-  "Manifold": "매니폴드"
+  "Manifold": "매니폴드",
+  "NanoVDB": "나노 브이디비",
+  "OpenVDB": "오픈 브이디비",
+  "fVDB": "에프 브이디비",
+  "Taichi": "타이치",
+  "meshoptimizer": "메시 옵티마이저"
 }

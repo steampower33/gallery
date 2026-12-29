@@ -1,0 +1,8 @@
+[
+  {"term": "반쪽 변", "en": "half-edge", "mean": "변 하나를 방향이 반대인 둘로 쪼개 양쪽 삼각형에 나눠 준 것", "step": "half"},
+  {"term": "변 뒤집기", "en": "edge flip", "mean": "두 삼각형이 이루는 네모의 대각선을 반대로 바꾸는 일", "step": "flip"},
+  {"term": "변 접기", "en": "edge collapse", "mean": "변의 두 끝을 한 점으로 모아 삼각형 둘을 없애는 일", "step": "collapse"},
+  {"term": "오일러 수", "en": "Euler characteristic", "mean": "점의 수에서 변의 수를 빼고 면의 수를 더한 값", "step": "collapse"},
+  {"term": "이차 오차", "en": "quadric error metric", "mean": "원래 평면들까지의 거리 제곱을 더해 숫자 열 개로 담은 것", "step": "quadric"},
+  {"term": "프로그레시브 메시", "en": "progressive mesh", "mean": "접은 순서를 적어 두고 원하는 만큼 되짚어 쓰는 모델", "step": "story"}
+]

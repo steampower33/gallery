@@ -85,6 +85,7 @@ import transformsThumbnail from './transforms/thumbnail.svg'
 import tvStaticThumbnail from './tv-static/thumbnail.svg'
 import vectorsThumbnail from './vectors/thumbnail.svg'
 import csgThumbnail from './csg/thumbnail.svg'
+import meshSimplificationThumbnail from './mesh-simplification/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -758,6 +759,13 @@ export const parts: readonly Part[] = [
         description: '도형을 더하고 빼고 겹친 곳만 남기기. 점에게 묻기, 변 자르기, 감은 수, 믿을 수 없는 부호, 변의 짝 맞추기',
         thumbnail: csgThumbnail,
         load: () => import('./csg'),
+      },
+      {
+        id: 'mesh-simplification',
+        title: '메시 자료구조와 단순화',
+        description: '삼각형끼리 누가 이웃인지 적는 법과, 변을 접어 삼각형을 줄이는 법. 반쪽 변, 뒤집기, 접기, 거리 제곱의 합',
+        thumbnail: meshSimplificationThumbnail,
+        load: () => import('./mesh-simplification'),
       },
     ],
   },
