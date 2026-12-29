@@ -1,0 +1,8 @@
+[
+  {"term": "특징점", "en": "feature point", "mean": "두 사진에서 알아보기 쉬운 자리. 주로 모서리", "step": "scene"},
+  {"term": "해리스 모서리 검출기", "en": "Harris corner detector", "mean": "창을 어디로 밀어도 달라지는 자리를 찾는 방법", "step": "corner"},
+  {"term": "기술자", "en": "descriptor", "mean": "특징점 둘레의 무늬를 견주기 쉽게 적은 숫자나 비트", "step": "bits"},
+  {"term": "해밍 거리", "en": "Hamming distance", "mean": "두 비트열에서 서로 다른 비트의 수", "step": "bits"},
+  {"term": "비율 검사", "en": "ratio test", "mean": "첫째와 둘째로 닮은 것이 엇비슷하면 버리는 검사", "step": "ratio"},
+  {"term": "RANSAC", "en": "random sample consensus", "mean": "조금만 뽑아 답을 정하고 가장 많은 편을 얻은 것을 고르는 방법", "step": "line"}
+]

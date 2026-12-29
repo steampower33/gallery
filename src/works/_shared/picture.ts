@@ -111,8 +111,8 @@ function meet(o: V3, r: V3, busy: number): Hit | null {
   return best
 }
 
-/** 사진을 찍는다. f 는 초점거리(픽셀), busy 는 표면이 얼마나 얼룩덜룩한지다. */
-export function photograph(w: number, h: number, f: number, e: Eye, busy = 0.5, samples = 2): Photo {
+/** 사진을 찍는다. f 는 초점거리(픽셀), busy 는 표면이 얼마나 얼룩덜룩한지, fine 은 거기에 얹는 자잘한 무늬다. */
+export function photograph(w: number, h: number, f: number, e: Eye, busy = 0.5, samples = 2, fine = 0): Photo {
   const gray = new Float32Array(w * h)
   const depth = new Float32Array(w * h)
   for (let y = 0; y < h; y++)
@@ -129,7 +129,8 @@ export function photograph(w: number, h: number, f: number, e: Eye, busy = 0.5, 
         const p: V3 = [e.at[0] + r[0] * hit.t, e.at[1] + r[1] * hit.t, e.at[2] + r[2] * hit.t]
         const lit = Math.max(0, dot(hit.n, LIGHT))
         const dark = lit > 0 && meet([p[0] + hit.n[0] * 1e-3, p[1] + hit.n[1] * 1e-3, p[2] + hit.n[2] * 1e-3], LIGHT, 0) ? 0 : 1
-        sum += Math.min(1, hit.paint * (0.2 + 0.95 * lit * dark))
+        const speck = fine ? fine * (mottle(p[0] * 31 + p[2] * 13, p[1] * 31 + p[2] * 27) + mottle(p[0] * 57 - p[2] * 23, p[1] * 57 + p[2] * 43) - 1) : 0
+        sum += Math.min(1, Math.max(0.01, hit.paint + speck) * (0.2 + 0.95 * lit * dark))
         if (k === 0) depth[y * w + x] = hit.t / l
       }
       gray[y * w + x] = Math.sqrt(sum / (samples * samples)) // 사람 눈에 맞춘 밝기

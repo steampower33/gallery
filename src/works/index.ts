@@ -94,6 +94,7 @@ import linearSolversThumbnail from './linear-solvers/thumbnail.svg'
 import leastSquaresThumbnail from './least-squares/thumbnail.svg'
 import edgeDetectionThumbnail from './edge-detection/thumbnail.svg'
 import cameraModelThumbnail from './camera-model/thumbnail.svg'
+import featureMatchingThumbnail from './feature-matching/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -840,6 +841,13 @@ export const parts: readonly Part[] = [
         description: '사진의 한 점은 세상의 반직선 하나다. 초점거리와 자리를 담은 식, 렌즈의 휨, 바둑판을 찍어 숫자를 알아내는 법',
         thumbnail: cameraModelThumbnail,
         load: () => import('./camera-model'),
+      },
+      {
+        id: 'feature-matching',
+        title: '특징점 매칭',
+        description: '두 사진에서 같은 점을 찾아 잇는다. 모서리 고르기, 무늬를 비트로 적기, 틀린 짝을 투표로 걸러 내고 파노라마 붙이기',
+        thumbnail: featureMatchingThumbnail,
+        load: () => import('./feature-matching'),
       },
     ],
   },
