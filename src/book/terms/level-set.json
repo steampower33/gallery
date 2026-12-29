@@ -1,0 +1,7 @@
+[
+  {"term": "레벨셋", "en": "level set", "mean": "표면을 직접 들지 않고 높이가 0인 자리로 나타내는 방법", "step": "height"},
+  {"term": "레벨셋 방정식", "en": "level set equation", "mean": "표면이 앞으로 가는 빠르기만큼 높이를 내리는 식", "step": "move"},
+  {"term": "풍상 차분", "en": "upwind difference", "mean": "소식이 오는 쪽의 칸하고만 차이를 재는 방법", "step": "upwind"},
+  {"term": "쿠랑 조건", "en": "CFL condition", "mean": "한 걸음에 가는 거리가 칸 하나를 넘지 않아야 한다는 조건", "step": "stride"},
+  {"term": "좁은 띠", "en": "narrow band", "mean": "표면 근처의 칸만 들고 셈하는 방법", "step": "band"}
+]

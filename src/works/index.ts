@@ -51,6 +51,7 @@ import rigidBody3dThumbnail from './rigid-body-3d/thumbnail.svg'
 import particleWaterThumbnail from './particle-water/thumbnail.svg'
 import nerfThumbnail from './nerf/thumbnail.svg'
 import neuralShaderThumbnail from './neural-shader/thumbnail.svg'
+import levelSetThumbnail from './level-set/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -737,6 +738,18 @@ export const parts: readonly Part[] = [
         description: '재질 한 벌을 외운 신경망이 픽셀마다 그 자리에서 풀어낸다. 꺾은선 더하기, 표와 함께 배우기, 눈금 줄이기, 값과 거르기',
         thumbnail: neuralShaderThumbnail,
         load: () => import('./neural-shader'),
+      },
+    ],
+  },
+  {
+    title: '형상 다루기',
+    chapters: [
+      {
+        id: 'level-set',
+        title: '레벨셋',
+        description: '표면을 점이 아니라 높이로 적으면 구멍 둘이 저절로 하나가 된다. 식각, 소식이 오는 쪽, 거리로 되돌리기, 표면 근처만',
+        thumbnail: levelSetThumbnail,
+        load: () => import('./level-set'),
       },
     ],
   },
