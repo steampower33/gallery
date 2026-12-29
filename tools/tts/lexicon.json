@@ -360,6 +360,8 @@
   "Sethian": "세시안",
   "Manifold": "매니폴드",
   "Herbie": "허비",
+  "BiCGSTAB": "바이시지스태브",
+  "GMRES": "지엠레스",
   "Math": "매스",
   "fround": "에프라운드",
   "expm": "이엑스피엠",

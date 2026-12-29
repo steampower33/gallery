@@ -1,0 +1,8 @@
+[
+  {"term": "야코비 방법", "en": "Jacobi method", "mean": "모두가 이웃의 옛 값을 보고 한꺼번에 고치는 풀이", "step": "pair"},
+  {"term": "희소 행렬", "en": "sparse matrix", "mean": "거의 다 0이라서 0이 아닌 것만 다루는 행렬", "step": "matrix"},
+  {"term": "가우스-자이델 방법", "en": "Gauss–Seidel method", "mean": "방금 고친 값을 바로 쓰는 풀이", "step": "seidel"},
+  {"term": "SOR", "en": "successive over-relaxation", "mean": "고칠 만큼보다 더 가서 빨리 다가가는 풀이", "step": "over"},
+  {"term": "켤레기울기법", "en": "conjugate gradient method", "mean": "지난 방향을 망치지 않는 방향만 골라 내려가는 풀이", "step": "valley"},
+  {"term": "다중격자법", "en": "multigrid method", "mean": "느긋한 오차를 성긴 칸으로 내려보내 고치는 풀이", "step": "multi"}
+]

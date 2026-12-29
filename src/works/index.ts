@@ -90,6 +90,7 @@ import sparseVoxelsThumbnail from './sparse-voxels/thumbnail.svg'
 import floatingPointThumbnail from './floating-point/thumbnail.svg'
 import odeIntegratorsThumbnail from './ode-integrators/thumbnail.svg'
 import finiteDifferencesThumbnail from './finite-differences/thumbnail.svg'
+import linearSolversThumbnail from './linear-solvers/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -803,6 +804,13 @@ export const parts: readonly Part[] = [
         description: '칸마다 적은 값의 차이로 열과 물결을 푼다. 걸음이 조금만 커도 톱니가 자라 터지는 까닭과 피하는 법',
         thumbnail: finiteDifferencesThumbnail,
         load: () => import('./finite-differences'),
+      },
+      {
+        id: 'linear-solvers',
+        title: '연립방정식 반복 풀이',
+        description: '방정식 수천 개를 조금씩 고쳐 가며 푼다. 야코비와 가우스-자이델이 느려지는 까닭, 켤레기울기와 다중격자가 빠른 까닭',
+        thumbnail: linearSolversThumbnail,
+        load: () => import('./linear-solvers'),
       },
     ],
   },
