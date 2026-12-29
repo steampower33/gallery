@@ -24,6 +24,7 @@ import volumeRenderingThumbnail from './volume-rendering/thumbnail.svg'
 import atmosphereThumbnail from './atmosphere/thumbnail.svg'
 import particlesThumbnail from './particles/thumbnail.svg'
 import fluidsThumbnail from './fluids/thumbnail.svg'
+import clothThumbnail from './cloth/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -500,7 +501,13 @@ export const parts: readonly Part[] = [
         thumbnail: fluidsThumbnail,
         load: () => import('./fluids'),
       },
-      todo('cloth', '천 시뮬레이션'),
+      {
+        id: 'cloth',
+        title: '천 시뮬레이션',
+        description: '점을 격자로 놓고 이웃과의 거리를 지키게 해서 천을 만드는 법. 용수철은 왜 터지고, 거리 맞추기는 왜 안 터지는가',
+        thumbnail: clothThumbnail,
+        load: () => import('./cloth'),
+      },
       todo('skinning', '스키닝과 스켈레탈 애니메이션'),
     ],
   },
