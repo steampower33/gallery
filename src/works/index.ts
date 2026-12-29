@@ -45,6 +45,7 @@ import textRenderingThumbnail from './text-rendering/thumbnail.svg'
 import virtualShadowMapsThumbnail from './virtual-shadow-maps/thumbnail.svg'
 import decalsThumbnail from './decals/thumbnail.svg'
 import textureCompressionThumbnail from './texture-compression/thumbnail.svg'
+import motionBlurThumbnail from './motion-blur/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -465,6 +466,13 @@ export const parts: readonly Part[] = [
         description: '이웃 수백 개를 읽어야 하는 흐림을 가로와 세로로 나누고, 덜 읽고, 작게 줄여서 싸게 만드는 법',
         thumbnail: blurThumbnail,
         load: () => import('./blur'),
+      },
+      {
+        id: 'motion-blur',
+        title: '모션 블러',
+        description: '셔터가 열린 동안의 움직임을 한 장에. 움직임 적어 두기, 타일, 앞뒤 가려 모으기, 두 방향',
+        thumbnail: motionBlurThumbnail,
+        load: () => import('./motion-blur'),
       },
     ],
   },

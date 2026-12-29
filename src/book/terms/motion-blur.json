@@ -1,0 +1,5 @@
+[
+  {"term": "모션 블러", "en": "motion blur", "mean": "셔터가 열린 동안 움직인 것이 번져 보이는 것, 또는 그것을 흉내 내는 처리", "step": "scene"},
+  {"term": "셔터 각도", "en": "shutter angle", "mean": "한 프레임 시간 가운데 셔터가 열린 만큼을 360도에 견준 값", "step": "shutter"},
+  {"term": "이웃 최댓값", "en": "neighbor max", "mean": "둘레의 타일들에서 가장 빠른 움직임을 골라 번져 올 수 있는 것을 알아내는 일", "step": "tile"}
+]
