@@ -32,6 +32,7 @@ import virtualGeometryThumbnail from './virtual-geometry/thumbnail.svg'
 import restirThumbnail from './restir/thumbnail.svg'
 import upscalingThumbnail from './upscaling/thumbnail.svg'
 import subsurfaceThumbnail from './subsurface/thumbnail.svg'
+import anisotropyThumbnail from './anisotropy/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -574,7 +575,13 @@ export const parts: readonly Part[] = [
         thumbnail: subsurfaceThumbnail,
         load: () => import('./subsurface'),
       },
-      todo('anisotropy', '이방성 반사와 머리카락'),
+      {
+        id: 'anisotropy',
+        title: '이방성 반사와 머리카락',
+        description: '솔질한 냄비 뚜껑의 나비 무늬와 머리카락의 윤기. 결을 따라 길게 늘어난 반짝임을 셈하는 법',
+        thumbnail: anisotropyThumbnail,
+        load: () => import('./anisotropy'),
+      },
       todo('area-lights', '면광원'),
       todo('toon', '툰 렌더링과 외곽선'),
       todo('oit', '순서 무관 투명도'),
