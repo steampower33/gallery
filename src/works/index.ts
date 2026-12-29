@@ -96,6 +96,7 @@ import edgeDetectionThumbnail from './edge-detection/thumbnail.svg'
 import cameraModelThumbnail from './camera-model/thumbnail.svg'
 import featureMatchingThumbnail from './feature-matching/thumbnail.svg'
 import stereoDepthThumbnail from './stereo-depth/thumbnail.svg'
+import bundleAdjustmentThumbnail from './bundle-adjustment/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -856,6 +857,13 @@ export const parts: readonly Part[] = [
         description: '나란히 찍은 두 사진에서 픽셀마다 거리를 잰다. 창 견주기, 이웃과 말을 맞추는 SGM, 한쪽 눈에만 보이는 곳',
         thumbnail: stereoDepthThumbnail,
         load: () => import('./stereo-depth'),
+      },
+      {
+        id: 'bundle-adjustment',
+        title: 'SfM과 번들 조정',
+        description: '아무렇게나 찍은 사진들에서 카메라의 자리와 물체의 점을 함께 되찾는다. 네 가지 답, 한 장씩 보태기, 모두 함께 다듬기',
+        thumbnail: bundleAdjustmentThumbnail,
+        load: () => import('./bundle-adjustment'),
       },
     ],
   },

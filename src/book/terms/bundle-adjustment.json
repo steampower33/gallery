@@ -1,0 +1,8 @@
+[
+  {"term": "SfM", "en": "structure from motion", "mean": "사진들에서 카메라의 자리와 물체의 모습을 함께 되찾는 일", "step": "scene"},
+  {"term": "본질 행렬", "en": "essential matrix", "mean": "두 카메라의 돌림과 옮긴 방향을 담은 행렬", "step": "pair"},
+  {"term": "삼각측량", "en": "triangulation", "mean": "여러 카메라의 반직선이 만나는 자리로 점을 구하는 일", "step": "rays"},
+  {"term": "번들 조정", "en": "bundle adjustment", "mean": "카메라와 점을 함께 고쳐 다시 찍은 자리의 어긋남을 줄이는 일", "step": "bundle"},
+  {"term": "슈어 보수", "en": "Schur complement", "mean": "한쪽 모르는 숫자를 먼저 풀어 녹여 넣어 식을 작게 만드는 요령", "step": "sparse"},
+  {"term": "SLAM", "en": "simultaneous localization and mapping", "mean": "움직이면서 자기 자리와 둘레의 지도를 실시간으로 함께 만드는 일", "step": "free"}
+]
