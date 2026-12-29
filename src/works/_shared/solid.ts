@@ -19,7 +19,8 @@ export interface Solid {
   readonly dpr: number
   /** 그림 칸이 낮을 때 (휴대폰의 세로 화면) true. */
   readonly compact: boolean
-  readonly pointer: { down: boolean; dx: number; dy: number }
+  /** 포인터의 눌림, 지난 프레임부터 끈 거리, 자리 (캔버스 픽셀). */
+  readonly pointer: { down: boolean; dx: number; dy: number; x: number; y: number }
   draw(uniforms: Float32Array, list: SolidDraw[], clear: Color): void
   info(n: number, text: string, color?: Color): void
   dispose(): void
@@ -54,17 +55,24 @@ export function createSolid(
   canvas.parentElement?.appendChild(overlay)
   const lines: HTMLDivElement[] = []
 
-  const pointer = { down: false, dx: 0, dy: 0 }
+  const pointer = { down: false, dx: 0, dy: 0, x: 0, y: 0 }
   let x = 0
   let y = 0
   const scale = () => canvas.width / Math.max(1, canvas.getBoundingClientRect().width)
+  const place = (e: PointerEvent) => {
+    const rect = canvas.getBoundingClientRect()
+    pointer.x = (e.clientX - rect.left) * scale()
+    pointer.y = (e.clientY - rect.top) * scale()
+  }
   const down = (e: PointerEvent) => {
+    place(e)
     pointer.down = true
     x = e.clientX
     y = e.clientY
     canvas.setPointerCapture(e.pointerId)
   }
   const move = (e: PointerEvent) => {
+    place(e)
     if (!pointer.down) return
     pointer.dx += (e.clientX - x) * scale()
     pointer.dy += (e.clientY - y) * scale()

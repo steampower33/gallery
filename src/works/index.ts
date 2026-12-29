@@ -22,6 +22,7 @@ import marchingCubesThumbnail from './marching-cubes/thumbnail.svg'
 import tessellationThumbnail from './tessellation/thumbnail.svg'
 import volumeRenderingThumbnail from './volume-rendering/thumbnail.svg'
 import atmosphereThumbnail from './atmosphere/thumbnail.svg'
+import particlesThumbnail from './particles/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -484,7 +485,13 @@ export const parts: readonly Part[] = [
         thumbnail: atmosphereThumbnail,
         load: () => import('./atmosphere'),
       },
-      todo('particles', '파티클 시스템'),
+      {
+        id: 'particles',
+        title: '파티클 시스템',
+        description: '불꽃, 연기, 불티를 작은 알갱이 수만 개로 그리는 법. 태어나고 움직이고 사라지는 것을 GPU가 한꺼번에 셈한다',
+        thumbnail: particlesThumbnail,
+        load: () => import('./particles'),
+      },
       todo('fluids', '유체 시뮬레이션'),
       todo('cloth', '천 시뮬레이션'),
       todo('skinning', '스키닝과 스켈레탈 애니메이션'),
