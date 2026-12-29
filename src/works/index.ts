@@ -25,6 +25,7 @@ import atmosphereThumbnail from './atmosphere/thumbnail.svg'
 import particlesThumbnail from './particles/thumbnail.svg'
 import fluidsThumbnail from './fluids/thumbnail.svg'
 import clothThumbnail from './cloth/thumbnail.svg'
+import skinningThumbnail from './skinning/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -77,9 +78,6 @@ export interface Part {
   title: string
   chapters: readonly Chapter[]
 }
-
-/** 예정 장. */
-const todo = (id: string, title: string): Chapter => ({ id, title })
 
 export const parts: readonly Part[] = [
   {
@@ -508,7 +506,13 @@ export const parts: readonly Part[] = [
         thumbnail: clothThumbnail,
         load: () => import('./cloth'),
       },
-      todo('skinning', '스키닝과 스켈레탈 애니메이션'),
+      {
+        id: 'skinning',
+        title: '스키닝과 스켈레탈 애니메이션',
+        description: '뼈를 움직이면 살이 따라오게 하는 법. 가중치로 섞을 때 팔꿈치가 꺼지는 까닭과 고치는 길, 동작을 섞고 손을 뻗는 법까지',
+        thumbnail: skinningThumbnail,
+        load: () => import('./skinning'),
+      },
     ],
   },
 ]

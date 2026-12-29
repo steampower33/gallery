@@ -185,7 +185,7 @@ npm run audio -- --dry     # 오디오는 만들지 않고 대본만 뽑는다 (
    - 장 끝에 두 절을 둔다. `## 더 나아가기`는 이 장 다음에 갈 방향을 글로 설명하고 논문과 자료 링크를 단다. `## 근거와 참고 자료`는 검증한 날짜와, 본문의 어떤 서술을 어느 출처로 확인했는지를 적는다.
    - 링크 목록은 `::: silent`로 감싸 읽어주기에서 뺀다.
 
-2. `src/works/index.ts`의 `parts`에서 그 장의 `todo(...)`를 실제 항목으로 바꾼다. `load`가 돌려주는 모듈이 인터페이스와 맞지 않으면 타입 에러가 난다.
+2. `src/works/index.ts`의 `parts`에서 알맞은 부에 항목을 더한다. `load`를 빼고 `{ id, title }`만 적으면 예정 장이 된다. `load`가 돌려주는 모듈이 인터페이스와 맞지 않으면 타입 에러가 난다.
 
    ```ts
    import myWorkThumbnail from './my-work/thumbnail.svg'
