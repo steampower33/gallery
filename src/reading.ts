@@ -21,6 +21,7 @@ export function readableBlocks(root: ParentNode): HTMLElement[] {
 const MATH_NAMES: Record<string, string> = {
   theta: '세타', pi: '파이', omega: '오메가', Omega: '오메가', alpha: '알파', beta: '베타', phi: '파이', lambda: '람다',
   cos: '코사인', sin: '사인', tan: '탄젠트', sqrt: '루트', propto: '비례', approx: '약', times: '곱하기', infty: '무한대',
+  Delta: '델타', delta: '델타', gamma: '감마', epsilon: '엡실론', eta: '에타', mu: '뮤', tau: '타우', sigma: '시그마', nabla: '나블라',
 }
 
 /** 수식 안에서 한 낱말로 읽을 이름들. */
@@ -34,7 +35,7 @@ export function spokenText(el: Element): string {
     const tex = math.querySelector('annotation')?.textContent ?? ''
     const plain = tex
       .replace(/\\[,;:! ]/g, ' ')
-      .replace(/\\(mathbf|mathrm|mathit|text|operatorname)\b/g, ' ')
+      .replace(/\\(mathbf|mathrm|mathit|mathsf|text|operatorname)\b/g, ' ')
       .replace(/\\cdot\b/g, ' 내적 ') // 이 책에서 가운뎃점은 벡터의 내적에만 쓴다
       .replace(/\s-\s/g, ' 빼기 ')
       .replace(/\\([a-zA-Z]+)/g, (m, name: string) => (name in MATH_NAMES ? ` ${MATH_NAMES[name]} ` : m))
