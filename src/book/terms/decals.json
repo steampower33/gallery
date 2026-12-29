@@ -1,0 +1,5 @@
+[
+  {"term": "데칼", "en": "decal", "mean": "이미 있는 면 위에 덧붙이는 그림으로, 자국이나 낙서나 표지에 쓴다", "step": "scene"},
+  {"term": "투영 데칼", "en": "projected decal", "mean": "상자 안에 들어온 면에 그림을 나란히 비추어 붙이는 데칼", "step": "box"},
+  {"term": "법선 얹기", "en": "reoriented normal mapping", "mean": "바탕의 법선을 새 위쪽으로 삼고 덧붙일 법선을 그만큼 돌려 합치는 방법", "step": "normal"}
+]

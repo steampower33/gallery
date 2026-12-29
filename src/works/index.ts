@@ -43,6 +43,7 @@ import inverseKinematicsThumbnail from './inverse-kinematics/thumbnail.svg'
 import motionBlendingThumbnail from './motion-blending/thumbnail.svg'
 import textRenderingThumbnail from './text-rendering/thumbnail.svg'
 import virtualShadowMapsThumbnail from './virtual-shadow-maps/thumbnail.svg'
+import decalsThumbnail from './decals/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -235,6 +236,13 @@ export const parts: readonly Part[] = [
         description: '윤곽선에서 거리장까지. 작은 텍스처로 큰 글자를 또렷하게, 세 채널로 모서리를, 곡선을 바로 풀어 끝없이 확대',
         thumbnail: textRenderingThumbnail,
         load: () => import('./text-rendering'),
+      },
+      {
+        id: 'decals',
+        title: '데칼',
+        description: '이미 그려 둔 면 위에 그림을 붙인다. 상자로 투영하기, 늘어짐, 울퉁불퉁함 얹기, 가장자리의 줄',
+        thumbnail: decalsThumbnail,
+        load: () => import('./decals'),
       },
     ],
   },
