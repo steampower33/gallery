@@ -35,6 +35,7 @@ import subsurfaceThumbnail from './subsurface/thumbnail.svg'
 import anisotropyThumbnail from './anisotropy/thumbnail.svg'
 import areaLightsThumbnail from './area-lights/thumbnail.svg'
 import toonThumbnail from './toon/thumbnail.svg'
+import oitThumbnail from './oit/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -598,7 +599,13 @@ export const parts: readonly Part[] = [
         thumbnail: toonThumbnail,
         load: () => import('./toon'),
       },
-      todo('oit', '순서 무관 투명도'),
+      {
+        id: 'oit',
+        title: '순서 무관 투명도',
+        description: '겹친 유리는 그리는 순서에 따라 색이 달라진다. 껍질 벗기기, 픽셀마다 줄 세우기, 무게를 둔 평균으로 순서에서 벗어나는 법',
+        thumbnail: oitThumbnail,
+        load: () => import('./oit'),
+      },
     ],
   },
   {
