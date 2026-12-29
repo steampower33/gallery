@@ -1,0 +1,8 @@
+[
+  {"term": "미세조정", "en": "fine-tuning", "mean": "이미 배운 모델을 새 예문으로 조금 더 가르치는 일", "step": "scene"},
+  {"term": "사전 학습", "en": "pre-training", "mean": "아주 많은 글로 다음 토막 맞히기를 먼저 배우는 단계", "step": "before"},
+  {"term": "파국적 망각", "en": "catastrophic forgetting", "mean": "새것을 배우며 전에 하던 것을 잊어버리는 일", "step": "forget"},
+  {"term": "LoRA", "en": "low-rank adaptation", "mean": "원래 표는 두고 얇은 두 표의 곱만 배워 더하는 방법", "step": "lora"},
+  {"term": "보상 모델", "en": "reward model", "mean": "사람이 고른 것에서 배워 답에 점수를 매기는 모델", "step": "choose"},
+  {"term": "RLHF", "en": "reinforcement learning from human feedback", "mean": "사람이 고른 것을 점수로 삼아 버릇을 고치는 방법", "step": "choose"}
+]

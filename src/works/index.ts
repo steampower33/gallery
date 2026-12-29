@@ -101,6 +101,7 @@ import gradientDescentThumbnail from './gradient-descent/thumbnail.svg'
 import cnnThumbnail from './cnn/thumbnail.svg'
 import attentionThumbnail from './attention/thumbnail.svg'
 import nextTokenThumbnail from './next-token/thumbnail.svg'
+import fineTuningThumbnail from './fine-tuning/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -901,6 +902,13 @@ export const parts: readonly Part[] = [
         description: '글을 토막 내고, 다음 토막의 확률을 내고, 하나를 뽑는다. 이 갤러리의 글을 읽힌 작은 모델이 눈앞에서 써 나간다',
         thumbnail: nextTokenThumbnail,
         load: () => import('./next-token'),
+      },
+      {
+        id: 'fine-tuning',
+        title: '학습과 미세조정',
+        description: '이미 배운 모델을 조금만 고쳐 말투와 버릇을 바꾼다. 얇은 덧댐 LoRA, 잊어버리기, 사람이 고른 것에서 배우기',
+        thumbnail: fineTuningThumbnail,
+        load: () => import('./fine-tuning'),
       },
     ],
   },
