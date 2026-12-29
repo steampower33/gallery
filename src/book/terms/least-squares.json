@@ -1,0 +1,8 @@
+[
+  {"term": "최소제곱법", "en": "least squares", "mean": "어긋남의 제곱을 모두 더해 가장 작게 만드는 답 찾기", "step": "squares"},
+  {"term": "정규방정식", "en": "normal equations", "mean": "어긋남의 그릇에서 바닥이 되는 조건을 적은 식", "step": "bowl"},
+  {"term": "과적합", "en": "overfitting", "mean": "흔들림까지 외워서 새 점에는 맞지 않게 되는 일", "step": "curve"},
+  {"term": "가우스-뉴턴 방법", "en": "Gauss–Newton method", "mean": "어긋남을 곧은 식으로 어림하고 최소제곱을 되풀이하는 방법", "step": "gauss"},
+  {"term": "레벤버그-마쿼트 방법", "en": "Levenberg–Marquardt method", "mean": "걸음에 벌을 매겨 과감함과 조심스러움을 오가는 방법", "step": "careful"},
+  {"term": "ICP", "en": "iterative closest point", "mean": "가까운 점을 짝으로 치고 겹치기를 되풀이하는 방법", "step": "scene"}
+]

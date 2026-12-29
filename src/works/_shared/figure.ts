@@ -72,3 +72,16 @@ export function chart(d: Draw, b: Box, x: readonly [number, number], y: readonly
     },
   }
 }
+
+/** 픽셀마다의 값을 Draw.image 에 줄 색으로 바꾼다. 매 프레임 부르지 말고 값이 바뀔 때만 부른다. */
+export function pixels(values: ArrayLike<number>, color: (v: number, i: number) => Color = gray): Uint8ClampedArray<ArrayBuffer> {
+  const out = new Uint8ClampedArray(values.length * 4)
+  for (let i = 0; i < values.length; i++) {
+    const c = color(values[i]!, i)
+    out[i * 4] = c[0] * 255
+    out[i * 4 + 1] = c[1] * 255
+    out[i * 4 + 2] = c[2] * 255
+    out[i * 4 + 3] = (c[3] ?? 1) * 255
+  }
+  return out
+}

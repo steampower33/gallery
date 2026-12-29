@@ -25,6 +25,18 @@ struct V { @builtin(position) pos: vec4f, @location(0) color: vec4f }
 @vertex fn vs(@location(0) pos: vec2f, @location(1) color: vec4f) -> V { return V(vec4f(pos, 0.0, 1.0), color); }
 @fragment fn fs(v: V) -> @location(0) vec4f { return vec4f(v.color.rgb * v.color.a, v.color.a); }
 `
+// 사진용: 색 자리에 (가로, 세로, _, 진하기)를 실어 보내고, 픽셀을 뭉개지 않고 네모 그대로 보여 준다
+const IMAGE_SHADER = /* wgsl */ `
+struct V { @builtin(position) pos: vec4f, @location(0) at: vec4f }
+@group(0) @binding(0) var image: texture_2d<f32>;
+@vertex fn vs(@location(0) pos: vec2f, @location(1) at: vec4f) -> V { return V(vec4f(pos, 0.0, 1.0), at); }
+@fragment fn fs(v: V) -> @location(0) vec4f {
+  let size = vec2f(textureDimensions(image));
+  let c = textureLoad(image, vec2i(clamp(v.at.xy * size, vec2f(0.0), size - 1.0)), 0);
+  let a = c.a * v.at.w;
+  return vec4f(c.rgb * a, a);
+}
+`
 const FLOATS_PER_VERTEX = 6
 
 export interface Draw {
@@ -49,6 +61,8 @@ export interface Draw {
   arrow(x0: number, y0: number, x1: number, y1: number, color: Color, width?: number): void
   /** 글자. align 은 글자가 놓일 쪽: 'c' 가운데, 'l' 점의 오른쪽으로, 'r' 점의 왼쪽으로. */
   label(x: number, y: number, text: string, color?: Color, align?: 'c' | 'l' | 'r'): void
+  /** 사진 한 장을 네모에 맞춰 그린다. rgba 는 픽셀마다 네 수(0~255). 같은 key 에 같은 배열을 주면 다시 올리지 않으니, 내용이 바뀌면 새 배열을 준다. */
+  image(key: string, rgba: Uint8ClampedArray<ArrayBuffer>, w: number, h: number, box: { x: number; y: number; w: number; h: number }, alpha?: number): void
   end(): void
   dispose(): void
 }
@@ -57,7 +71,7 @@ const css = (c: Color) => `rgb(${Math.round(c[0] * 255)},${Math.round(c[1] * 255
 
 export function createDraw(canvas: HTMLCanvasElement, device: GPUDevice, gpu: GpuContext): Draw {
   const module = device.createShaderModule({ code: SHADER })
-  const pipeline = device.createRenderPipeline({
+  const describe = (module: GPUShaderModule): GPURenderPipelineDescriptor => ({
     layout: 'auto',
     vertex: {
       module,
@@ -88,6 +102,11 @@ export function createDraw(canvas: HTMLCanvasElement, device: GPUDevice, gpu: Gp
     },
     multisample: { count: 4 }, // 비스듬한 선의 계단을 줄인다
   })
+  const pipeline = device.createRenderPipeline(describe(module))
+  // 사진을 쓰는 장에서만 만든다
+  let imagePipeline: GPURenderPipeline | null = null
+  const images = new Map<string, { data: Uint8ClampedArray; texture: GPUTexture; group: GPUBindGroup }>()
+  let shots: { first: number; group: GPUBindGroup }[] = [] // 이번 프레임에 그릴 사진과 그 자리 (몇 번째 꼭짓점부터인가)
 
   let data = new Float32Array(FLOATS_PER_VERTEX * 6000)
   let count = 0 // 지금까지 쌓은 float 수
@@ -155,6 +174,7 @@ export function createDraw(canvas: HTMLCanvasElement, device: GPUDevice, gpu: Gp
     begin() {
       count = 0
       used = 0
+      shots = []
       overlay.style.fontSize = draw.compact ? '0.66rem' : '0.82rem'
     },
     tri(x0, y0, x1, y1, x2, y2, c0, c1 = c0, c2 = c0) {
@@ -230,6 +250,26 @@ export function createDraw(canvas: HTMLCanvasElement, device: GPUDevice, gpu: Gp
       const shift = align === 'c' ? '-50%' : align === 'r' ? '-100%' : '0'
       el.style.transform = `translate(${x / draw.dpr}px, ${y / draw.dpr}px) translate(${shift}, -50%)`
     },
+    image(key, rgba, w, h, b, alpha = 1) {
+      imagePipeline ??= device.createRenderPipeline(describe(device.createShaderModule({ code: IMAGE_SHADER })))
+      let kept = images.get(key)
+      if (!kept || kept.texture.width !== w || kept.texture.height !== h) {
+        kept?.texture.destroy()
+        const texture = device.createTexture({ size: [w, h], format: 'rgba8unorm', usage: GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_DST })
+        const group = device.createBindGroup({ layout: imagePipeline.getBindGroupLayout(0), entries: [{ binding: 0, resource: texture.createView() }] })
+        kept = { data: new Uint8ClampedArray(), texture, group }
+        images.set(key, kept)
+      }
+      if (kept.data !== rgba) {
+        device.queue.writeTexture({ texture: kept.texture }, rgba, { bytesPerRow: w * 4 }, [w, h])
+        kept.data = rgba
+      }
+      shots.push({ first: count / FLOATS_PER_VERTEX, group: kept.group })
+      const [x1, y1] = [b.x + b.w, b.y + b.h]
+      const corner = (u: number, v: number): Color => [u, v, 0, alpha]
+      draw.tri(b.x, b.y, x1, b.y, x1, y1, corner(0, 0), corner(1, 0), corner(1, 1))
+      draw.tri(b.x, b.y, x1, y1, b.x, y1, corner(0, 0), corner(1, 1), corner(0, 1))
+    },
     end() {
       for (let i = used; i < labels.length; i++) labels[i]!.style.display = 'none'
 
@@ -262,7 +302,17 @@ export function createDraw(canvas: HTMLCanvasElement, device: GPUDevice, gpu: Gp
       })
       pass.setPipeline(pipeline)
       pass.setVertexBuffer(0, buffer)
-      pass.draw(count / FLOATS_PER_VERTEX)
+      // 그린 차례대로: 사진을 만날 때마다 파이프라인을 바꿨다가 돌아온다
+      let from = 0
+      for (const shot of shots) {
+        if (shot.first > from) pass.draw(shot.first - from, 1, from)
+        pass.setPipeline(imagePipeline!)
+        pass.setBindGroup(0, shot.group)
+        pass.draw(6, 1, shot.first)
+        pass.setPipeline(pipeline)
+        from = shot.first + 6
+      }
+      pass.draw(count / FLOATS_PER_VERTEX - from, 1, from)
       pass.end()
       device.queue.submit([encoder.finish()])
     },
@@ -274,6 +324,7 @@ export function createDraw(canvas: HTMLCanvasElement, device: GPUDevice, gpu: Gp
       overlay.remove()
       msaa?.destroy()
       buffer.destroy()
+      for (const kept of images.values()) kept.texture.destroy()
     },
   }
   return draw

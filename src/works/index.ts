@@ -91,6 +91,7 @@ import floatingPointThumbnail from './floating-point/thumbnail.svg'
 import odeIntegratorsThumbnail from './ode-integrators/thumbnail.svg'
 import finiteDifferencesThumbnail from './finite-differences/thumbnail.svg'
 import linearSolversThumbnail from './linear-solvers/thumbnail.svg'
+import leastSquaresThumbnail from './least-squares/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -811,6 +812,13 @@ export const parts: readonly Part[] = [
         description: '방정식 수천 개를 조금씩 고쳐 가며 푼다. 야코비와 가우스-자이델이 느려지는 까닭, 켤레기울기와 다중격자가 빠른 까닭',
         thumbnail: linearSolversThumbnail,
         load: () => import('./linear-solvers'),
+      },
+      {
+        id: 'least-squares',
+        title: '최소제곱과 최적화',
+        description: '어긋남의 제곱을 가장 작게 만드는 답 찾기. 직선 맞추기에서 가우스-뉴턴과 레벤버그-마쿼트, 두 조각 겹치기까지',
+        thumbnail: leastSquaresThumbnail,
+        load: () => import('./least-squares'),
       },
     ],
   },
