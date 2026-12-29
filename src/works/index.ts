@@ -36,6 +36,7 @@ import anisotropyThumbnail from './anisotropy/thumbnail.svg'
 import areaLightsThumbnail from './area-lights/thumbnail.svg'
 import toonThumbnail from './toon/thumbnail.svg'
 import oitThumbnail from './oit/thumbnail.svg'
+import oceanThumbnail from './ocean/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -611,7 +612,13 @@ export const parts: readonly Part[] = [
   {
     title: '자연과 물리',
     chapters: [
-      todo('ocean', '바다'),
+      {
+        id: 'ocean',
+        title: '바다',
+        description: '파도 하나에서 시작해 수십만 개를 푸리에 변환으로 더한다. 뾰족한 마루, 거품, 비스듬한 물의 거울',
+        thumbnail: oceanThumbnail,
+        load: () => import('./ocean'),
+      },
       todo('terrain', '지형'),
       todo('rigid-body', '강체 물리'),
     ],
