@@ -1,0 +1,7 @@
+[
+  {"term": "유한차분", "en": "finite difference", "mean": "이웃한 칸의 차이로 기울기와 굽은 정도를 어림하는 방법", "step": "slope"},
+  {"term": "폰 노이만 안정성 분석", "en": "von Neumann stability analysis", "mean": "물결 무늬마다 한 걸음에 몇 배가 되는지 따지는 방법", "step": "waves"},
+  {"term": "크랭크-니컬슨 방법", "en": "Crank–Nicolson method", "mean": "옛 값과 새 값을 반씩 쓰는 풀이. 시간 쪽으로 2차", "step": "half"},
+  {"term": "경계 조건", "en": "boundary condition", "mean": "끝 칸의 없는 이웃을 무엇으로 칠지 정한 것", "step": "edge"},
+  {"term": "풍상 차분", "en": "upwind scheme", "mean": "흘러오는 쪽의 이웃만 보고 나르는 방법", "step": "carry"}
+]

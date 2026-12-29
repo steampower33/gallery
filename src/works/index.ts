@@ -89,6 +89,7 @@ import meshSimplificationThumbnail from './mesh-simplification/thumbnail.svg'
 import sparseVoxelsThumbnail from './sparse-voxels/thumbnail.svg'
 import floatingPointThumbnail from './floating-point/thumbnail.svg'
 import odeIntegratorsThumbnail from './ode-integrators/thumbnail.svg'
+import finiteDifferencesThumbnail from './finite-differences/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -795,6 +796,13 @@ export const parts: readonly Part[] = [
         description: '시간을 뚝뚝 끊어 가는 여섯 가지 방법. 행성이 날아가 버리는 까닭, 에너지가 새지 않는 순서, 뻣뻣한 식과 걸음 조절',
         thumbnail: odeIntegratorsThumbnail,
         load: () => import('./ode-integrators'),
+      },
+      {
+        id: 'finite-differences',
+        title: '유한차분과 안정성',
+        description: '칸마다 적은 값의 차이로 열과 물결을 푼다. 걸음이 조금만 커도 톱니가 자라 터지는 까닭과 피하는 법',
+        thumbnail: finiteDifferencesThumbnail,
+        load: () => import('./finite-differences'),
       },
     ],
   },
