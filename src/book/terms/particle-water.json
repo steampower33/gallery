@@ -1,0 +1,5 @@
+[
+  {"term": "위치 기반 유체", "en": "position based fluids", "mean": "알갱이의 자리를 직접 고쳐 어디서나 물의 밀도를 맞추는 방법", "step": "solve"},
+  {"term": "둘레 무게", "en": "smoothing kernel", "mean": "가까운 이웃일수록 크게 치고 정해 둔 거리에서 0이 되는 언덕 모양의 함수", "step": "density"},
+  {"term": "화면 공간 유체", "en": "screen space fluid rendering", "mean": "알갱이를 공으로 그린 깊이 그림을 다듬어 물의 표면처럼 칠하는 방법", "step": "depth"}
+]

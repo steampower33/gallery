@@ -48,6 +48,7 @@ import textureCompressionThumbnail from './texture-compression/thumbnail.svg'
 import motionBlurThumbnail from './motion-blur/thumbnail.svg'
 import renderGraphThumbnail from './render-graph/thumbnail.svg'
 import rigidBody3dThumbnail from './rigid-body-3d/thumbnail.svg'
+import particleWaterThumbnail from './particle-water/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -689,6 +690,13 @@ export const parts: readonly Part[] = [
         description: '상자가 돌고 부딪히고 쌓인다. 관성 텐서, 뒤집히는 판, 열다섯 축, 면 잘라내기, 마찰과 탑',
         thumbnail: rigidBody3dThumbnail,
         load: () => import('./rigid-body-3d'),
+      },
+      {
+        id: 'particle-water',
+        title: '입자로 만드는 물',
+        description: '수만 개의 알갱이가 물처럼 흐른다. 밀도 재기, 이웃 찾기, 자리 고치기, 매끈한 표면 씌우기',
+        thumbnail: particleWaterThumbnail,
+        load: () => import('./particle-water'),
       },
     ],
   },
