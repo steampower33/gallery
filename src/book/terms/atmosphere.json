@@ -1,0 +1,5 @@
+[
+  {"term": "레일리 산란", "en": "Rayleigh scattering", "mean": "파장보다 훨씬 작은 분자가 빛을 튕기는 것으로 짧은 파장일수록 훨씬 세다", "step": "tube"},
+  {"term": "미 산란", "en": "Mie scattering", "mean": "먼지나 물방울처럼 큰 알갱이가 색을 별로 가리지 않고 앞으로 많이 튕기는 것", "step": "dust"},
+  {"term": "공기 원근법", "en": "aerial perspective", "mean": "사이의 공기 때문에 먼 것일수록 푸르스름하고 옅게 보이는 것", "step": "far"}
+]

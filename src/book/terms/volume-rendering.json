@@ -1,0 +1,7 @@
+[
+  {"term": "참여 매질", "en": "participating medium", "mean": "구름이나 안개처럼 표면 없이 빛이 속을 지나며 막히고 튀는 것", "step": "scene"},
+  {"term": "투과율", "en": "transmittance", "mean": "매질을 지나며 막히지 않고 살아남는 빛의 비율", "step": "beam"},
+  {"term": "비어–람베르트 법칙", "en": "Beer-Lambert law", "mean": "빛이 매질 속을 지난 거리에 따라 지수 함수로 줄어든다는 법칙", "step": "beam"},
+  {"term": "알베도", "en": "albedo", "mean": "알갱이에 부딪힌 빛 가운데 먹히지 않고 튀는 쪽의 비율", "step": "absorb"},
+  {"term": "위상 함수", "en": "phase function", "mean": "알갱이에 부딪힌 빛이 방향마다 얼마나 튀는지를 적은 함수", "step": "phase"}
+]

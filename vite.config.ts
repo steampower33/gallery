@@ -4,6 +4,7 @@ import { join, normalize, resolve } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import notes from './vite-plugin-notes'
+import search from './vite-plugin-search'
 
 // 읽어주기 오디오는 별도 저장소(gallery-audio)에 있고, 배포된 사이트에서는 /gallery-audio/ 로 온다.
 // 개발 서버와 미리보기 서버에서는 옆 폴더(../gallery-audio)의 파일을 같은 경로로 내준다.
@@ -36,5 +37,5 @@ function localAudio(): Plugin {
 // GitHub Pages 프로젝트 사이트 경로: https://steampower33.github.io/gallery/
 export default defineConfig({
   base: '/gallery/',
-  plugins: [react(), notes(), localAudio()],
+  plugins: [react(), notes(), search(), localAudio()],
 })

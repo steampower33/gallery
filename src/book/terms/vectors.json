@@ -1,0 +1,6 @@
+[
+  {"term": "정규화", "en": "normalization", "mean": "벡터를 자기 길이로 나눠 방향만 남기고 길이를 1로 만드는 것", "step": "vector"},
+  {"term": "내적", "en": "dot product", "mean": "같은 성분끼리 곱해 더한 수로, 두 벡터가 얼마나 같은 쪽을 보는지 알려 준다", "step": "dot"},
+  {"term": "외적", "en": "cross product", "mean": "3차원에서 두 벡터에 모두 수직이고 길이가 평행사변형 넓이인 벡터", "step": "cross"},
+  {"term": "Lambert의 코사인 법칙", "en": "Lambert's cosine law", "mean": "면이 받는 밝기가 법선과 빛 방향 사이각의 코사인에 비례한다는 법칙", "step": "light"}
+]

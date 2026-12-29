@@ -1,0 +1,6 @@
+[
+  {"term": "노멀 매핑", "en": "normal mapping", "mean": "모양은 그대로 두고 픽셀마다 법선만 바꿔 요철이 있어 보이게 하는 방법", "step": "bump"},
+  {"term": "노멀 맵", "en": "normal map", "mean": "픽셀마다 쓸 법선 방향을 색 대신 적어 둔 텍스처", "step": "map"},
+  {"term": "접선 공간", "en": "tangent space", "mean": "표면에 붙어 접선, 종접선, 법선을 세 축으로 삼는 좌표계", "step": "sphere"},
+  {"term": "TBN 행렬", "en": "TBN matrix", "mean": "접선, 종접선, 법선을 열로 세워 노멀 맵의 법선을 옮기는 행렬", "step": "tbn"}
+]

@@ -1,0 +1,6 @@
+[
+  {"term": "누적합", "en": "prefix sum", "mean": "칸마다 내 앞까지의 값을 모두 더한 것", "step": "chain"},
+  {"term": "골라내기", "en": "stream compaction", "mean": "남길 것의 수를 누적합으로 구해 살아남은 것만 빈틈없이 모으는 일", "step": "compact"},
+  {"term": "기수 정렬", "en": "radix sort", "mean": "값을 견주지 않고 낮은 자리부터 한 자리씩 세어 줄 세우는 정렬", "step": "digits"},
+  {"term": "안정 정렬", "en": "stable sort", "mean": "자리의 값이 같은 것끼리는 원래의 순서를 그대로 지키는 정렬", "step": "stable"}
+]

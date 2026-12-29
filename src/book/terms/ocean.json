@@ -1,0 +1,6 @@
+[
+  {"term": "거스트너 파도", "en": "Gerstner wave", "mean": "점을 위아래와 함께 옆으로도 움직여 마루가 뾰족한 파도를 만드는 식", "step": "gerstner"},
+  {"term": "파도 스펙트럼", "en": "wave spectrum", "mean": "어떤 길이와 방향의 파도를 얼마나 세게 넣을지를 정한 표", "step": "spectrum"},
+  {"term": "빠른 푸리에 변환", "en": "fast Fourier transform", "mean": "고르게 놓인 파도 수만 개의 합을 절반씩 나눠 빠르게 구하는 방법", "step": "fft"},
+  {"term": "야코비안", "en": "Jacobian", "mean": "물을 옆으로 민 뒤 작은 네모의 넓이가 몇 배가 되었는지 나타내는 값", "step": "foam"}
+]

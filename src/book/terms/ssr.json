@@ -1,0 +1,4 @@
+[
+  {"term": "스크린 공간 반사", "en": "screen space reflections", "mean": "반사 광선을 걸으며 화면의 깊이와 견줘 닿은 픽셀의 색을 가져오는 방법", "step": "idea"},
+  {"term": "두께 가정", "en": "thickness", "mean": "광선이 표면 뒤 이만큼 안에 있을 때만 닿은 것으로 치는 가정값", "step": "thickness"}
+]

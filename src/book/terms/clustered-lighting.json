@@ -1,0 +1,5 @@
+[
+  {"term": "타일드 셰이딩", "en": "tiled shading", "mean": "화면을 칸으로 나누고 칸마다 닿을 수 있는 광원 목록을 만들어 쓰는 방법", "step": "tiles"},
+  {"term": "Forward+", "en": "Forward+", "mean": "타일별 광원 목록을 포워드 렌더링에 쓰는 방식", "step": "depth"},
+  {"term": "클러스터드 셰이딩", "en": "clustered shading", "mean": "화면의 칸을 깊이로도 잘라 방마다 광원 목록을 만드는 방법", "step": "cluster"}
+]

@@ -1,0 +1,4 @@
+[
+  {"term": "아핀 보간", "en": "affine interpolation", "mean": "화면에서 구한 비율로 꼭짓점 값을 그대로 섞는 보간", "step": "warp"},
+  {"term": "원근 보정 보간", "en": "perspective-correct interpolation", "mean": "값을 w로 나눠 섞은 뒤 w의 역수를 섞은 값으로 나눠 원근을 맞추는 보간", "step": "correct"}
+]

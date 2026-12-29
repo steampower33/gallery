@@ -1,0 +1,6 @@
+[
+  {"term": "업스케일링", "en": "upscaling", "mean": "화면을 작게 그린 뒤 큰 크기로 되살리는 일", "step": "scene"},
+  {"term": "지터", "en": "jitter", "mean": "프레임마다 표본의 자리를 픽셀 안에서 조금씩 옮겨 그리는 것", "step": "jitter"},
+  {"term": "움직임 벡터", "en": "motion vector", "mean": "이 픽셀에 보이는 것이 지난 프레임에 어디 있었는지를 적은 값", "step": "follow"},
+  {"term": "프레임 생성", "en": "frame generation", "mean": "그린 두 장 사이의 그림을 움직임을 따라 만들어 끼워 넣는 일", "step": "between"}
+]

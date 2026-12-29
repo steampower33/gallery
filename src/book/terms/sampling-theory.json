@@ -1,0 +1,7 @@
+[
+  {"term": "샘플링", "en": "sampling", "mean": "이어져 있는 신호를 띄엄띄엄 재는 일", "step": "wave"},
+  {"term": "샘플링 정리", "en": "sampling theorem", "mean": "가장 빠른 진동의 두 배보다 자주 재면 원래 신호를 되살릴 수 있다는 정리", "step": "fewer"},
+  {"term": "에일리어싱", "en": "aliasing", "mean": "재는 간격이 넓어 빠른 진동이 느린 진동으로 둔갑해 나타나는 현상", "step": "alias"},
+  {"term": "슈퍼샘플링", "en": "supersampling", "mean": "픽셀 하나에서 여러 점을 재서 평균을 내는 방법", "step": "more"},
+  {"term": "재구성 필터", "en": "reconstruction filter", "mean": "샘플을 평균 낼 때 자리에 따라 주는 무게의 모양", "step": "filter"}
+]

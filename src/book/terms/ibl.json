@@ -1,0 +1,6 @@
+[
+  {"term": "이미지 기반 조명", "en": "image based lighting", "mean": "주변 풍경을 담은 HDR 그림 전체를 광원으로 쓰는 방법", "step": "mirror"},
+  {"term": "구면 조화 함수", "en": "spherical harmonics", "mean": "구 위의 무늬를 완만한 것부터 자잘한 것까지의 합으로 적는 기본 무늬", "step": "sh"},
+  {"term": "흐린 풍경", "en": "prefiltered environment map", "mean": "반사광에 쓰려고 거칠기마다 미리 평균해 밉 단계에 담은 큐브맵", "step": "prefilter"},
+  {"term": "BRDF 표", "en": "BRDF lookup table", "mean": "보는 각도와 거칠기로 읽어 반사율에 곱할 값과 더할 값을 얻는 표", "step": "lut"}
+]

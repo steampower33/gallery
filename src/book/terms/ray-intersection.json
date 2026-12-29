@@ -1,0 +1,5 @@
+[
+  {"term": "교차 검사", "en": "intersection test", "mean": "광선이 도형에 맞는지, 맞으면 얼마나 먼 곳인지 푸는 계산", "step": "ray"},
+  {"term": "판별식", "en": "discriminant", "mean": "2차 방정식의 제곱근 안의 값. 부호로 구를 빗나가는지 알 수 있다", "step": "sphere"},
+  {"term": "자기 교차", "en": "self intersection", "mean": "광선이 오차 때문에 자기가 출발한 표면에 다시 맞는 현상", "step": "shadow"}
+]

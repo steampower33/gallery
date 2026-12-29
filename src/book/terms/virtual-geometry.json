@@ -1,0 +1,5 @@
+[
+  {"term": "가시성 버퍼", "en": "visibility buffer", "mean": "픽셀마다 색 대신 어느 삼각형이 보이는지만 적어 둔 그림", "step": "names"},
+  {"term": "조각", "en": "cluster", "mean": "함께 고르고 버리는 삼각형 128개 안팎의 묶음", "step": "clusters"},
+  {"term": "눈감을 오차", "en": "error threshold", "mean": "화면의 몇 픽셀까지 어긋남을 허용할지 정해 조각의 정밀도를 고르는 값", "step": "error"}
+]

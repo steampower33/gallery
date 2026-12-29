@@ -1,0 +1,7 @@
+[
+  {"term": "미세면", "en": "microfacet", "mean": "표면을 덮고 있다고 보는 아주 작은 평평한 거울 조각", "step": "microfacet"},
+  {"term": "GGX 분포", "en": "GGX distribution", "mean": "중간 벡터 쪽을 보는 미세면의 양을 적는, 꼬리가 긴 분포", "step": "d"},
+  {"term": "Cook-Torrance 모델", "en": "Cook-Torrance model", "mean": "분포, 가림, 프레넬을 곱해 반사광을 구하는 미세면 모델", "step": "specular"},
+  {"term": "거칠기", "en": "roughness", "mean": "0이면 거울, 1이면 완전히 무광인 재질의 숫자", "step": "overview"},
+  {"term": "금속성", "en": "metallic", "mean": "비금속이면 0, 금속이면 1로 적는 재질의 숫자", "step": "overview"}
+]

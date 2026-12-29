@@ -1,0 +1,67 @@
+// 읽는 길: 한 주제를 따라 고른 장들의 순서. 목차와 따로, 목적이 있을 때 고른다.
+
+export interface ReadingPath {
+  /** 주소의 ?path= 값. 한번 정하면 바꾸지 않는다. */
+  id: string
+  title: string
+  /** 다 읽으면 무엇을 알게 되나. */
+  goal: string
+  chapters: readonly string[]
+}
+
+export const paths: readonly ReadingPath[] = [
+  {
+    id: 'first',
+    title: '처음이라면',
+    goal: '꼭짓점 하나가 화면의 색이 되기까지. 나머지 모든 장의 바탕이다',
+    chapters: ['vectors', 'transforms', 'coordinate-spaces', 'projection', 'rasterization', 'barycentric', 'depth-buffer', 'texture-filtering', 'mipmaps', 'blinn-phong'],
+  },
+  {
+    id: 'game',
+    title: '요즘 게임 화면 한 장',
+    goal: '게임 한 프레임에 들어가는 것들을 그리는 순서대로',
+    chapters: ['culling', 'instancing-lod', 'deferred', 'normal-mapping', 'pbr', 'ibl', 'cascaded-shadows', 'ambient-occlusion', 'clustered-lighting', 'color-hdr', 'bloom', 'antialiasing', 'upscaling'],
+  },
+  {
+    id: 'shadow',
+    title: '그림자만',
+    goal: '빛이 가려지는 일을 그리는 여러 방법과 저마다의 약점',
+    chapters: ['depth-buffer', 'stencil', 'shadow-mapping', 'cascaded-shadows', 'ambient-occlusion', 'area-lights', 'ray-intersection', 'restir'],
+  },
+  {
+    id: 'light',
+    title: '빛을 제대로',
+    goal: '빛의 식 하나를 세우고, 그것을 점점 정확하게 푼다',
+    chapters: ['blinn-phong', 'rendering-equation', 'pbr', 'environment-mapping', 'ibl', 'light-probes', 'area-lights', 'subsurface', 'anisotropy'],
+  },
+  {
+    id: 'ray',
+    title: '레이 트레이싱',
+    goal: '광선 하나에서 출발해 잡음 없는 그림까지',
+    chapters: ['vectors', 'ray-intersection', 'bvh', 'rendering-equation', 'path-tracing', 'importance-sampling', 'low-discrepancy', 'denoising', 'restir'],
+  },
+  {
+    id: 'gpu',
+    title: 'GPU 에게 맡기기',
+    goal: '계산 셰이더로 수백만 개를 다루는 법',
+    chapters: ['instancing-lod', 'culling', 'gpu-sort', 'gpu-driven', 'clustered-lighting', 'particles', 'gaussian-splatting', 'virtual-geometry'],
+  },
+  {
+    id: 'nature',
+    title: '자연을 만들기',
+    goal: '사진 한 장 없이 산과 바다와 하늘을 셈으로 만든다',
+    chapters: ['noise', 'sdf-raymarching', 'volume-rendering', 'atmosphere', 'tessellation', 'terrain', 'ocean', 'fluids'],
+  },
+  {
+    id: 'motion',
+    title: '움직이는 것들',
+    goal: '뼈대, 옷감, 물, 나무토막이 움직이는 방법',
+    chapters: ['transforms', 'quaternions', 'curves', 'skinning', 'particles', 'cloth', 'rigid-body', 'fluids'],
+  },
+  {
+    id: 'sampling',
+    title: '계단과 잡음 없애기',
+    goal: '화면이 자글거리는 까닭은 하나다. 표본이 모자라서',
+    chapters: ['sampling-theory', 'texture-filtering', 'mipmaps', 'blur', 'antialiasing', 'low-discrepancy', 'denoising', 'upscaling'],
+  },
+]

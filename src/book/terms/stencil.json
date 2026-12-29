@@ -1,0 +1,5 @@
+[
+  {"term": "스텐실 버퍼", "en": "stencil buffer", "mean": "픽셀마다 작은 정수 하나를 적어 두는 버퍼로, 뜻은 쓰는 쪽이 붙인다", "step": "buffer"},
+  {"term": "스텐실 테스트", "en": "stencil test", "mean": "기준값과 버퍼의 값을 견줘 그 픽셀에 그릴지를 가리는 검사", "step": "test"},
+  {"term": "그림자 볼륨", "en": "shadow volume", "mean": "그림자 공간의 앞뒤 면에서 값을 올리고 내려 그늘을 가려내는 기법", "step": "count"}
+]

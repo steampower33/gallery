@@ -1,0 +1,6 @@
+[
+  {"term": "포워드 렌더링", "en": "forward rendering", "mean": "물체를 그리면서 그 자리에서 모든 광원의 조명까지 계산하는 방식", "step": "forward"},
+  {"term": "오버드로", "en": "overdraw", "mean": "한 픽셀이 여러 번 그려져 앞선 계산이 버려지는 것", "step": "forward"},
+  {"term": "G-버퍼", "en": "G-buffer", "mean": "픽셀마다 바탕색, 법선, 깊이 같은 표면 정보를 적어 둔 텍스처 묶음", "step": "gbuffer"},
+  {"term": "디퍼드 렌더링", "en": "deferred rendering", "mean": "표면 정보를 먼저 적고 조명은 나중에 화면에서 계산하는 방식", "step": "lighting"}
+]

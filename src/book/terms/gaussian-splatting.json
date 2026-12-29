@@ -1,0 +1,5 @@
+[
+  {"term": "가우시안 스플래팅", "en": "Gaussian splatting", "mean": "흐릿한 타원체를 수없이 겹쳐 장면의 보이는 모습을 담고 그리는 방법", "step": "one"},
+  {"term": "공분산", "en": "covariance", "mean": "타원체의 크기와 돌아간 방향을 합쳐 흩어진 모양을 나타내는 행렬", "step": "one"},
+  {"term": "나누기와 지우기", "en": "densification and pruning", "mean": "끌려다니는 타원은 늘리고 너무 옅어진 것은 지워 배우는 수를 맞추는 일", "step": "split"}
+]

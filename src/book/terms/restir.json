@@ -1,0 +1,5 @@
+[
+  {"term": "저장소", "en": "reservoir", "mean": "고른 표본 하나와 그 무게, 본 후보의 수를 담아 서로 합칠 수 있는 기록", "step": "stream"},
+  {"term": "저장소 표본 뽑기", "en": "reservoir sampling", "mean": "후보를 하나씩 흘려보내며 무게에 비례하는 확률로 하나를 남기는 방법", "step": "stream"},
+  {"term": "ReSTIR", "en": "reservoir-based spatiotemporal importance resampling", "mean": "지난 프레임과 이웃이 고른 표본을 물려받아 많은 후보를 본 셈으로 치는 방법", "step": "time"}
+]

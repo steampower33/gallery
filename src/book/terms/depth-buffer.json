@@ -1,0 +1,7 @@
+[
+  {"term": "화가 알고리즘", "en": "painter's algorithm", "mean": "먼 것부터 그리고 가까운 것을 덧칠해 앞뒤를 맞추는 방법", "step": "painter"},
+  {"term": "깊이 버퍼", "en": "depth buffer", "mean": "픽셀마다 지금까지 그린 것 가운데 가장 가까운 깊이를 적는 버퍼", "step": "buffer"},
+  {"term": "깊이 테스트", "en": "depth test", "mean": "새 깊이가 버퍼의 값보다 가까울 때만 색과 깊이를 덮어쓰는 검사", "step": "test"},
+  {"term": "이른 깊이 테스트", "en": "early depth test", "mean": "색 계산 전에 깊이를 검사해 가려진 픽셀의 계산을 건너뛰는 것", "step": "early"},
+  {"term": "깊이 바이어스", "en": "depth bias", "mean": "깊이를 견줄 때 한쪽을 살짝 당겨 Z-파이팅을 막는 값", "step": "fight"}
+]

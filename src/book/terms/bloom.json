@@ -1,0 +1,4 @@
+[
+  {"term": "블룸", "en": "bloom", "mean": "아주 밝은 것의 빛이 둘레로 번지게 만드는 후처리", "step": "bloom"},
+  {"term": "블룸 문턱", "en": "threshold", "mean": "번지게 할 빛을 고르는 밝기의 기준값", "step": "bright"}
+]

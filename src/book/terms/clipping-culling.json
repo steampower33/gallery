@@ -1,0 +1,5 @@
+[
+  {"term": "클리핑", "en": "clipping", "mean": "보이는 영역의 경계에 걸친 삼각형을 잘라 안쪽 부분만 남기는 것", "step": "outside"},
+  {"term": "가드 밴드", "en": "guard band", "mean": "화면보다 넓게 둔 여유 구역으로, 그 안의 삼각형은 자르지 않는다", "step": "near"},
+  {"term": "백페이스 컬링", "en": "back-face culling", "mean": "등을 돌린 삼각형을 래스터화 전에 통째로 버리는 것", "step": "cull"}
+]

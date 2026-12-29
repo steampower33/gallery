@@ -1,0 +1,5 @@
+[
+  {"term": "부호 있는 거리 함수", "en": "signed distance function", "mean": "가장 가까운 표면까지의 거리를 돌려주며 물체 안쪽은 음수인 함수", "step": "field"},
+  {"term": "스피어 트레이싱", "en": "sphere tracing", "mean": "지금 자리의 표면까지 거리만큼 광선을 나아가게 하기를 되풀이하는 방법", "step": "march"},
+  {"term": "레이 마칭", "en": "ray marching", "mean": "광선을 조금씩 나아가게 하며 부딪히는 곳을 찾는 방법을 통틀어 이르는 말", "step": "march"}
+]

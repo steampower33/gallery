@@ -1,0 +1,6 @@
+[
+  {"term": "인스턴싱", "en": "instancing", "mean": "같은 메시를 그리기 명령 하나로 여러 번 그리는 방법", "step": "instanced"},
+  {"term": "인스턴스 버퍼", "en": "instance buffer", "mean": "물체마다 한 칸씩 나아가며 읽는, 자리와 크기 같은 값의 버퍼", "step": "buffer"},
+  {"term": "LOD", "en": "level of detail", "mean": "같은 물체를 여러 촘촘함으로 만들어 두고 작게 보일수록 성긴 것을 그리는 방법", "step": "lod"},
+  {"term": "팝핑", "en": "popping", "mean": "LOD 단계가 넘어가는 순간 모양이 갑자기 바뀌어 보이는 현상", "step": "pop"}
+]

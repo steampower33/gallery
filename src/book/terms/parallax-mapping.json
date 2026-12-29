@@ -1,0 +1,5 @@
+[
+  {"term": "시차 매핑", "en": "parallax mapping", "mean": "높이 맵을 보고 텍스처 좌표를 시선 방향으로 밀어 깊이를 흉내 내는 방법", "step": "parallax"},
+  {"term": "계단식 시차 매핑", "en": "steep parallax mapping", "mean": "시선을 따라 층마다 걸어 들어가며 부딪힌 자리를 찾는 시차 매핑", "step": "steep"},
+  {"term": "시차 가림 매핑", "en": "parallax occlusion mapping", "mean": "걸어 들어간 마지막 두 걸음 사이를 보간해 계단을 줄이는 방법", "step": "pom"}
+]

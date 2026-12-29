@@ -1,8 +1,12 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
-import { Link, NavLink, useParams, useSearchParams } from 'react-router'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
+import { Link, NavLink, useLocation, useParams, useSearchParams } from 'react-router'
+import { paths } from '../book/paths'
+import { dueKeys, useReviewBook } from '../book/review'
 import Divider from '../components/Divider'
 import GpuCanvas from '../components/GpuCanvas'
 import Notes, { type StepInfo } from '../components/Notes'
+import Quiz from '../components/Quiz'
+import Search from '../components/Search'
 import Unsupported from '../components/Unsupported'
 import type { SupportStatus } from '../gpu/device'
 import { useEmbed } from '../useEmbed'
@@ -10,6 +14,12 @@ import { useWebGPUSupport } from '../useWebGPUSupport'
 import { useWorkParams } from '../useWorkParams'
 import { audioOf, findChapter, isWritten, parts, written, type Chapter as ChapterInfo, type WrittenChapter } from '../works'
 import type { WorkModule } from '../works/types'
+import Paths from './Paths'
+
+// 용어와 문제는 글자가 많으므로 열 때 불러온다.
+const Terms = lazy(() => import('./Terms'))
+const Review = lazy(() => import('./Review'))
+const PAGES = { terms: '용어', paths: '읽는 길', review: '복습' }
 
 // 양옆 패널의 폭 (CSS px). 구분선을 끌어서 바꾸고, 다음 방문 때도 유지한다. 넓은 화면에서만 쓴다.
 const SIDEBAR = { key: 'gallery.sidebarWidth', min: 180, max: 520, initial: 280 }
@@ -157,9 +167,19 @@ function Chapter({
   const notes = work.notes
   const reading = !!notes && !notesHidden
 
-  const index = written.indexOf(chapter)
-  const prev = written[index - 1]
-  const next = written[index + 1]
+  // 찾기나 용어에서 넘어온 자리 (?at=). 같은 링크를 다시 눌러도 움직이도록 location.key 마다 새로 만든다.
+  const [search] = useSearchParams()
+  const { key: visit } = useLocation()
+  const target = search.get('at')
+  const at = useMemo(() => (target ? { to: target, visit } : null), [target, visit])
+
+  // 읽는 길(?path=)을 따라가는 중이면 이전/다음은 그 길의 장이다.
+  const path = paths.find((p) => p.id === search.get('path') && p.chapters.includes(chapter.id))
+  const order = path ? path.chapters.flatMap((id) => findChapter(id) ?? []) : written
+  const index = order.indexOf(chapter)
+  const prev = order[index - 1]
+  const next = order[index + 1]
+  const linkTo = (c: WrittenChapter) => `/works/${c.id}${path ? `?path=${path.id}` : ''}`
 
   let scene
   if (support === 'checking') scene = null
@@ -222,12 +242,19 @@ function Chapter({
               onSet={set}
               onStep={setStep}
               onEnd={onRead}
+              at={at}
               title={chapter.title}
               loadAudio={audioOf(chapter.id)}
             >
+              <Quiz id={chapter.id} />
+              {path && (
+                <p className="path-bar">
+                  <Link to="/paths">읽는 길</Link> · {path.title} {index + 1} / {order.length}
+                </p>
+              )}
               <nav className="chapter-nav">
                 {prev ? (
-                  <Link to={`/works/${prev.id}`}>
+                  <Link to={linkTo(prev)}>
                     <span>← 이전</span>
                     {prev.title}
                   </Link>
@@ -235,7 +262,7 @@ function Chapter({
                   <span />
                 )}
                 {next && (
-                  <Link to={`/works/${next.id}`} className="next">
+                  <Link to={linkTo(next)} className="next">
                     <span>다음 →</span>
                     {next.title}
                   </Link>
@@ -250,12 +277,12 @@ function Chapter({
 }
 
 /**
- * 갤러리 전체 화면. 페이지는 이것 하나뿐이고 페이지 자체는 스크롤하지 않는다.
+ * 갤러리 전체 화면의 틀. 페이지 자체는 스크롤하지 않는다. page 를 주면 장 대신 책 전체를 다루는 쪽을 보여 준다.
  *   넓은 화면:  목차 | scene | 글
  *   좁은 화면:  위에 scene, 아래에 글. 목차는 왼쪽에서 나오는 서랍.
  * 글이 본문이고 scene 은 그 글의 그림이다. 글을 접은 상태는 주소(?notes=0)에 남는다.
  */
-export default function Gallery() {
+export default function Gallery({ page }: { page?: keyof typeof PAGES }) {
   const { id } = useParams()
   const [search, setSearch] = useSearchParams()
   const embed = useEmbed()
@@ -272,7 +299,38 @@ export default function Gallery() {
   const [preview, setPreview] = useState<{ src: string; top: number } | null>(null)
 
   const notesHidden = search.get('notes') === '0'
-  const setNotesHidden = (hidden: boolean) => setSearch(hidden ? { notes: '0' } : {}, { replace: true })
+  const setNotesHidden = (hidden: boolean) =>
+    setSearch(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        next.delete('at')
+        if (hidden) next.set('notes', '0')
+        else next.delete('notes')
+        return next
+      },
+      { replace: true },
+    )
+
+  const [searching, setSearching] = useState(false)
+  const due = dueKeys(useReviewBook()).length
+  const openSearch = () => {
+    setMenuOpen(false)
+    setSearching(true)
+  }
+  // "/" 나 Ctrl+K 로 찾기를 연다.
+  useEffect(() => {
+    if (embed) return
+    const onKey = (e: KeyboardEvent) => {
+      const typing = (e.target as HTMLElement).closest?.('input:not([type=range]), textarea, [contenteditable]')
+      const slash = e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey
+      const combo = (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'
+      if (!slash && !combo) return
+      e.preventDefault()
+      setSearching(true)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [embed])
 
   // 서랍은 Esc 로 닫는다.
   useEffect(() => {
@@ -331,6 +389,17 @@ export default function Gallery() {
           <h1>Gallery</h1>
           <a href="https://steampower33.github.io/">← 블로그</a>
         </header>
+        <nav className="tools" aria-label="책 도구">
+          <button type="button" onClick={openSearch}>
+            찾기
+          </button>
+          {Object.entries(PAGES).map(([key, label]) => (
+            <NavLink key={key} to={`/${key}`} onClick={() => setMenuOpen(false)}>
+              {label}
+              {key === 'review' && due > 0 && <span className="tools-due">{due}</span>}
+            </NavLink>
+          ))}
+        </nav>
         <nav className="toc" onMouseLeave={() => setPreview(null)}>
           {parts.map((part) => {
             const done = part.chapters.filter(isWritten).length
@@ -403,14 +472,23 @@ export default function Gallery() {
           <button type="button" aria-label="목차 열기" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
             ☰
           </button>
-          <h1>{chapter?.title ?? 'Gallery'}</h1>
+          <h1>{page ? PAGES[page] : (chapter?.title ?? 'Gallery')}</h1>
+          <button type="button" onClick={openSearch}>
+            찾기
+          </button>
           {hasNotes && (
             <button type="button" onClick={() => setNotesHidden(!notesHidden)}>
               {notesHidden ? '글 보기' : '크게 보기'}
             </button>
           )}
         </header>
-        {chapter && work ? (
+        {page ? (
+          <main className="page-scroll">
+            <Suspense fallback={null}>
+              {page === 'terms' ? <Terms /> : page === 'paths' ? <Paths read={read} /> : <Review read={read} />}
+            </Suspense>
+          </main>
+        ) : chapter && work ? (
           <Chapter
             key={chapter.id}
             chapter={chapter}
@@ -428,6 +506,8 @@ export default function Gallery() {
           </div>
         )}
       </div>
+
+      {searching && <Search onClose={() => setSearching(false)} />}
 
       {preview && !narrow && (
         <img

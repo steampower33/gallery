@@ -1,0 +1,4 @@
+[
+  {"term": "위치 기반 동역학", "en": "position based dynamics", "mean": "힘 대신 점의 자리를 바로 고치고 실제로 옮겨진 거리로 속도를 정하는 방법", "step": "project"},
+  {"term": "XPBD", "en": "extended position based dynamics", "mean": "이음의 무름을 정해 두어 되풀이 수에 덜 휘둘리게 한 위치 기반 동역학", "step": "soft"}
+]

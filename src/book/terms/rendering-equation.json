@@ -1,0 +1,7 @@
+[
+  {"term": "렌더링 방정식", "en": "rendering equation", "mean": "나가는 빛을 자체 발광과 반구의 들어온 빛을 튕긴 합으로 적은 식", "step": "equation"},
+  {"term": "복사 휘도", "en": "radiance", "mean": "어느 방향으로 오가는 빛줄기 하나의 세기", "step": "incoming"},
+  {"term": "복사 조도", "en": "irradiance", "mean": "코사인을 곱해 반구 전체로 더한, 한 점에 쌓인 빛의 총량", "step": "cosine"},
+  {"term": "BRDF", "en": "bidirectional reflectance distribution function", "mean": "어느 방향에서 온 빛이 어느 방향으로 얼마나 나가는지 적은 함수", "step": "diffuse"},
+  {"term": "몬테카를로 적분", "en": "Monte Carlo integration", "mean": "방향 등을 무작위로 뽑아 값을 평균해 적분을 어림하는 방법", "step": "sample"}
+]

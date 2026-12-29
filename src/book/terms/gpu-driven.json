@@ -1,0 +1,5 @@
+[
+  {"term": "컴퓨트 셰이더", "en": "compute shader", "mean": "그림과 상관없이 버퍼를 읽고 계산해 쓰는, 동시에 많이 도는 프로그램", "step": "compute"},
+  {"term": "간접 그리기", "en": "indirect draw", "mean": "그릴 개수를 명령에 적지 않고 버퍼에서 읽게 하는 그리기", "step": "indirect"},
+  {"term": "GPU 드리븐 렌더링", "en": "GPU-driven rendering", "mean": "무엇을 그릴지까지 그래픽 카드가 정하는 구조", "step": "many"}
+]

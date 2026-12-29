@@ -1,0 +1,5 @@
+[
+  {"term": "툰 셰이딩", "en": "toon shading", "mean": "밝기를 몇 단으로 끊어 손으로 그린 만화처럼 칠하는 방법", "step": "bands"},
+  {"term": "구치 셰이딩", "en": "Gooch shading", "mean": "밝기 대신 색의 온도를 바꿔 그늘에서도 모양이 읽히게 칠하는 방법", "step": "gooch"},
+  {"term": "뒤집은 껍질", "en": "inverted hull", "mean": "법선 쪽으로 부풀린 물체의 뒷면만 검게 그려 윤곽선을 만드는 방법", "step": "hull"}
+]

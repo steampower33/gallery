@@ -1,0 +1,7 @@
+[
+  {"term": "디노이징", "en": "denoising", "mean": "표본을 더 뽑지 않고 이웃 픽셀과 지난 프레임의 값을 나눠 써 노이즈를 줄이는 일", "step": "noisy"},
+  {"term": "교차 양방향 필터", "en": "cross bilateral filter", "mean": "노이즈 없는 다른 그림에서 닮은 이웃을 골라 섞는 필터", "step": "guide"},
+  {"term": "à-trous 필터", "en": "à-trous filter", "mean": "작은 필터를 여러 번 돌리며 이웃 간격을 두 배씩 벌려 넓게 거르는 방법", "step": "atrous"},
+  {"term": "시간적 누적", "en": "temporal accumulation", "mean": "새 프레임을 지난 프레임들의 누적값에 조금씩 섞어 표본을 쌓는 방법", "step": "temporal"},
+  {"term": "재투영", "en": "reprojection", "mean": "지금 보이는 점을 지난 카메라로 다시 찍어 그때의 픽셀 자리를 찾는 일", "step": "ghost"}
+]

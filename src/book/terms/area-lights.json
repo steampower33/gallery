@@ -1,0 +1,5 @@
+[
+  {"term": "면광원", "en": "area light", "mean": "점이 아니라 창문이나 형광등처럼 넓이가 있는 빛", "step": "scene"},
+  {"term": "대표하는 점", "en": "representative point", "mean": "반사 광선에 가장 가까운 판 위의 한 점을 빛으로 치는 값싼 어림", "step": "near"},
+  {"term": "선형 변환 코사인", "en": "linearly transformed cosines", "mean": "코사인 모양을 행렬로 비틀어 반사 모양에 맞추고 다각형을 함께 옮겨 셈하는 법", "step": "twist"}
+]

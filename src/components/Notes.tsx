@@ -36,6 +36,7 @@ export default function Notes({
   onSet,
   onStep,
   onEnd,
+  at,
   title,
   loadAudio,
   children,
@@ -49,6 +50,8 @@ export default function Notes({
   onStep: (step: StepInfo | null) => void
   /** 글을 끝까지 내렸을 때 (읽음 표시). */
   onEnd?: () => void
+  /** 이 자리로 스크롤한다: 단계 id, 또는 "h:제목". 같은 자리로 다시 가라고 할 때도 새 객체로 넘긴다. */
+  at?: { to: string } | null
   /** 장 제목과, 미리 만든 오디오가 있으면 그것을 불러오는 함수 (읽어주기용). */
   title: string
   loadAudio?: () => Promise<AudioManifest>
@@ -74,7 +77,9 @@ export default function Notes({
     const update = () => {
       raf = 0
       savedScroll.current = body.scrollTop
-      if (body.scrollTop + body.clientHeight >= body.scrollHeight - 48) onEndRef.current?.()
+      // 글(article)의 끝까지. 그 아래의 복습 문제는 풀지 않아도 읽은 것이다.
+      const end = body.querySelector('article')?.getBoundingClientRect().bottom ?? Infinity
+      if (end <= body.getBoundingClientRect().top + body.clientHeight + 48) onEndRef.current?.()
       const line = body.getBoundingClientRect().top + body.clientHeight * READ_LINE
       let found = sections[0] ?? null
       for (const s of sections) if (s.getBoundingClientRect().top <= line) found = s
@@ -105,6 +110,28 @@ export default function Notes({
       current?.classList.remove('current')
     }
   }, [html, hidden, onStep])
+
+  // 찾기나 용어 사전에서 온 자리로.
+  useEffect(() => {
+    const body = bodyRef.current
+    if (!body || !at || hidden) return
+    const el = at.to.startsWith('h:')
+      ? [...body.querySelectorAll('article h2')].find((h) => h.textContent?.trim() === at.to.slice(2))
+      : [...body.querySelectorAll<HTMLElement>('[data-step]')].find((s) => s.dataset.step === at.to)
+    if (!el) return
+    const go = () => {
+      const top = (el.querySelector('h2') ?? el).getBoundingClientRect().top
+      body.scrollTop += top - body.getBoundingClientRect().top - 12
+    }
+    go()
+    // 글꼴이 늦게 와서 줄이 밀리면 다시 맞춘다. 그새 스크롤했으면 그대로 둔다.
+    const was = body.scrollTop
+    let alive = true
+    void document.fonts.ready.then(() => alive && Math.abs(body.scrollTop - was) < 2 && go())
+    return () => {
+      alive = false
+    }
+  }, [html, hidden, at])
 
   // 지금 값과 일치하는 글 속 버튼을 눌린 모양으로.
   useEffect(() => {

@@ -1,0 +1,6 @@
+[
+  {"term": "커널", "en": "kernel", "mean": "흐릴 때 둘레의 이웃 하나하나에 얼마의 무게를 줄지 적은 표", "step": "kernel"},
+  {"term": "가우시안 블러", "en": "Gaussian blur", "mean": "가운데가 가장 무겁고 멀수록 0에 가까워지는 둥근 종 모양 무게로 흐리기", "step": "gauss"},
+  {"term": "분리 가능", "en": "separable", "mean": "커널이 가로 함수와 세로 함수의 곱이라 한 방향씩 두 번 흐려도 같은 성질", "step": "both"},
+  {"term": "양방향 필터", "en": "bilateral filter", "mean": "가깝고 색이 비슷한 이웃일수록 무겁게 섞어 모서리를 남기는 흐리기", "step": "bilateral"}
+]

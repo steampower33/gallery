@@ -1,0 +1,5 @@
+[
+  {"term": "표면 아래 산란", "en": "subsurface scattering", "mean": "빛이 겉 안으로 들어가 튕기다가 들어간 곳과 다른 자리로 나오는 일", "step": "scene"},
+  {"term": "확산 분포", "en": "diffusion profile", "mean": "들어간 점에서 얼마나 떨어진 곳으로 빛이 나오는지를 나타낸 분포", "step": "profile"},
+  {"term": "둘러 감기", "en": "wrap lighting", "mean": "밝기의 식을 늘려 빛이 뒤쪽까지 감아 도는 것처럼 보이는 싼 속임수", "step": "wrap"}
+]

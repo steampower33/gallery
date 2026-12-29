@@ -1,0 +1,6 @@
+[
+  {"term": "높이 지도", "en": "heightmap", "mean": "바둑판의 점마다 높이 숫자 하나를 적어 땅의 모양을 담은 그림", "step": "grid"},
+  {"term": "침식", "en": "erosion", "mean": "물이 모이는 넓이와 가파르기에 따라 땅을 깎아 이어진 골짜기를 만드는 일", "step": "erosion"},
+  {"term": "세 방향 투영", "en": "triplanar mapping", "mean": "그림을 세 방향에서 찍고 면이 향하는 쪽의 것을 주로 섞어 붙이는 방법", "step": "stretch"},
+  {"term": "기하 클립맵", "en": "geometry clipmap", "mean": "카메라 둘레에 바깥일수록 두 배 성근 격자 고리를 겹쳐 땅을 그리는 방법", "step": "rings"}
+]

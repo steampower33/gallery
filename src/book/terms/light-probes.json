@@ -1,0 +1,5 @@
+[
+  {"term": "라이트맵", "en": "lightmap", "mean": "움직이지 않는 표면이 받는 빛을 미리 계산해 적어 둔 텍스처", "step": "bake"},
+  {"term": "루멜", "en": "lumel", "mean": "라이트맵의 칸 하나", "step": "lumel"},
+  {"term": "라이트 프로브", "en": "light probe", "mean": "공간의 한 점에서 사방으로 들어오는 빛을 적어 둔 것", "step": "probes"}
+]

@@ -1,0 +1,6 @@
+[
+  {"term": "컬링", "en": "culling", "mean": "화면에 남지 않을 물체를 그리기 전에 걸러 내는 일", "step": "all"},
+  {"term": "프러스텀 컬링", "en": "frustum culling", "mean": "카메라 시야를 둘러싼 경계 바깥의 물체를 버리는 일", "step": "frustum"},
+  {"term": "오클루전 컬링", "en": "occlusion culling", "mean": "시야 안이지만 다른 것에 가려 보이지 않는 물체를 버리는 일", "step": "hidden"},
+  {"term": "계층적 깊이 버퍼", "en": "hierarchical Z-buffer", "mean": "더 먼 깊이를 남기며 절반씩 줄인 깊이 버퍼 묶음", "step": "pyramid"}
+]

@@ -1,0 +1,5 @@
+[
+  {"term": "마칭 큐브", "en": "marching cubes", "mean": "격자 칸 모서리의 안팎으로 표를 찾아 퍼져 있는 값에서 삼각형 표면을 뽑는 방법", "step": "cube"},
+  {"term": "메타볼", "en": "metaballs", "mean": "방울들이 뿜는 값을 더해 다가가면 붙고 멀어지면 떨어지게 만든 모양", "step": "surface"},
+  {"term": "듀얼 컨투어링", "en": "dual contouring", "mean": "칸 안에 점을 하나 두고 이웃 칸의 점을 이어 날카로운 모서리를 살리는 방법", "step": "sharp"}
+]

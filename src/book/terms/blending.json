@@ -1,0 +1,5 @@
+[
+  {"term": "알파", "en": "alpha", "mean": "픽셀을 얼마나 가리는지를 0에서 1 사이로 적은 값", "step": "over"},
+  {"term": "위에 올리기", "en": "over", "mean": "알파만큼 새 색을, 나머지만큼 원래 색을 써서 섞는 연산", "step": "over"},
+  {"term": "미리 곱한 알파", "en": "premultiplied alpha", "mean": "색에 알파를 곱해서 저장해 숨은 색이 새지 않게 하는 방식", "step": "fringe"}
+]

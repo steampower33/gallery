@@ -1,0 +1,4 @@
+[
+  {"term": "래스터화", "en": "rasterization", "mean": "삼각형이 어느 픽셀을 덮는지 가려내는 일", "step": "pixels"},
+  {"term": "왼쪽 위 규칙", "en": "top-left rule", "mean": "변에 걸친 픽셀을 위쪽 변과 왼쪽 변일 때만 칠하는 채우기 규칙", "step": "shared"}
+]

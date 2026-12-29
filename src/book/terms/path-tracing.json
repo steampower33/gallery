@@ -1,0 +1,4 @@
+[
+  {"term": "전역 조명", "en": "global illumination", "mean": "조명에서 바로 온 빛과 표면에서 튕겨 온 빛을 모두 계산한 조명", "step": "bounce"},
+  {"term": "패스 트레이싱", "en": "path tracing", "mean": "표면마다 방향을 하나씩 뽑아 이은 경로들을 평균해 빛을 계산하는 방법", "step": "path"}
+]

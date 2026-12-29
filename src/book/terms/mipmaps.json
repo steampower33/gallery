@@ -1,0 +1,6 @@
+[
+  {"term": "밉맵", "en": "mipmap", "mean": "텍스처를 절반씩 줄여 미리 평균해 둔 그림 묶음", "step": "chain"},
+  {"term": "삼중 선형 필터", "en": "trilinear filtering", "mean": "이웃한 두 밉 단계를 이중 선형으로 읽어 다시 섞는 필터", "step": "trilinear"},
+  {"term": "비등방성 필터링", "en": "anisotropic filtering", "mean": "길쭉한 영역을 긴 방향으로 여러 번 읽어 선명함을 살리는 필터링", "step": "aniso"},
+  {"term": "바이어스", "en": "LOD bias", "mean": "GPU가 고른 밉 단계에 더하거나 빼는 값", "step": "bias"}
+]

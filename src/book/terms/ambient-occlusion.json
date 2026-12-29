@@ -1,0 +1,4 @@
+[
+  {"term": "앰비언트 오클루전", "en": "ambient occlusion", "mean": "한 점의 둘레가 가려져 주변광이 덜 들어오는 정도를 나타낸 값", "step": "truth"},
+  {"term": "SSAO", "en": "screen space ambient occlusion", "mean": "깊이 버퍼만 읽어 둘레의 점이 묻혔는지 세는 화면 공간 방식의 AO", "step": "sphere"}
+]

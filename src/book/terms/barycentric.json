@@ -1,0 +1,5 @@
+[
+  {"term": "선형 보간", "en": "linear interpolation", "mean": "두 값을 합이 1인 비율로 섞어 그 사이 값을 구하는 것", "step": "lerp"},
+  {"term": "무게중심 좌표", "en": "barycentric coordinates", "mean": "삼각형의 점을 세 꼭짓점의 섞는 비율로 적은 것으로, 합이 1이다", "step": "three"},
+  {"term": "변 함수", "en": "edge function", "mean": "점이 삼각형 한 변의 어느 쪽에 있는지를 부호로 알려 주는 2차원 외적", "step": "area"}
+]

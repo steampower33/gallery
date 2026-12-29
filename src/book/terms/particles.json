@@ -1,0 +1,6 @@
+[
+  {"term": "적분", "en": "integration", "mean": "시간을 잘게 끊어 힘으로 속도를, 속도로 자리를 고쳐 나가는 셈", "step": "euler"},
+  {"term": "빌보드", "en": "billboard", "mean": "모서리를 카메라의 오른쪽과 위로 벌려 늘 눈을 마주 보게 한 사각형", "step": "sprite"},
+  {"term": "소프트 파티클", "en": "soft particle", "mean": "뒤의 물체와 가까운 부분을 투명하게 해 잘린 자국을 없앤 알갱이", "step": "soft"},
+  {"term": "컬 노이즈", "en": "curl noise", "mean": "노이즈 언덕의 비탈을 따라 옆으로 밀어 뭉치지 않는 소용돌이를 만든 흐름", "step": "curl"}
+]

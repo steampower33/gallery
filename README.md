@@ -24,12 +24,16 @@ WebGPU는 보안 컨텍스트에서만 동작한다. `localhost`는 괜찮지만
 
 ```
 vite-plugin-notes.ts   notes.md → HTML (Markdown, 수식, 단계 구역, 글 속 버튼)
+vite-plugin-search.ts  모든 notes.md → 찾기 색인 (제목 단위)
 tools/tts/             읽어주기 오디오 만들기 (대본 변환, 음성 합성)
 src/
   gpu/device.ts        어댑터/디바이스 초기화, 캔버스 컨텍스트 설정
   gpu/runner.ts        리사이즈, rAF 루프, 예제 정리
   pages/Gallery.tsx    화면 배치 (목차, scene, 글), 임베드
   components/Notes.tsx 글 본문: 읽는 단계 추적, 글 속 버튼
+  pages/Terms, Paths, Review.tsx  용어 사전, 읽는 길, 복습
+  components/Search.tsx 찾기 창, components/Quiz.tsx 장 끝의 복습 문제
+  book/                찾기, 용어(terms/<id>.json), 문제(quiz/<id>.json), 읽는 길(paths.ts), 복습 장부(review.ts)
   useWorkParams.ts     파라미터 값 (슬라이더, 글 속 버튼, 단계가 모두 여기를 거친다)
   components/Reader.tsx 글 읽어주기 (미리 만든 오디오 또는 브라우저 내장 음성)
   reading.ts           글에서 읽을 문단을 뽑는 규칙 (화면과 오디오 생성이 같이 쓴다)
@@ -38,6 +42,14 @@ src/
   works/index.ts       목차: 부(part)와 장(chapter). 제목, 설명, 썸네일, 불러오는 함수
   works/<id>/          장 하나 = 폴더 하나
 ```
+
+## 찾기, 용어, 읽는 길, 복습
+
+- **찾기** (`/` 또는 `Ctrl+K`): 장 제목, 용어, 본문을 한꺼번에 찾는다. 띄어쓰기는 따지지 않는다. 같은 것을 부르는 다른 이름은 `src/book/search.ts`의 `SAME`에 더한다.
+- **용어**: 장마다 `src/book/terms/<id>.json`에 그 장이 가장 잘 설명하는 용어를 적는다 (`term`, `en`, `mean`, `step`).
+- **복습**: 장마다 `src/book/quiz/<id>.json`에 네 문제를 적는다. 보기의 첫 번째가 정답이고 화면에서 섞인다. 틀린 문제는 1, 3, 7, 21일 뒤에 다시 나온다. 기록은 localStorage 에만 있다.
+- **읽는 길**: `src/book/paths.ts`. 길을 따라가는 동안(`?path=<id>`)에는 이전/다음 장이 그 길의 순서를 따른다.
+- 글의 한 자리로 바로 가는 주소: `#/works/<id>?at=<단계 id>`
 
 ## 글 읽어주기
 

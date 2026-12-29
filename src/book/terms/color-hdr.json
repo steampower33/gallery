@@ -1,0 +1,7 @@
+[
+  {"term": "감마", "en": "gamma", "mean": "화면에 보내는 숫자와 화면이 내는 빛의 양이 비례하지 않는 관계", "step": "gamma"},
+  {"term": "sRGB", "en": "sRGB", "mean": "눈이 느끼는 간격에 맞춰 색을 숫자로 적는 표준 약속", "step": "gamma"},
+  {"term": "선형 색 공간", "en": "linear color space", "mean": "빛의 양에 비례하는 숫자로 색을 다루며 계산하는 공간", "step": "lighting"},
+  {"term": "HDR", "en": "high dynamic range", "mean": "화면이 낼 수 있는 1을 훌쩍 넘는 넓은 범위의 밝기", "step": "clip"},
+  {"term": "톤 매핑", "en": "tone mapping", "mean": "넓은 범위의 밝기를 화면의 좁은 범위에 눌러 담는 일", "step": "reinhard"}
+]

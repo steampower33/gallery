@@ -1,0 +1,6 @@
+[
+  {"term": "주변광", "en": "ambient", "mean": "튕겨 다니는 빛을 방향 없는 상수 하나로 퉁쳐 더하는 항", "step": "ambient"},
+  {"term": "확산", "en": "diffuse", "mean": "빛을 향한 만큼 밝고 어디서 보든 같은 밝기인 항", "step": "diffuse"},
+  {"term": "반사광", "en": "specular", "mean": "빛이 거울처럼 튕겨 나가는 방향 가까이에서 볼 때 번쩍이는 항", "step": "specular"},
+  {"term": "중간 벡터", "en": "half vector", "mean": "빛 쪽과 눈 쪽 방향의 한가운데를 향하는 길이 1의 벡터", "step": "blinn"}
+]

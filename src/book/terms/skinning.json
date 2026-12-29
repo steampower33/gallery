@@ -1,0 +1,6 @@
+[
+  {"term": "스킨 가중치", "en": "skin weight", "mean": "꼭짓점이 어느 뼈를 얼마나 따르는지 적은 비율로 모두 더하면 1이다", "step": "weights"},
+  {"term": "처음 자세", "en": "bind pose", "mean": "살을 뼈에 처음 붙일 때의 자세로 꼭짓점의 자리를 적는 기준", "step": "bind"},
+  {"term": "이중 사원수", "en": "dual quaternion", "mean": "회전과 이동을 사원수 두 개에 담아 움직임 자체를 섞게 해 주는 것", "step": "dual"},
+  {"term": "역운동학", "en": "inverse kinematics", "mean": "손처럼 끝의 자리를 먼저 정하고 관절이 돌 각을 거꾸로 구하는 일", "step": "reach"}
+]

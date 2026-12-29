@@ -1,0 +1,7 @@
+[
+  {"term": "값 노이즈", "en": "value noise", "mean": "격자점에만 마구잡이 값을 두고 그 사이를 매끄럽게 이어 채운 노이즈", "step": "value"},
+  {"term": "펄린 노이즈", "en": "Perlin noise", "mean": "격자점에 값 대신 방향을 두고 네 비탈의 높이를 섞어 만든 노이즈", "step": "perlin"},
+  {"term": "심플렉스 노이즈", "en": "simplex noise", "mean": "평면을 정삼각형으로 나눠 적은 꼭짓점의 몫만 더하는 펄린의 새 노이즈", "step": "simplex"},
+  {"term": "워리 노이즈", "en": "Worley noise", "mean": "칸마다 점을 던져 놓고 가장 가까운 점까지의 거리를 밝기로 쓰는 노이즈", "step": "worley"},
+  {"term": "프랙털 브라운 운동", "en": "fractal Brownian motion", "mean": "점점 촘촘하고 점점 약한 노이즈를 겹쳐 더해 자연스러운 거칠기를 내는 것", "step": "octaves"}
+]

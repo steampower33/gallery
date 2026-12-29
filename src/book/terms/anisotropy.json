@@ -1,0 +1,5 @@
+[
+  {"term": "이방성 반사", "en": "anisotropic reflection", "mean": "겉의 결 때문에 방향에 따라 빛이 퍼지는 모양이 달라지는 반사", "step": "ellipse"},
+  {"term": "결의 방향", "en": "tangent direction", "mean": "법선과 따로 넘겨주는, 겉의 흠집이나 가닥이 뻗은 쪽", "step": "tangent"},
+  {"term": "카지야-케이 모형", "en": "Kajiya-Kay model", "mean": "법선 대신 가닥의 방향과 빛이 이루는 각으로 머리카락을 칠하는 셈", "step": "kajiya"}
+]

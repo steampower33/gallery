@@ -1,0 +1,7 @@
+[
+  {"term": "베지어 곡선", "en": "Bezier curve", "mean": "이웃한 점을 같은 비율로 섞고 또 섞어 얻는, 양 끝 점을 지나는 곡선", "step": "three"},
+  {"term": "드 카스텔조의 알고리즘", "en": "de Casteljau's algorithm", "mean": "점이 하나 남을 때까지 섞기를 되풀이해 곡선 위의 점을 구하는 법", "step": "four"},
+  {"term": "B-스플라인", "en": "B-spline", "mean": "이웃한 네 점씩 한 점 밀어 가며 써서 토막이 저절로 매끄럽게 이어지는 곡선", "step": "bspline"},
+  {"term": "캣멀-롬 스플라인", "en": "Catmull-Rom spline", "mean": "네 점씩 쓰되 무게를 달리해 가운데 두 점을 정확히 지나는 곡선", "step": "through"},
+  {"term": "서브디비전", "en": "subdivision", "mean": "뼈대를 잘게 나누고 점을 옮기기를 되풀이해 매끄러운 모양을 얻는 방법", "step": "chaikin"}
+]

@@ -3,3 +3,8 @@ declare module '*.md' {
   const html: string
   export default html
 }
+// 찾기 색인. vite-plugin-search.ts 가 만든다.
+declare module 'virtual:search-index' {
+  const sections: import('./book/search').Section[]
+  export default sections
+}

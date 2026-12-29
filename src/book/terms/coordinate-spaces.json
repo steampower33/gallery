@@ -1,0 +1,7 @@
+[
+  {"term": "모델 공간", "en": "model space", "mean": "물체를 만든 사람이 정한 원점을 기준으로 한 좌표계", "step": "model"},
+  {"term": "절두체", "en": "frustum", "mean": "카메라가 볼 수 있는 영역으로, 사각뿔의 앞뒤를 잘라 낸 모양", "step": "world"},
+  {"term": "뷰 공간", "en": "view space", "mean": "카메라를 원점에 놓고 모든 것을 카메라 기준으로 적은 좌표계", "step": "view"},
+  {"term": "NDC", "en": "normalized device coordinates", "mean": "클립 좌표를 w로 나눈, 범위가 정해진 상자 모양의 좌표", "step": "clip"},
+  {"term": "뷰포트 변환", "en": "viewport transform", "mean": "NDC의 x와 y를 늘이고 옮겨 픽셀 좌표로 바꾸는 것", "step": "screen"}
+]

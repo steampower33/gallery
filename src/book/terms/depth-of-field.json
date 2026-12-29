@@ -1,0 +1,7 @@
+[
+  {"term": "피사계 심도", "en": "depth of field", "mean": "초점이 맞아 또렷하게 보이는 거리의 범위", "step": "lens"},
+  {"term": "착란원", "en": "circle of confusion", "mean": "초점이 맞지 않은 점 하나가 번져서 생기는 원", "step": "aperture"},
+  {"term": "보케", "en": "bokeh", "mean": "초점 밖의 흐린 곳이 보이는 모양과 느낌. 조리개 모양이 비친다", "step": "bokeh"},
+  {"term": "모션 블러", "en": "motion blur", "mean": "셔터가 열린 동안 움직인 것이 지나간 길을 따라 번지는 현상", "step": "shutter"},
+  {"term": "셔터 각도", "en": "shutter angle", "mean": "한 장의 시간 중 셔터가 열려 있는 몫을 360도 기준의 각도로 적은 값", "step": "angle"}
+]

@@ -1,0 +1,6 @@
+[
+  {"term": "거슬러 읽기", "en": "semi-Lagrangian advection", "mean": "지금 칸에 온 것이 조금 전 있던 자리를 속도로 거슬러 찾아 값을 읽는 법", "step": "advect"},
+  {"term": "맥코맥의 방법", "en": "MacCormack method", "mean": "옮긴 것을 거꾸로 다시 옮겨 보고 잃은 양의 절반을 되돌려 주는 법", "step": "blur"},
+  {"term": "발산", "en": "divergence", "mean": "한 자리에서 물이 들어온 것보다 더 나가거나 덜 나가는 정도", "step": "gather"},
+  {"term": "야코비 방법", "en": "Jacobi iteration", "mean": "모든 칸이 한꺼번에 이웃을 보고 제 값 고치기를 되풀이해 식을 푸는 법", "step": "iterate"}
+]

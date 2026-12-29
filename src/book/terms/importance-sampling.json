@@ -1,0 +1,6 @@
+[
+  {"term": "중요도 샘플링", "en": "importance sampling", "mean": "값이 큰 곳을 자주 뽑고 확률 밀도로 나눠 노이즈를 줄이는 방법", "step": "chance"},
+  {"term": "조명 샘플링", "en": "next event estimation", "mean": "조명 위의 점을 뽑아 그쪽으로 그림자 광선을 쏘는 방법", "step": "nee"},
+  {"term": "BSDF 샘플링", "en": "BSDF sampling", "mean": "표면의 반사 특성을 따라 다음 광선의 방향을 뽑는 방법", "step": "compare"},
+  {"term": "다중 중요도 샘플링", "en": "multiple importance sampling", "mean": "여러 뽑기 방법을 함께 쓰고 표본마다 잘 뽑는 쪽에 가중치를 주는 방법", "step": "mis"}
+]

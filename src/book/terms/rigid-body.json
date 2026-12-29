@@ -1,0 +1,6 @@
+[
+  {"term": "분리축 정리", "en": "separating axis theorem", "mean": "어느 한 방향의 그림자에 틈이 있으면 두 볼록한 물체는 겹치지 않는다는 규칙", "step": "gap"},
+  {"term": "충격량", "en": "impulse", "mean": "닿은 두 물체의 빠르기를 힘을 오래 주는 대신 한순간에 바꾸는 양", "step": "impulse"},
+  {"term": "순차 충격량", "en": "sequential impulses", "mean": "닿은 점을 하나씩 고치는 일을 여러 바퀴 되풀이해 함께 맞춰 가는 풀이", "step": "turns"},
+  {"term": "지난번 답에서 시작", "en": "warm starting", "mean": "앞 프레임에 구한 충격량을 첫 값으로 삼아 적은 바퀴로도 버티게 하는 것", "step": "warm"}
+]

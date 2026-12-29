@@ -1,0 +1,6 @@
+[
+  {"term": "짐벌 락", "en": "gimbal lock", "mean": "오일러 각의 두 회전축이 겹쳐 자유도 하나가 사라지는 현상", "step": "gimbal"},
+  {"term": "단위 쿼터니언", "en": "unit quaternion", "mean": "축과 각을 숫자 네 개로 담고 제곱합이 1이어서 회전을 나타내는 수", "step": "quat"},
+  {"term": "slerp", "en": "spherical linear interpolation", "mean": "두 회전 사이를 구 위의 큰 원을 따라 일정한 속도로 잇는 보간", "step": "slerp"},
+  {"term": "nlerp", "en": "normalized linear interpolation", "mean": "네 숫자를 그냥 섞은 뒤 길이를 1로 되돌리는 값싼 회전 보간", "step": "nlerp"}
+]

@@ -1,0 +1,4 @@
+[
+  {"term": "변위 매핑", "en": "displacement mapping", "mean": "꼭짓점을 법선 방향으로 높이만큼 옮겨 윤곽까지 진짜로 울퉁불퉁하게 하는 법", "step": "real"},
+  {"term": "테셀레이션", "en": "tessellation", "mean": "큰 조각을 그릴 때 삼각형 여럿으로 잘게 나누는 일", "step": "split"}
+]

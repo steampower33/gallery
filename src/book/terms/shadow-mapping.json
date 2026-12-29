@@ -1,0 +1,7 @@
+[
+  {"term": "섀도 맵", "en": "shadow map", "mean": "빛의 자리에서 장면을 그려 칸마다 처음 닿는 거리를 남긴 그림", "step": "map"},
+  {"term": "섀도 애크니", "en": "shadow acne", "mean": "섀도 맵의 격자 탓에 표면이 자기 그림자에 들어 생기는 얼룩", "step": "acne"},
+  {"term": "그림자 편향", "en": "bias", "mean": "얼룩을 막으려고 거리를 견줄 때 조금 봐주는 작은 값", "step": "bias"},
+  {"term": "피터 패닝", "en": "peter panning", "mean": "편향이 커서 그림자가 물체에서 떨어져 보이는 현상", "step": "bias"},
+  {"term": "PCF", "en": "percentage closer filtering", "mean": "이웃 칸들과 먼저 견주고 그 결과를 섞어 가장자리를 누그러뜨리는 방법", "step": "pcf"}
+]

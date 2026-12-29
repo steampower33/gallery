@@ -1,0 +1,6 @@
+[
+  {"term": "경계 볼륨", "en": "bounding volume", "mean": "물체를 완전히 감싸면서 광선과의 교차 검사가 싼 단순한 도형", "step": "root"},
+  {"term": "AABB", "en": "axis-aligned bounding box", "mean": "좌표축에 정렬된 직육면체 상자. 최소점과 최대점만으로 나타낸다", "step": "root"},
+  {"term": "BVH", "en": "bounding volume hierarchy", "mean": "삼각형 무리를 거듭 둘로 나누고 무리마다 상자를 씌운 트리", "step": "split"},
+  {"term": "SAH", "en": "surface area heuristic", "mean": "상자 겉넓이와 삼각형 수로 광선의 비용을 추정해 자를 곳을 고르는 방법", "step": "sah"}
+]

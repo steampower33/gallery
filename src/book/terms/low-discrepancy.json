@@ -1,0 +1,6 @@
+[
+  {"term": "층화 샘플링", "en": "stratified sampling", "mean": "영역을 칸으로 나누고 칸마다 표본을 하나씩 뽑는 방법", "step": "stratified"},
+  {"term": "저불일치 수열", "en": "low-discrepancy sequence", "mean": "어디를 잘라 봐도 점의 비율이 넓이와 크게 어긋나지 않는 점의 수열", "step": "halton"},
+  {"term": "Cranley–Patterson 회전", "en": "Cranley–Patterson rotation", "mean": "점 전체를 같은 양만큼 밀고 밖으로 나간 점은 반대쪽으로 넣는 방법", "step": "same"},
+  {"term": "블루 노이즈", "en": "blue noise", "mean": "느리게 변하는 성분이 거의 없어 얼룩이 잘 생기지 않는 잡음", "step": "noise"}
+]
