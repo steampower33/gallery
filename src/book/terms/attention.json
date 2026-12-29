@@ -1,0 +1,8 @@
+[
+  {"term": "어텐션", "en": "attention", "mean": "낱말마다 다른 낱말을 얼마나 볼지 정해 내용을 섞어 가져오는 셈", "step": "scene"},
+  {"term": "쿼리, 키, 밸류", "en": "query, key, value", "mean": "묻는 말, 이름표, 내용. 낱말마다 셋씩 만든다", "step": "query"},
+  {"term": "멀티헤드", "en": "multi-head", "mean": "묻는 말과 이름표를 여러 벌 만들어 서로 다른 것을 찾게 하는 것", "step": "table"},
+  {"term": "인과 마스크", "en": "causal mask", "mean": "뒤에 올 낱말을 못 보게 막는 것", "step": "table"},
+  {"term": "위치 인코딩", "en": "positional encoding", "mean": "몇 번째 낱말인지 알려 주려고 더하는 무늬", "step": "place"},
+  {"term": "잔차 연결", "en": "residual connection", "mean": "층의 결과를 원래 벡터에 더해서 넘기는 것", "step": "stack"}
+]

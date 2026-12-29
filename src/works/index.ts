@@ -99,6 +99,7 @@ import stereoDepthThumbnail from './stereo-depth/thumbnail.svg'
 import bundleAdjustmentThumbnail from './bundle-adjustment/thumbnail.svg'
 import gradientDescentThumbnail from './gradient-descent/thumbnail.svg'
 import cnnThumbnail from './cnn/thumbnail.svg'
+import attentionThumbnail from './attention/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -885,6 +886,13 @@ export const parts: readonly Part[] = [
         description: '작은 커널을 사진 어디서나 똑같이 쓰는 신경망. 숫자를 직접 써 보면 알아맞힌다. 배운 커널, 줄이기, 보이는 넓이',
         thumbnail: cnnThumbnail,
         load: () => import('./cnn'),
+      },
+      {
+        id: 'attention',
+        title: '어텐션과 트랜스포머',
+        description: '낱말마다 어디를 볼지 스스로 정하는 신경망. 묻는 말과 이름표를 맞춰 보고 내용을 가져온다. 이야기를 읽고 답하는 작은 트랜스포머',
+        thumbnail: attentionThumbnail,
+        load: () => import('./attention'),
       },
     ],
   },
