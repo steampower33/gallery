@@ -180,13 +180,14 @@ export function frame(): void {
   // 그림 놓을 자리
   const top = (fs.compact ? 76 : 116) * dpr
   const gap = 14 * dpr
-  const graph = values.view === 2 ? Math.min(h * 0.32, 210 * dpr) : 0
-  const room = h - top - gap - (graph ? graph + 60 * dpr : 0)
+  const beside = values.view === 2 && w > h * 1.3 // 가로로 넓으면 그래프를 그림 옆에 둔다
+  const graph = values.view !== 2 ? 0 : beside ? h - top - 40 * dpr : Math.min(h * 0.32, 210 * dpr)
+  const room = h - top - gap - (graph && !beside ? graph + 60 * dpr : 0)
   const pair = values.view === 0
-  const s = Math.floor(Math.min(room, pair ? (w - gap * 3) / 2 : w - gap * 2))
+  const s = Math.floor(Math.min(room, pair ? (w - gap * 3) / 2 : beside ? w * 0.42 : w - gap * 2))
   const y = top + Math.max(0, (room - s) / 2)
   const a = pair ? [w / 2 - gap / 2 - s, y, s] : [0, 0, 0]
-  const b = pair ? [w / 2 + gap / 2, y, s] : [(w - s) / 2, y, s]
+  const b = pair ? [w / 2 + gap / 2, y, s] : [beside ? gap : (w - s) / 2, y, s]
 
   // 끌면 돌려 보고, 광선 보기에서는 광선을 고른다
   if (p.down && values.view === 2) {
@@ -289,8 +290,9 @@ export function frame(): void {
     fs.label(a[0]! + s / 2, a[1]! - 10 * dpr, '진짜')
     fs.label(b[0]! + s / 2, b[1]! - 10 * dpr, '배운 것')
   }
-  if (graph) fs.label(w / 2, h - 14 * dpr, '가까운 곳 → 먼 곳 · 파랑 빽빽함 · 노랑 남은 빛 · 막대 색에 보태는 몫', [0.62, 0.66, 0.76, 1])
-  fs.draw(new Float32Array([w, h, dpr, 0, ...(values.view === 1 ? album : [...a, 0]), ...b, 0, values.view, values.photos, gap, graph, ...mark, 0, 0, ...eye, TAN, ...f, 0, ...r, 0, ...up, 0]), g.screen!)
+  const left = beside ? gap * 2 + s : gap
+  if (graph) fs.label((left + w - gap) / 2, h - 14 * dpr, fs.compact ? '파랑 빽빽함 · 노랑 남은 빛 · 막대 보태는 몫' : '가까운 곳 → 먼 곳 · 파랑 빽빽함 · 노랑 남은 빛 · 막대 색에 보태는 몫', [0.62, 0.66, 0.76, 1])
+  fs.draw(new Float32Array([w, h, dpr, 0, ...(values.view === 1 ? album : [...a, 0]), ...b, 0, values.view, values.photos, gap, graph, ...mark, left, w - gap, ...eye, TAN, ...f, 0, ...r, 0, ...up, 0]), g.screen!)
 }
 
 export function dispose(): void {

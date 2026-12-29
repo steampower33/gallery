@@ -40,7 +40,7 @@ fn inside(uv: vec2f) -> bool { return all(uv >= vec2f(0)) && all(uv < vec2f(1));
     }
   }
   if (view == 2) { // 광선 하나의 그래프
-    let g = vec2f((pos.x - put.more.z) / (put.size.x - 2 * put.more.z), (put.size.y - 34 * put.size.z - pos.y) / put.more.w);
+    let g = vec2f((pos.x - put.mark.z) / (put.mark.w - put.mark.z), (put.size.y - 34 * put.size.z - pos.y) / put.more.w);
     if (g.x >= 0 && g.x < 1 && g.y > -0.12 && g.y < 1) {
       c = vec3f(0.075, 0.085, 0.13);
       let k = clamp(g.x * 128 - 0.5, 0.0, 126.99);

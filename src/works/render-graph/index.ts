@@ -117,6 +117,9 @@ const rect = (d: Draw, x: number, y: number, w: number, h: number, c: readonly [
 const tone = (i: number, k = 1): [number, number, number] => TONES[i % TONES.length]!.map((v) => v * k) as [number, number, number]
 const size = (b: number) => (b / MB >= 10 ? Math.round(b / MB).toString() : (b / MB).toFixed(1)) + 'MB'
 
+/** 휴대폰의 낮은 그림 칸에서 쓰는 짧은 이름 */
+const SHORT: Record<string, string> = { '차폐 다듬기': '다듬기', '반투명·구름': '반투명', '시간 모으기': '모으기', '모션 블러': '모션', '톤 매핑': '톤', '빠른 타일': '타일', 내보내기: '끝' }
+
 export function frame(time: number): void {
   if (!draw) return
   const d = draw
@@ -130,7 +133,7 @@ export function frame(time: number): void {
   const names = [...f.resources.keys()].filter((r) => r !== '화면')
   const u = d.dpr
   const narrow = d.w < 620 * u
-  const top = (narrow ? 74 : 86) * u
+  const top = (d.compact ? 66 : narrow ? 74 : 86) * u
   // 돌려 보기: 0.6초에 한 패스
   const at = values.walk === 1 ? Math.floor(time / 0.7) % (p.order.length + 2) : -1
   d.begin()
@@ -142,16 +145,16 @@ export function frame(time: number): void {
   const x = (i: number) => left + i * cw
   const heading = (i: number, name: string, on: boolean) => {
     // 좁으면 두 줄로 어긋나게 놓는다
-    const y = top + (cw < 74 * u ? (i % 2) * 15 * u : 7 * u)
-    d.label(x(i) + cw / 2, y, name, on ? [...GOLD] : [...TEXT])
+    const y = top + (cw < 74 * u ? (i % 2) * (d.compact ? 11 : 15) * u : 7 * u)
+    d.label(x(i) + cw / 2, y, d.compact ? (SHORT[name] ?? name) : name, on ? [...GOLD] : [...TEXT])
   }
 
   if (values.view === 0) {
     const rows = names.filter((r) => p.life.has(r))
-    const y0 = top + 32 * u
-    const rh = Math.min(34 * u, (d.h - y0 - 46 * u) / (rows.length + 1))
+    const y0 = top + (d.compact ? 19 : 32) * u
+    const rh = Math.min(34 * u, (d.h - y0 - (d.compact ? 4 : 46) * u) / (rows.length + 1))
     columns.forEach((c, i) => {
-      if (i === at) rect(d, x(i), top - 12 * u, cw, d.h - top - 24 * u, [0.12, 0.13, 0.17])
+      if (i === at) rect(d, x(i), top - 12 * u, cw, d.h - top - (d.compact ? 0 : 24) * u, [0.12, 0.13, 0.17])
       else if (i % 2 === 1) rect(d, x(i), y0, cw, rh * (rows.length + 1), [0.052, 0.058, 0.085])
       heading(i, c.name, i === at)
     })
@@ -177,15 +180,17 @@ export function frame(time: number): void {
           d.line(bx, y - rh * 0.42, bx, y + rh * 0.42, b.what === '자리 넘기기' ? [0.95, 0.45, 0.9] : [1, 0.95, 0.6], 3)
         })
     })
-    const ly = d.h - 22 * u
-    rect(d, left, ly - 6 * u, 12 * u, 12 * u, WRITE)
-    d.label(left + 18 * u, ly, '쓴다', [...TEXT], 'l')
-    d.circle(left + 66 * u, ly, 6, [...READ])
-    d.label(left + 78 * u, ly, '읽는다', [...TEXT], 'l')
-    if (values.barrier === 1) {
-      d.line(left + 140 * u, ly - 8 * u, left + 140 * u, ly + 8 * u, [1, 0.95, 0.6], 3)
-      d.label(left + 148 * u, ly, `장벽 ${p.barriers.length}개`, [...TEXT], 'l')
-    } else if (values.cull === 1 && p.dropped.length > 0) d.label(left + 134 * u, ly, `뺀 패스: ${p.dropped.map((q) => q.name).join(', ')}`, [1, 0.6, 0.5], 'l')
+    if (!d.compact) {
+      const ly = d.h - 22 * u
+      rect(d, left, ly - 6 * u, 12 * u, 12 * u, WRITE)
+      d.label(left + 18 * u, ly, '쓴다', [...TEXT], 'l')
+      d.circle(left + 66 * u, ly, 6, [...READ])
+      d.label(left + 78 * u, ly, '읽는다', [...TEXT], 'l')
+      if (values.barrier === 1) {
+        d.line(left + 140 * u, ly - 8 * u, left + 140 * u, ly + 8 * u, [1, 0.95, 0.6], 3)
+        d.label(left + 148 * u, ly, `장벽 ${p.barriers.length}개`, [...TEXT], 'l')
+      } else if (values.cull === 1 && p.dropped.length > 0) d.label(left + 134 * u, ly, `뺀 패스: ${p.dropped.map((q) => q.name).join(', ')}`, [1, 0.6, 0.5], 'l')
+    }
   } else if (values.view === 1) {
     // 가로는 때, 세로는 메모리의 자리
     const y0 = top + 30 * u
