@@ -25,8 +25,8 @@ export interface Fullscreen {
   readonly pointer: { x: number; y: number; down: boolean; dx: number; dy: number }
   /** uniform 뒤에 붙일 텍스처와 샘플러로 바인드 그룹을 만든다. entries 의 binding 은 1 부터. */
   bindGroup(entries?: GPUBindGroupEntry[]): GPUBindGroup
-  /** uniform 을 올리고 한 프레임을 그린다. */
-  draw(uniforms: Float32Array, group: GPUBindGroup): void
+  /** uniform 을 올리고 한 프레임을 그린다. after 가 있으면 바탕 위에 더 그릴 것을 같은 패스에서 그린다. */
+  draw(uniforms: Float32Array, group: GPUBindGroup, after?: (pass: GPURenderPassEncoder) => void): void
   /** 글자. 프레임마다 draw 앞에서 필요한 만큼 부른다. */
   label(x: number, y: number, text: string, color?: Color, align?: 'c' | 'l' | 'r'): void
   /** 왼쪽 위에 줄을 맞춰 적는 설명 글자. n 은 몇째 줄인가. */
@@ -133,7 +133,7 @@ export function createFullscreen(canvas: HTMLCanvasElement, device: GPUDevice, g
       el.style.padding = '1px 6px'
       el.style.borderRadius = '4px'
     },
-    draw(uniforms, group) {
+    draw(uniforms, group, after) {
       overlay.style.fontSize = fs.compact ? '0.66rem' : '0.82rem'
       for (let i = used; i < labels.length; i++) labels[i]!.style.display = 'none'
       used = 0
@@ -149,6 +149,7 @@ export function createFullscreen(canvas: HTMLCanvasElement, device: GPUDevice, g
       pass.setPipeline(pipeline)
       pass.setBindGroup(0, group)
       pass.draw(3)
+      after?.(pass)
       pass.end()
       device.queue.submit([encoder.finish()])
     },

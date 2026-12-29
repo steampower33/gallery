@@ -20,6 +20,7 @@ import sdfRaymarchingThumbnail from './sdf-raymarching/thumbnail.svg'
 import curvesThumbnail from './curves/thumbnail.svg'
 import marchingCubesThumbnail from './marching-cubes/thumbnail.svg'
 import tessellationThumbnail from './tessellation/thumbnail.svg'
+import volumeRenderingThumbnail from './volume-rendering/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -468,7 +469,13 @@ export const parts: readonly Part[] = [
   {
     title: '볼륨과 시뮬레이션',
     chapters: [
-      todo('volume-rendering', '볼륨 렌더링과 참여 매질'),
+      {
+        id: 'volume-rendering',
+        title: '볼륨 렌더링과 참여 매질',
+        description: '구름, 안개, 불꽃처럼 속까지 빛이 스미는 것을 그리는 법. 광선을 따라 걸으며 흐려지고 튀는 빛을 모은다',
+        thumbnail: volumeRenderingThumbnail,
+        load: () => import('./volume-rendering'),
+      },
       todo('atmosphere', '대기 산란'),
       todo('particles', '파티클 시스템'),
       todo('fluids', '유체 시뮬레이션'),
