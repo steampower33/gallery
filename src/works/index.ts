@@ -93,6 +93,7 @@ import finiteDifferencesThumbnail from './finite-differences/thumbnail.svg'
 import linearSolversThumbnail from './linear-solvers/thumbnail.svg'
 import leastSquaresThumbnail from './least-squares/thumbnail.svg'
 import edgeDetectionThumbnail from './edge-detection/thumbnail.svg'
+import cameraModelThumbnail from './camera-model/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -832,6 +833,13 @@ export const parts: readonly Part[] = [
         description: '이웃 픽셀을 섞는 셈 하나로 흐리게도 또렷하게도 만든다. 밝기의 비탈에서 한 줄짜리 에지를 찾는 캐니까지',
         thumbnail: edgeDetectionThumbnail,
         load: () => import('./edge-detection'),
+      },
+      {
+        id: 'camera-model',
+        title: '카메라 모델과 보정',
+        description: '사진의 한 점은 세상의 반직선 하나다. 초점거리와 자리를 담은 식, 렌즈의 휨, 바둑판을 찍어 숫자를 알아내는 법',
+        thumbnail: cameraModelThumbnail,
+        load: () => import('./camera-model'),
       },
     ],
   },

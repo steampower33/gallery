@@ -11,6 +11,13 @@ export const eye = (at: V3, yaw = 0, pitch = 0): Eye => {
   const [cy, sy, cp, sp] = [Math.cos(yaw), Math.sin(yaw), Math.cos(pitch), Math.sin(pitch)]
   return { at, rows: [[cy, 0, -sy], [-sy * sp, -cp, -cy * sp], [sy * cp, -sp, cy * cp]] }
 }
+/** 카메라를 기울인다 (사진이 도는 쪽으로) */
+export function tilt(e: Eye, a: number): Eye {
+  const [c, s] = [Math.cos(a), Math.sin(a)]
+  const [r, d, f] = e.rows
+  const mix = (p: V3, q: V3, k: number): V3 => [c * p[0] + k * q[0], c * p[1] + k * q[1], c * p[2] + k * q[2]]
+  return { at: e.at, rows: [mix(r, d, s), mix(d, r, -s), f] }
+}
 /** 세상의 점이 사진의 어디에 찍히는가. [가로, 세로, 깊이] */
 export function shoot(p: V3, e: Eye, f: number, w: number, h: number): [number, number, number] {
   const q: V3 = [p[0] - e.at[0], p[1] - e.at[1], p[2] - e.at[2]]
@@ -135,4 +142,13 @@ export function grain(gray: Float32Array, much: number, seed = 1): Float32Array 
   let s = seed
   const dice = () => (s = (s * 48271) % 2147483647) / 2147483647
   return gray.map((v) => v + much * Math.sqrt(-2 * Math.log(dice() + 1e-9)) * Math.cos(2 * Math.PI * dice()))
+}
+
+/** 픽셀 사이를 섞어 읽는다. 사진 밖은 검다 */
+export function read(g: ArrayLike<number>, w: number, h: number, u: number, v: number): number {
+  const [i, j] = [Math.floor(u - 0.5), Math.floor(v - 0.5)]
+  if (!(i >= 0 && j >= 0 && i < w - 1 && j < h - 1)) return 0.06
+  const [a, b] = [u - 0.5 - i, v - 0.5 - j]
+  const k = j * w + i
+  return (g[k]! * (1 - a) + g[k + 1]! * a) * (1 - b) + (g[k + w]! * (1 - a) + g[k + w + 1]! * a) * b
 }

@@ -1,0 +1,8 @@
+[
+  {"term": "초점거리", "en": "focal length", "mean": "바늘구멍에서 사진이 맺히는 판까지의 거리. 비전에서는 픽셀로 잰다", "step": "pinhole"},
+  {"term": "내부 파라미터", "en": "intrinsic parameters", "mean": "초점거리와 한가운데 픽셀처럼 카메라 자체의 숫자", "step": "inside"},
+  {"term": "외부 파라미터", "en": "extrinsic parameters", "mean": "카메라가 어디서 어느 쪽을 봤는지 나타내는 숫자", "step": "inside"},
+  {"term": "방사 왜곡", "en": "radial distortion", "mean": "한가운데에서 먼 점일수록 안이나 밖으로 밀려 찍히는 렌즈의 휨", "step": "lens"},
+  {"term": "호모그래피", "en": "homography", "mean": "평면을 다른 평면으로 옮기는 변환. 점 네 쌍으로 정해진다", "step": "flat"},
+  {"term": "재투영 오차", "en": "reprojection error", "mean": "지금의 숫자로 다시 찍은 자리와 진짜 찍힌 자리의 거리", "step": "refine"}
+]
