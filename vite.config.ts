@@ -38,4 +38,10 @@ function localAudio(): Plugin {
 export default defineConfig({
   base: '/gallery/',
   plugins: [react(), notes(), search(), localAudio()],
+  // 책(index.html)과 따로 도는 게임(game/index.html) 두 쪽을 만든다
+  build: {
+    rollupOptions: {
+      input: { main: resolve(import.meta.dirname, 'index.html'), game: resolve(import.meta.dirname, 'game/index.html') },
+    },
+  },
 })
