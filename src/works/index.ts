@@ -86,6 +86,7 @@ import tvStaticThumbnail from './tv-static/thumbnail.svg'
 import vectorsThumbnail from './vectors/thumbnail.svg'
 import csgThumbnail from './csg/thumbnail.svg'
 import meshSimplificationThumbnail from './mesh-simplification/thumbnail.svg'
+import sparseVoxelsThumbnail from './sparse-voxels/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -766,6 +767,13 @@ export const parts: readonly Part[] = [
         description: '삼각형끼리 누가 이웃인지 적는 법과, 변을 접어 삼각형을 줄이는 법. 반쪽 변, 뒤집기, 접기, 거리 제곱의 합',
         thumbnail: meshSimplificationThumbnail,
         load: () => import('./mesh-simplification'),
+      },
+      {
+        id: 'sparse-voxels',
+        title: '복셀과 희소 격자',
+        description: '3차원 격자에서 비어 있는 곳은 적지 않는 법. 벽돌로 묶기, 해시, 나무와 타일, 비트 가면, 빈 벽돌을 건너뛰는 광선',
+        thumbnail: sparseVoxelsThumbnail,
+        load: () => import('./sparse-voxels'),
       },
     ],
   },

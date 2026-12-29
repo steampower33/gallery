@@ -1,0 +1,8 @@
+[
+  {"term": "복셀", "en": "voxel", "mean": "공간을 나눈 작은 칸. 입체로 늘린 픽셀", "step": "scene"},
+  {"term": "벽돌", "en": "brick", "mean": "이웃한 칸 여러 개를 묶어 빽빽하게 적은 덩어리", "step": "brick"},
+  {"term": "희소 격자", "en": "sparse grid", "mean": "비어 있는 묶음을 적지 않는 격자", "step": "brick"},
+  {"term": "공간 해시", "en": "spatial hashing", "mean": "자리를 뒤섞어 작은 표의 번호로 바꾸는 방법", "step": "hash"},
+  {"term": "타일", "en": "tile", "mean": "속의 값이 모두 같아서 숫자 하나로 적은 묶음", "step": "tree"},
+  {"term": "비트 가면", "en": "bitmask", "mean": "칸마다 찼는지 비었는지를 비트 하나로 적은 것", "step": "mask"}
+]
