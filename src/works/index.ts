@@ -100,6 +100,7 @@ import bundleAdjustmentThumbnail from './bundle-adjustment/thumbnail.svg'
 import gradientDescentThumbnail from './gradient-descent/thumbnail.svg'
 import cnnThumbnail from './cnn/thumbnail.svg'
 import attentionThumbnail from './attention/thumbnail.svg'
+import nextTokenThumbnail from './next-token/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -893,6 +894,13 @@ export const parts: readonly Part[] = [
         description: '낱말마다 어디를 볼지 스스로 정하는 신경망. 묻는 말과 이름표를 맞춰 보고 내용을 가져온다. 이야기를 읽고 답하는 작은 트랜스포머',
         thumbnail: attentionThumbnail,
         load: () => import('./attention'),
+      },
+      {
+        id: 'next-token',
+        title: 'LLM이 다음 단어를 고르는 법',
+        description: '글을 토막 내고, 다음 토막의 확률을 내고, 하나를 뽑는다. 이 갤러리의 글을 읽힌 작은 모델이 눈앞에서 써 나간다',
+        thumbnail: nextTokenThumbnail,
+        load: () => import('./next-token'),
       },
     ],
   },

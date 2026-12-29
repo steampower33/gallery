@@ -1,0 +1,8 @@
+[
+  {"term": "토큰", "en": "token", "mean": "모델이 한 번에 다루는 글의 토막", "step": "cut"},
+  {"term": "바이트 쌍 부호화", "en": "byte-pair encoding", "mean": "자주 붙어 나오는 짝부터 합쳐 토막을 만드는 방법", "step": "cut"},
+  {"term": "퍼플렉시티", "en": "perplexity", "mean": "다음 토막을 몇 개 가운데서 헷갈리는지 재는 값", "step": "long"},
+  {"term": "온도", "en": "temperature", "mean": "확률을 뾰족하거나 평평하게 바꾸는 손잡이", "step": "heat"},
+  {"term": "top-p", "en": "nucleus sampling", "mean": "위에서부터 더해 p 가 될 때까지의 후보만 남기는 방법", "step": "top"},
+  {"term": "KV 캐시", "en": "KV cache", "mean": "앞 토막들의 이름표와 내용을 적어 두고 다시 쓰는 것", "step": "cache"}
+]
