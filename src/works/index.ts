@@ -31,6 +31,7 @@ import gaussianSplattingThumbnail from './gaussian-splatting/thumbnail.svg'
 import virtualGeometryThumbnail from './virtual-geometry/thumbnail.svg'
 import restirThumbnail from './restir/thumbnail.svg'
 import upscalingThumbnail from './upscaling/thumbnail.svg'
+import subsurfaceThumbnail from './subsurface/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -566,7 +567,13 @@ export const parts: readonly Part[] = [
   {
     title: '재질과 표현',
     chapters: [
-      todo('subsurface', '표면 아래 산란'),
+      {
+        id: 'subsurface',
+        title: '표면 아래 산란',
+        description: '젤리와 살갗은 빛이 안으로 들어가 헤매다 다른 자리로 나온다. 화면에서 번지게 하고 두께로 비추는 법',
+        thumbnail: subsurfaceThumbnail,
+        load: () => import('./subsurface'),
+      },
       todo('anisotropy', '이방성 반사와 머리카락'),
       todo('area-lights', '면광원'),
       todo('toon', '툰 렌더링과 외곽선'),
