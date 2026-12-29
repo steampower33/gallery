@@ -40,6 +40,7 @@ import oceanThumbnail from './ocean/thumbnail.svg'
 import terrainThumbnail from './terrain/thumbnail.svg'
 import rigidBodyThumbnail from './rigid-body/thumbnail.svg'
 import inverseKinematicsThumbnail from './inverse-kinematics/thumbnail.svg'
+import motionBlendingThumbnail from './motion-blending/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -644,6 +645,13 @@ export const parts: readonly Part[] = [
         description: '손이 갈 자리에서 관절의 각을 거꾸로 푼다. 두 뼈의 식, CCD, FABRIK, 야코비안과 땅을 딛는 발',
         thumbnail: inverseKinematicsThumbnail,
         load: () => import('./inverse-kinematics'),
+      },
+      {
+        id: 'motion-blending',
+        title: '동작 섞기',
+        description: '걷기에서 뛰기로 끊김 없이. 겹쳐 넘기기, 발 맞추기, 관성으로 잇기, 가장 가까운 순간 찾기',
+        thumbnail: motionBlendingThumbnail,
+        load: () => import('./motion-blending'),
       },
     ],
   },

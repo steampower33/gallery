@@ -1,0 +1,7 @@
+[
+  {"term": "크로스페이드", "en": "crossfade", "mean": "옛 동작과 새 동작을 잠시 함께 틀며 섞는 정도를 옮겨 넘어가는 법", "step": "cross"},
+  {"term": "관성화", "en": "inertialization", "mean": "새 동작으로 곧장 갈아탄 뒤 앞 자세와의 차이를 얹어 서서히 줄이는 법", "step": "inertia"},
+  {"term": "반감기 (동작)", "en": "halflife", "mean": "용수철로 줄이는 차이가 얼마나 빨리 사라지는지를 시간으로 적은 것", "step": "half"},
+  {"term": "가산 동작", "en": "additive animation", "mean": "기준 자세와 달라진 만큼만 떼어 다른 동작 위에 더하는 동작", "step": "layer"},
+  {"term": "모션 매칭", "en": "motion matching", "mean": "긴 기록에서 지금 자세와 가려는 길에 가장 가까운 순간을 찾아 잇는 방법", "step": "match"}
+]
