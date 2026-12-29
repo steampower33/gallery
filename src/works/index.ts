@@ -33,6 +33,7 @@ import restirThumbnail from './restir/thumbnail.svg'
 import upscalingThumbnail from './upscaling/thumbnail.svg'
 import subsurfaceThumbnail from './subsurface/thumbnail.svg'
 import anisotropyThumbnail from './anisotropy/thumbnail.svg'
+import areaLightsThumbnail from './area-lights/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -582,7 +583,13 @@ export const parts: readonly Part[] = [
         thumbnail: anisotropyThumbnail,
         load: () => import('./anisotropy'),
       },
-      todo('area-lights', '면광원'),
+      {
+        id: 'area-lights',
+        title: '면광원',
+        description: '창문과 네온 간판처럼 넓이가 있는 빛. 다각형의 빛을 난수 없이 정확히 더하고, 반짝임까지 한 식으로 푸는 법',
+        thumbnail: areaLightsThumbnail,
+        load: () => import('./area-lights'),
+      },
       todo('toon', '툰 렌더링과 외곽선'),
       todo('oit', '순서 무관 투명도'),
     ],
