@@ -70,4 +70,22 @@ export const paths: readonly ReadingPath[] = [
     goal: '사진에서 공간을 배우고, 셰이더 안에서 신경망을 돌리기까지',
     chapters: ['rasterization', 'volume-rendering', 'nerf', 'gaussian-splatting', 'texture-compression', 'neural-shader', 'denoising', 'upscaling'],
   },
+  {
+    id: 'shape',
+    title: '모양이 변하는 시뮬레이션',
+    goal: '깎이고 쌓이는 표면을 들고 있는 법부터 방정식을 푸는 법까지',
+    chapters: ['floating-point', 'sdf-raymarching', 'level-set', 'csg', 'mesh-simplification', 'sparse-voxels', 'ode-integrators', 'finite-differences', 'linear-solvers', 'fluids'],
+  },
+  {
+    id: 'vision',
+    title: '사진에서 공간으로',
+    goal: '사진 몇 장에서 카메라의 자리와 물체의 모양을 되찾는다',
+    chapters: ['edge-detection', 'camera-model', 'feature-matching', 'stereo-depth', 'least-squares', 'bundle-adjustment', 'nerf', 'gaussian-splatting'],
+  },
+  {
+    id: 'ai',
+    title: 'AI 가 배우고 쓰고 그리기까지',
+    goal: '숫자를 조금씩 고치는 일 하나로 글을 쓰고 그림을 그린다',
+    chapters: ['gradient-descent', 'cnn', 'attention', 'next-token', 'fine-tuning', 'diffusion', 'neural-shader', 'denoising'],
+  },
 ]

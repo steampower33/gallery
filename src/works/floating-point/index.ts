@@ -292,10 +292,11 @@ function drawSame(d: Draw): Lines {
       if (!ok) wrong++
       rect(d, box, ok ? [0.1, 0.2, 0.16] : [0.3, 0.11, 0.12])
       const show = (v: number) => `${Number(v.toPrecision(9))}`
+      const size = d.compact ? 0.8 : 1
       const m = box.y + box.h / 2
-      d.label(box.x + box.w * 0.3, m, show(x), COLORS.text)
+      d.label(box.x + box.w * 0.48, m, show(x), COLORS.text, 'r', size)
       d.label(box.x + box.w * 0.54, m, said ? '=' : '≠', ok ? COLORS.green : COLORS.red)
-      d.label(box.x + box.w * 0.78, m, show(y), COLORS.text)
+      d.label(box.x + box.w * 0.6, m, show(y), COLORS.text, 'l', size)
     })
   }
   table(l, '열 번에 나눠 더한 것과 견주기', alike, true)

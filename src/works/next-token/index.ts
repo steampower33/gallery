@@ -253,8 +253,8 @@ function drawKeep(d: Draw): Lines {
   const b = area(d)
   const N = 24
   const n = values.step
-  const s = Math.min(b.w / N, (b.h - 40 * d.dpr) / N)
-  const ox = b.x + (b.w - s * N) / 2
+  const s = Math.min(b.w / N, (b.h - (d.compact ? 0 : 40) * d.dpr) / N)
+  const ox = d.compact ? b.x : b.x + (b.w - s * N) / 2
   const sweep = (clock * 1.2) % 1.4
   let work = 0
   for (let t = 0; t < N; t++) for (let u = 0; u <= t; u++) {
@@ -267,8 +267,10 @@ function drawKeep(d: Draw): Lines {
   if (values.keep) frameBox(d, { x: ox, y: b.y + (n - 1) * s, w: n * s, h: s * 0.92 }, COLORS.yellow, 2)
   let sum = 0
   for (let k = 1; k <= n; k++) sum += values.keep ? k : (k * (k + 1)) / 2
-  d.label(ox + s * N * 0.72, b.y + s * N * 0.2, '주황: 지금 셈하는 짝', ORANGE)
-  d.label(ox + s * N * 0.72, b.y + s * N * 0.2 + 20 * d.dpr, '파랑: 적어 둔 것을 쓴다', fade(COLORS.blue, 1))
+  const tx = ox + s * N * (d.compact ? 1 : 0.72)
+  const side = d.compact ? 'l' : 'c'
+  d.label(tx, b.y + s * N * 0.2, '주황: 지금 셈하는 짝', ORANGE, side)
+  d.label(tx, b.y + s * N * 0.2 + 20 * d.dpr, '파랑: 적어 둔 것을 쓴다', fade(COLORS.blue, 1), side)
   return [`${n}번째 토막을 쓰려고 짝 ${work}개를 셈한다 · 지금까지 모두 ${sum.toLocaleString()}개`, values.keep ? '앞 토막들의 이름표와 내용을 적어 두면 새 줄 하나만 셈하면 된다' : '적어 두지 않으면 한 토막마다 처음부터 다시 셈한다']
 }
 

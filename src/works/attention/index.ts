@@ -146,9 +146,9 @@ function drawStory(d: Draw): Lines {
     d.label(q.x + q.w / 2, q.y + q.h / 2, WORDS[r.story.tokens[i]!]!, i > t ? COLORS.dim : COLORS.text)
   })
   // 답
-  const top = r.p.map((v, i) => [v, i] as const).sort((a, c) => c[0] - a[0]).slice(0, 4)
+  const top = r.p.map((v, i) => [v, i] as const).sort((a, c) => c[0] - a[0]).slice(0, d.compact ? 2 : 4)
   const box: Box = { x: b.x, y: b.y + b.h * 0.7, w: b.w, h: b.h * 0.3 }
-  const s = Math.min(box.h / 4, 30 * d.dpr)
+  const s = Math.min(box.h / top.length, 30 * d.dpr)
   top.forEach(([v, i], k) => {
     const y = box.y + k * s
     d.label(box.x + 52 * d.dpr, y + s / 2, WORDS[i]!, k ? COLORS.dim : COLORS.text, 'r')
@@ -209,14 +209,15 @@ function drawTable(d: Draw): Lines {
   const n = T(r)
   const b = area(d)
   const names = r.story.tokens.map((w) => WORDS[w]!)
-  const left = Math.min(94 * d.dpr, b.w * 0.26)
+  const left = d.compact ? 0 : Math.min(94 * d.dpr, b.w * 0.26)
   const four: Box = { x: b.x + left, y: b.y + 14 * d.dpr, w: b.w - left, h: b.h - 14 * d.dpr }
-  const u = Math.min(four.w / 2, four.h / 2) - 18 * d.dpr
+  // 낮은 화면에서는 네 장을 한 줄로 놓는다
+  const u = d.compact ? Math.min(four.w / 4 - 8 * d.dpr, four.h - 4 * d.dpr) : Math.min(four.w / 2, four.h / 2) - 18 * d.dpr
   let note = '밝을수록 많이 본다 · 줄이 보는 낱말, 칸이 보이는 낱말 · 오른쪽 위는 뒤에 올 말이라 막혀 있다'
   for (let k = 0; k < 4; k++) {
     const [layer, head] = [k >> 1, k & 1]
-    const x = four.x + head * (u + 16 * d.dpr)
-    const y = four.y + layer * (u + 24 * d.dpr)
+    const x = four.x + (d.compact ? k * (four.w / 4) : head * (u + 16 * d.dpr))
+    const y = four.y + (d.compact ? 0 : layer * (u + 24 * d.dpr))
     const m = r.looks[layer]
     if (!m) continue
     const s = u / n
@@ -228,7 +229,7 @@ function drawTable(d: Draw): Lines {
       const p = d.pointer
       if (p.down && c <= t && p.x >= q.x && p.x < q.x + s && p.y >= q.y && p.y < q.y + s) note = `${layer + 1}층 ${head + 1}번 머리: "${names[t]}" 가 "${names[c]}" 를 ${(v * 100).toFixed(0)}% 본다`
     }
-    if (!head && s > 9 * d.dpr) names.forEach((w, t) => d.label(x - 7 * d.dpr, y + (t + 0.5) * s, w.replace(' 산 것은?', '…?'), COLORS.dim, 'r'))
+    if (!head && !d.compact && s > 9 * d.dpr) names.forEach((w, t) => d.label(x - 7 * d.dpr, y + (t + 0.5) * s, w.replace(' 산 것은?', '…?'), COLORS.dim, 'r'))
   }
   return [`이야기 한 편을 읽는 동안의 어텐션 (${n}×${n} 표 네 장)`, note]
 }
@@ -269,6 +270,7 @@ function drawStack(d: Draw): Lines {
   const size = 24
   const left = 78 * d.dpr
   const strip = (b.w - left) * 0.42
+  const small = Math.min(1, s / d.dpr / 36)
   names.forEach((name, k) => {
     const y = b.y + k * s + s * 0.5
     const on = k <= show
@@ -282,10 +284,11 @@ function drawStack(d: Draw): Lines {
     const g: Box = { x: b.x + left + strip + 54 * d.dpr, y: y - s * 0.36, w: b.w - left - strip - 92 * d.dpr, h: s * 0.72 }
     said.forEach((w, i) => {
       const v = r.stages[k]![w]!
-      const q = { x: g.x, y: g.y + (i * g.h) / 3, w: Math.max(1, g.w * v), h: (g.h / 3) * 0.78 }
+      if (d.compact && w !== goal) return
+      const q = d.compact ? { x: g.x, y: g.y, w: Math.max(1, g.w * v), h: g.h } : { x: g.x, y: g.y + (i * g.h) / 3, w: Math.max(1, g.w * v), h: (g.h / 3) * 0.78 }
       rect(d, q, w === goal ? COLORS.green : [0.35, 0.39, 0.5])
-      d.label(g.x - 6 * d.dpr, q.y + q.h / 2, WORDS[w]!, w === goal ? COLORS.text : COLORS.dim, 'r')
-      d.label(q.x + q.w + 5 * d.dpr, q.y + q.h / 2, `${(v * 100).toFixed(0)}%`, COLORS.dim, 'l')
+      d.label(g.x - 6 * d.dpr, q.y + q.h / 2, WORDS[w]!, w === goal ? COLORS.text : COLORS.dim, 'r', d.compact ? 1 : Math.max(0.7, small))
+      d.label(q.x + q.w + 5 * d.dpr, q.y + q.h / 2, `${(v * 100).toFixed(0)}%`, COLORS.dim, 'l', d.compact ? 1 : Math.max(0.7, small))
     })
   })
   return ['마지막 낱말의 줄이 층을 지나며 고쳐진다', '왼쪽은 숫자 24개 · 오른쪽은 그 자리에서 바로 답하라고 했을 때의 확률']

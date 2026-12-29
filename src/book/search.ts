@@ -79,6 +79,18 @@ const SAME = [
   ['글로벌일루미네이션', '전역조명', 'gi'],
   ['역운동학', 'ik'],
   ['레벨셋', '레벨세트', 'levelset', '등위집합'],
+  ['메시단순화', '메쉬단순화', '데시메이션', 'decimation'],
+  ['복셀', 'voxel', '박셀'],
+  ['불리언', '부울', 'boolean', 'csg'],
+  ['에지', '엣지', '경계선', 'edge'],
+  ['번들조정', 'sfm', '모션에서구조', 'bundleadjustment'],
+  ['스테레오', '양안', 'stereo'],
+  ['경사하강', '그래디언트디센트', 'gradientdescent', 'sgd'],
+  ['합성곱', '컨볼루션', 'cnn', 'convolution'],
+  ['트랜스포머', 'transformer', '어텐션', 'attention'],
+  ['언어모델', 'llm', 'gpt', '다음토막'],
+  ['미세조정', '파인튜닝', 'finetuning', 'lora', '로라'],
+  ['디퓨전', '확산모델', 'diffusion', 'stablediffusion'],
 ]
 
 interface Scored {

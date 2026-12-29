@@ -184,7 +184,7 @@ function drawCurves(d: Draw): Lines {
 function drawThin(d: Draw): Lines {
   const b = area(d)
   const tall = b.h > b.w * 1.1
-  const [l, r] = split(b, tall ? 0.42 : 0.56, 22 * d.dpr, !tall)
+  const [l, r] = split(b, tall ? 0.42 : d.compact ? 0.42 : 0.56, 22 * d.dpr, !tall)
   const k = values.rank
   const s = Math.min(l.w / 2.72, l.h * 0.72)
   const y = l.y + (l.h - s) / 2
@@ -195,7 +195,7 @@ function drawThin(d: Draw): Lines {
   }
   const u = s / cells
   grid(l.x, y, s, s, cells, cells, [0.45, 0.5, 0.62])
-  d.label(l.x + s / 2, y - 12 * d.dpr, '원래 표 64×64 (그대로 둔다)', COLORS.dim)
+  d.label(l.x + s / 2, y - 12 * d.dpr, l.w < 330 * d.dpr ? '원래 표 (그대로)' : '원래 표 64×64 (그대로 둔다)', COLORS.dim)
   d.label(l.x + s + 16 * d.dpr, y + s / 2, '+', COLORS.text)
   const ax = l.x + s + 32 * d.dpr
   const thick = Math.max(4 * d.dpr, (u * k) / 2)
@@ -214,10 +214,10 @@ function drawThin(d: Draw): Lines {
   rows.forEach(([name, count, v, on], i) => {
     const y1 = y0 + i * h
     const x = r.x + 60 * d.dpr
-    const w = r.w - 60 * d.dpr - 34 * d.dpr
+    const w = r.w - 60 * d.dpr - 34 * d.dpr - (d.compact ? 20 * d.dpr : 0)
     d.label(x - 8 * d.dpr, y1 + h / 2, name, on ? COLORS.text : COLORS.dim, 'r')
     rect(d, { x, y: y1 + h * 0.2, w: (w * v) / 150, h: h * 0.6 }, i === 0 ? [0.35, 0.38, 0.48] : i === rows.length - 1 ? COLORS.blue : on ? COLORS.green : [0.24, 0.42, 0.3])
-    d.label(x + (w * v) / 150 + (i ? 6 : -8) * d.dpr, y1 + h / 2, count ? `${v.toFixed(0)}  숫자 ${count.toLocaleString()}개` : v.toFixed(0), COLORS.text, i ? 'l' : 'r')
+    d.label(x + (w * v) / 150 + (i ? 6 : -8) * d.dpr, y1 + h / 2, count ? `${v.toFixed(0)}  ${d.compact ? '' : '숫자 '}${count.toLocaleString()}개` : v.toFixed(0), COLORS.text, i ? 'l' : 'r')
   })
   const mine = 128 * k
   return [`4,096개짜리 표를 ${mine}개로 고친다 (${((mine / 4096) * 100).toFixed(0)}%)`, '오른쪽: 존댓말 글에서 헷갈리는 정도, 100걸음 뒤 (낮을수록 좋다)']
@@ -241,7 +241,7 @@ function drawVote(d: Draw): Lines {
   const s = (vote ??= { w: [0, 0, 0, 0], pair: [1, 7], count: 0, due: clock + 1, dice: dicer(5), held: false, flash: -1 })
   const b = area(d)
   const tall = b.h > b.w
-  const [top, low] = split(b, 0.34, 16 * d.dpr, false)
+  const [top, low] = split(b, d.compact ? 0.36 : 0.34, (d.compact ? 5 : 16) * d.dpr, false)
   const pick = (k: number) => {
     learnChoice(s.w, ANSWERS[s.pair[k]!]!.t, ANSWERS[s.pair[1 - k]!]!.t)
     s.count++
@@ -256,7 +256,7 @@ function drawVote(d: Draw): Lines {
     const over = p.x > q.x && p.x < q.x + q.w && p.y > q.y && p.y < q.y + q.h
     rect(d, q, over ? [0.17, 0.2, 0.29] : [0.12, 0.13, 0.19])
     frameBox(d, q, over ? COLORS.yellow : COLORS.grid, 2)
-    a.text.forEach((t, i) => d.label(q.x + q.w / 2, q.y + q.h / 2 + (i - (a.text.length - 1) / 2) * 21 * d.dpr, t, COLORS.text))
+    a.text.forEach((t, i) => d.label(q.x + q.w / 2, q.y + q.h / 2 + (i - (a.text.length - 1) / 2) * (d.compact ? 12.5 : 21) * d.dpr, t, COLORS.text, 'c', d.compact ? 0.9 : 1))
   })
   if (!values.taste && p.down && !s.held) {
     const k = cards.findIndex((q) => p.x > q.x && p.x < q.x + q.w && p.y > q.y && p.y < q.y + q.h)
@@ -282,6 +282,7 @@ function drawVote(d: Draw): Lines {
   // 여덟 가지 답을 할 확률
   const after = reshape(BEFORE, s.w, ANSWERS.map((a) => a.t), values.leash)
   const u = r.h / ANSWERS.length
+  const small = Math.min(1, u / d.dpr / 11.5)
   ANSWERS.forEach((a, i) => {
     const y = r.y + i * u
     const name = a.text.join(' ')
@@ -290,10 +291,10 @@ function drawVote(d: Draw): Lines {
     const room = (x - r.x - 10 * d.dpr) / d.dpr
     let cutName = name
     while (wide(cutName) > room) cutName = cutName.slice(0, -1)
-    d.label(x - 8 * d.dpr, y + u / 2, cutName === name ? name : `${cutName.slice(0, -1)}…`, a.t[2] ? COLORS.text : COLORS.dim, 'r')
+    d.label(x - 8 * d.dpr, y + u / 2, cutName === name ? name : `${cutName.slice(0, -1)}…`, a.t[2] ? COLORS.text : COLORS.dim, 'r', small)
     rect(d, { x, y: y + u * 0.12, w: Math.max(1, w * BEFORE[i]!), h: u * 0.76 }, [0.2, 0.22, 0.3])
     rect(d, { x, y: y + u * 0.24, w: Math.max(1, w * after[i]!), h: u * 0.52 }, a.t[2] ? COLORS.green : COLORS.red)
-    d.label(x + w * Math.max(after[i]!, BEFORE[i]!) + 5 * d.dpr, y + u / 2, `${(after[i]! * 100).toFixed(0)}%`, COLORS.dim, 'l')
+    d.label(x + w * Math.max(after[i]!, BEFORE[i]!) + 5 * d.dpr, y + u / 2, `${(after[i]! * 100).toFixed(0)}%`, COLORS.dim, 'l', small)
   })
   const right = after.reduce((a, v, i) => a + (ANSWERS[i]!.t[2] ? v : 0), 0)
   return [`"깊이 버퍼가 뭐야?" ${values.taste ? '사람이 고르는 중' : '더 나은 답을 눌러 보자'} · ${s.count}번 골랐다`, `맞는 답을 할 확률 ${(right * 100).toFixed(0)}% · 원래 버릇에서 멀어진 정도 ${drift(after, BEFORE).toFixed(2)} · 초록이 맞는 답`]

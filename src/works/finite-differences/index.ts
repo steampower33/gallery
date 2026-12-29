@@ -201,7 +201,7 @@ function drawGrowth(d: Draw): Lines {
   q.curve(teeth(1), COLORS.yellow, 2)
   q.curve(teeth(Math.max(-9, g)), tone, 2.8)
   for (const [x, y] of teeth(Math.max(-1.6, g))) d.circle(q.X(x), q.Y(y), 3, tone)
-  d.label(low.x + 6 * d.dpr, low.y + 12 * d.dpr, '노랑: 지금 무늬 · 굵은 줄: 한 걸음 뒤', COLORS.dim, 'l')
+  if (!d.compact) d.label(low.x + 6 * d.dpr, low.y + 12 * d.dpr, '노랑: 지금 무늬 · 굵은 줄: 한 걸음 뒤', COLORS.dim, 'l')
   return [`${WAYS[values.way]} · r = ${values.r.toFixed(2)} · 흰 줄이 정답`, `이 무늬는 한 걸음에 ${g.toFixed(2)}배 · 정답은 ${Math.exp(-r * at * at).toFixed(2)}배`]
 }
 
