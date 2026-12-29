@@ -1,0 +1,8 @@
+[
+  {"term": "오일러 방법", "en": "Euler method", "mean": "지금의 기울기로 한 걸음을 곧게 가는 가장 간단한 적분기", "step": "slope"},
+  {"term": "룽게-쿠타 방법", "en": "Runge–Kutta method", "mean": "한 걸음 안에서 기울기를 여러 번 보고 섞는 적분기", "step": "four"},
+  {"term": "차수", "en": "order of accuracy", "mean": "걸음을 줄일 때 오차가 걸음의 몇 제곱으로 주는지 나타낸 수", "step": "order"},
+  {"term": "심플렉틱 적분기", "en": "symplectic integrator", "mean": "자리와 속도의 판에서 넓이를 지켜 에너지가 새지 않는 적분기", "step": "swap"},
+  {"term": "뻣뻣한 방정식", "en": "stiff equation", "mean": "답은 느긋한데 벗어나면 아주 세게 되돌아오는 식", "step": "stiff"},
+  {"term": "암시적 방법", "en": "implicit method", "mean": "도착할 자리의 기울기를 써서 걸음마다 방정식을 푸는 방법", "step": "back"}
+]
