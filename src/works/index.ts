@@ -26,6 +26,7 @@ import particlesThumbnail from './particles/thumbnail.svg'
 import fluidsThumbnail from './fluids/thumbnail.svg'
 import clothThumbnail from './cloth/thumbnail.svg'
 import skinningThumbnail from './skinning/thumbnail.svg'
+import gpuSortThumbnail from './gpu-sort/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -78,6 +79,9 @@ export interface Part {
   title: string
   chapters: readonly Chapter[]
 }
+
+/** 예정 장. */
+const todo = (id: string, title: string): Chapter => ({ id, title })
 
 export const parts: readonly Part[] = [
   {
@@ -513,6 +517,40 @@ export const parts: readonly Part[] = [
         thumbnail: skinningThumbnail,
         load: () => import('./skinning'),
       },
+    ],
+  },
+  {
+    title: '현대 렌더링',
+    chapters: [
+      {
+        id: 'gpu-sort',
+        title: 'GPU 병렬 알고리즘: 누적합과 정렬',
+        description: '수천 명이 한꺼번에 일할 때 더하기와 줄 세우기를 어떻게 하는가. 누적합 하나로 골라내기도, 견주지 않는 정렬도 된다',
+        thumbnail: gpuSortThumbnail,
+        load: () => import('./gpu-sort'),
+      },
+      todo('gaussian-splatting', '가우시안 스플래팅'),
+      todo('virtual-geometry', '가시성 버퍼와 가상 지오메트리'),
+      todo('restir', 'ReSTIR: 표본을 물려받기'),
+      todo('upscaling', '업스케일링'),
+    ],
+  },
+  {
+    title: '재질과 표현',
+    chapters: [
+      todo('subsurface', '표면 아래 산란'),
+      todo('anisotropy', '이방성 반사와 머리카락'),
+      todo('area-lights', '면광원'),
+      todo('toon', '툰 렌더링과 외곽선'),
+      todo('oit', '순서 무관 투명도'),
+    ],
+  },
+  {
+    title: '자연과 물리',
+    chapters: [
+      todo('ocean', '바다'),
+      todo('terrain', '지형'),
+      todo('rigid-body', '강체 물리'),
     ],
   },
 ]
