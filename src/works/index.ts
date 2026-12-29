@@ -38,6 +38,7 @@ import toonThumbnail from './toon/thumbnail.svg'
 import oitThumbnail from './oit/thumbnail.svg'
 import oceanThumbnail from './ocean/thumbnail.svg'
 import terrainThumbnail from './terrain/thumbnail.svg'
+import rigidBodyThumbnail from './rigid-body/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -90,9 +91,6 @@ export interface Part {
   title: string
   chapters: readonly Chapter[]
 }
-
-/** 예정 장. */
-const todo = (id: string, title: string): Chapter => ({ id, title })
 
 export const parts: readonly Part[] = [
   {
@@ -627,7 +625,13 @@ export const parts: readonly Part[] = [
         thumbnail: terrainThumbnail,
         load: () => import('./terrain'),
       },
-      todo('rigid-body', '강체 물리'),
+      {
+        id: 'rigid-body',
+        title: '강체 물리',
+        description: '나무토막을 쌓고 무너뜨린다. 닿은 자리를 찾고, 밀기만 하는 충격량으로 여러 바퀴 고치는 법',
+        thumbnail: rigidBodyThumbnail,
+        load: () => import('./rigid-body'),
+      },
     ],
   },
 ]
