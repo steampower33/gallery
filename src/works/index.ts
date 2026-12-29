@@ -23,6 +23,7 @@ import tessellationThumbnail from './tessellation/thumbnail.svg'
 import volumeRenderingThumbnail from './volume-rendering/thumbnail.svg'
 import atmosphereThumbnail from './atmosphere/thumbnail.svg'
 import particlesThumbnail from './particles/thumbnail.svg'
+import fluidsThumbnail from './fluids/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -492,7 +493,13 @@ export const parts: readonly Part[] = [
         thumbnail: particlesThumbnail,
         load: () => import('./particles'),
       },
-      todo('fluids', '유체 시뮬레이션'),
+      {
+        id: 'fluids',
+        title: '유체 시뮬레이션',
+        description: '물과 연기가 흐르는 까닭을 칸마다 적은 속도로 셈하는 법. 거슬러 올라가 옮기고, 모인 곳을 압력으로 밀어낸다',
+        thumbnail: fluidsThumbnail,
+        load: () => import('./fluids'),
+      },
       todo('cloth', '천 시뮬레이션'),
       todo('skinning', '스키닝과 스켈레탈 애니메이션'),
     ],
