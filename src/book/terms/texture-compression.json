@@ -1,0 +1,5 @@
+[
+  {"term": "블록 압축", "en": "block compression", "mean": "가로세로 네 텍셀씩 묶어 언제나 같은 크기로 줄이는 텍스처 압축", "step": "grid"},
+  {"term": "끝점", "en": "endpoint", "mean": "블록마다 적어 두는 두 색으로, 나머지 색은 이 둘의 사이에서 얻는다", "step": "block"},
+  {"term": "PSNR", "en": "peak signal-to-noise ratio", "mean": "원본과 얼마나 다른지를 데시벨로 나타낸 값. 클수록 가깝다", "step": "fade"}
+]

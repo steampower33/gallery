@@ -44,6 +44,7 @@ import motionBlendingThumbnail from './motion-blending/thumbnail.svg'
 import textRenderingThumbnail from './text-rendering/thumbnail.svg'
 import virtualShadowMapsThumbnail from './virtual-shadow-maps/thumbnail.svg'
 import decalsThumbnail from './decals/thumbnail.svg'
+import textureCompressionThumbnail from './texture-compression/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -243,6 +244,13 @@ export const parts: readonly Part[] = [
         description: '이미 그려 둔 면 위에 그림을 붙인다. 상자로 투영하기, 늘어짐, 울퉁불퉁함 얹기, 가장자리의 줄',
         thumbnail: decalsThumbnail,
         load: () => import('./decals'),
+      },
+      {
+        id: 'texture-compression',
+        title: '텍스처 압축',
+        description: '네 텍셀씩 묶어 두 색과 그 사이로. BC1부터 BC7까지 직접 만들고, GPU가 푼 것과 견준다',
+        thumbnail: textureCompressionThumbnail,
+        load: () => import('./texture-compression'),
       },
     ],
   },

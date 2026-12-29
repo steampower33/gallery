@@ -20,7 +20,7 @@ export const paths: readonly ReadingPath[] = [
     id: 'game',
     title: '요즘 게임 화면 한 장',
     goal: '게임 한 프레임에 들어가는 것들을 그리는 순서대로',
-    chapters: ['culling', 'instancing-lod', 'deferred', 'normal-mapping', 'pbr', 'ibl', 'cascaded-shadows', 'ambient-occlusion', 'clustered-lighting', 'color-hdr', 'bloom', 'antialiasing', 'upscaling'],
+    chapters: ['culling', 'instancing-lod', 'deferred', 'normal-mapping', 'decals', 'texture-compression', 'pbr', 'ibl', 'cascaded-shadows', 'ambient-occlusion', 'clustered-lighting', 'color-hdr', 'bloom', 'antialiasing', 'upscaling'],
   },
   {
     id: 'shadow',

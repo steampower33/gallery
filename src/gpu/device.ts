@@ -52,8 +52,9 @@ export async function createGpuSession(canvas: HTMLCanvasElement): Promise<GpuSe
   //    디바이스는 어댑터에 대한 논리적 연결이다. 버퍼, 텍스처, 파이프라인 같은
   //    모든 GPU 리소스는 디바이스에서 만들어지고, 디바이스가 파괴되면 같이 사라진다.
   //    requiredFeatures/requiredLimits를 주지 않으면 모든 환경에서 보장되는 기본 한도로 만들어진다.
-  //    예제에 특정 기능(예: 'timestamp-query', 'float32-filterable')이 필요해지면 여기서 요청하도록 확장한다.
-  const device = await adapter.requestDevice()
+  //    압축 텍스처(BC)는 데스크톱 GPU에만 있는 경우가 많으므로, 있을 때만 켠다. 텍스처 압축 장에서 쓴다.
+  const optional: GPUFeatureName[] = ['texture-compression-bc']
+  const device = await adapter.requestDevice({ requiredFeatures: optional.filter((name) => adapter.features.has(name)) })
 
   // 4) 검증 에러 출력.
   //    WebGPU 호출은 대부분 예외를 던지지 않고, 잘못된 사용은 비동기 "uncaptured error"로 보고된다.
