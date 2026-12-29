@@ -28,6 +28,7 @@ import clothThumbnail from './cloth/thumbnail.svg'
 import skinningThumbnail from './skinning/thumbnail.svg'
 import gpuSortThumbnail from './gpu-sort/thumbnail.svg'
 import gaussianSplattingThumbnail from './gaussian-splatting/thumbnail.svg'
+import virtualGeometryThumbnail from './virtual-geometry/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -537,7 +538,13 @@ export const parts: readonly Part[] = [
         thumbnail: gaussianSplattingThumbnail,
         load: () => import('./gaussian-splatting'),
       },
-      todo('virtual-geometry', '가시성 버퍼와 가상 지오메트리'),
+      {
+        id: 'virtual-geometry',
+        title: '가시성 버퍼와 가상 지오메트리',
+        description: '석상 400개, 삼각형 3천만 개를 매 프레임 필요한 만큼만 그린다. 픽셀에는 이름표만 적고, 모델은 조각마다 알맞은 정밀도를 고른다',
+        thumbnail: virtualGeometryThumbnail,
+        load: () => import('./virtual-geometry'),
+      },
       todo('restir', 'ReSTIR: 표본을 물려받기'),
       todo('upscaling', '업스케일링'),
     ],
