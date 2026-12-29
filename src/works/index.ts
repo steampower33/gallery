@@ -21,6 +21,7 @@ import curvesThumbnail from './curves/thumbnail.svg'
 import marchingCubesThumbnail from './marching-cubes/thumbnail.svg'
 import tessellationThumbnail from './tessellation/thumbnail.svg'
 import volumeRenderingThumbnail from './volume-rendering/thumbnail.svg'
+import atmosphereThumbnail from './atmosphere/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -476,7 +477,13 @@ export const parts: readonly Part[] = [
         thumbnail: volumeRenderingThumbnail,
         load: () => import('./volume-rendering'),
       },
-      todo('atmosphere', '대기 산란'),
+      {
+        id: 'atmosphere',
+        title: '대기 산란',
+        description: '하늘은 왜 파랗고 노을은 왜 붉은가. 공기 알갱이가 튕긴 빛을 광선을 따라 더해 하늘을 만든다',
+        thumbnail: atmosphereThumbnail,
+        load: () => import('./atmosphere'),
+      },
       todo('particles', '파티클 시스템'),
       todo('fluids', '유체 시뮬레이션'),
       todo('cloth', '천 시뮬레이션'),
