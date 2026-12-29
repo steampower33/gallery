@@ -97,6 +97,7 @@ import cameraModelThumbnail from './camera-model/thumbnail.svg'
 import featureMatchingThumbnail from './feature-matching/thumbnail.svg'
 import stereoDepthThumbnail from './stereo-depth/thumbnail.svg'
 import bundleAdjustmentThumbnail from './bundle-adjustment/thumbnail.svg'
+import gradientDescentThumbnail from './gradient-descent/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -864,6 +865,18 @@ export const parts: readonly Part[] = [
         description: '아무렇게나 찍은 사진들에서 카메라의 자리와 물체의 점을 함께 되찾는다. 네 가지 답, 한 장씩 보태기, 모두 함께 다듬기',
         thumbnail: bundleAdjustmentThumbnail,
         load: () => import('./bundle-adjustment'),
+      },
+    ],
+  },
+  {
+    title: 'AI',
+    chapters: [
+      {
+        id: 'gradient-descent',
+        title: '경사하강과 역전파',
+        description: '신경망이 배우는 방법. 손실의 비탈을 내려가고, 기울기는 뒤에서부터 곱해 온다. 작은 신경망이 눈앞에서 점을 가른다',
+        thumbnail: gradientDescentThumbnail,
+        load: () => import('./gradient-descent'),
       },
     ],
   },

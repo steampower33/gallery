@@ -1,0 +1,8 @@
+[
+  {"term": "손실", "en": "loss", "mean": "신경망이 틀린 정도를 숫자 하나로 잰 것", "step": "scene"},
+  {"term": "경사하강", "en": "gradient descent", "mean": "기울기의 반대쪽으로 조금씩 걸어 손실을 줄이는 방법", "step": "valley"},
+  {"term": "학습률", "en": "learning rate", "mean": "한 걸음의 크기를 정하는 보폭", "step": "stride"},
+  {"term": "역전파", "en": "backpropagation", "mean": "끝에서부터 거꾸로 곱해 가며 모든 기울기를 구하는 방법", "step": "graph"},
+  {"term": "미니배치", "en": "mini-batch", "mean": "한 걸음마다 뽑아서 보는 자료 몇 개", "step": "batch"},
+  {"term": "과적합", "en": "overfitting", "mean": "배운 자료를 외워 버려 처음 보는 자료에 안 맞는 것", "step": "over"}
+]
