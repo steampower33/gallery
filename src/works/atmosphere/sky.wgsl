@@ -53,7 +53,7 @@ fn sunlight(a: Air, p: vec3f, sun: vec3f) -> vec3f {
   let end = sphere(p, sun, a.top).y;
   var sum = vec3f(0.0);
   var t = 0.0;
-  const N = 10.0;
+  const N = 6.0;
   for (var i = 0.0; i < N; i += 1.0) {
     let next = end * pow((i + 1.0) / N, 2.0); // 가까이는 촘촘히
     let q = p + sun * (t + next) * 0.5;
@@ -76,7 +76,7 @@ fn march(a: Air, o: vec3f, d: vec3f, near: f32, far: f32, sun: vec3f) -> March {
   var light = vec3f(0.0);
   var sum = vec3f(0.0);
   var t = 0.0;
-  const N = 28.0;
+  const N = 20.0;
   for (var i = 0.0; i < N; i += 1.0) {
     let next = (far - near) * pow((i + 1.0) / N, 1.7);
     let dt = next - t;
@@ -113,6 +113,8 @@ fn rough(p: vec2f) -> f32 {
 
 // 거리마다 산등성이가 한 겹씩 서 있다. 처음 닿는 겹까지의 거리를 돌려준다.
 fn hills(az: f32, up: f32) -> f32 {
+  if (up > 0.12) { return -1.0; } // 가장 높은 산보다 위
+  if (up < -0.08) { return 4.0; } // 발치
   var far = array<f32, 6>(4.0, 11.0, 24.0, 48.0, 85.0, 140.0);
   var tall = array<f32, 6>(0.28, 0.9, 2.2, 4.2, 6.6, 9.6);
   for (var i = 0; i < 6; i++) {

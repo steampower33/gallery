@@ -112,7 +112,7 @@ export function createSolid(
       }
       const small = canvas.clientHeight < 420
       line.style.left = '14px'
-      line.style.top = `${(small ? 42 : 48) + n * (small ? 17 : 22) - 9}px`
+      line.style.top = `${(small ? 49 : 48) + n * (small ? 17 : 22) - 9}px`
       line.style.fontSize = small ? '0.7rem' : ''
       line.style.color = `rgb(${c.slice(0, 3).map((v) => Math.round(v! * 255)).join()})`
       if (line.textContent !== text) line.textContent = text
