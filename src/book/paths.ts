@@ -64,4 +64,10 @@ export const paths: readonly ReadingPath[] = [
     goal: '화면이 자글거리는 까닭은 하나다. 표본이 모자라서',
     chapters: ['sampling-theory', 'texture-filtering', 'mipmaps', 'blur', 'antialiasing', 'low-discrepancy', 'denoising', 'upscaling'],
   },
+  {
+    id: 'neural',
+    title: '신경망과 그래픽',
+    goal: '사진에서 공간을 배우고, 셰이더 안에서 신경망을 돌리기까지',
+    chapters: ['rasterization', 'volume-rendering', 'nerf', 'gaussian-splatting', 'texture-compression', 'denoising', 'upscaling'],
+  },
 ]

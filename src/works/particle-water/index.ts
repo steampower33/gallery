@@ -359,4 +359,3 @@ export function dispose(): void {
   gear = null
   device = null
 }
-export const _state = () => ({ gear, count, device })

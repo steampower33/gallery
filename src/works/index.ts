@@ -49,6 +49,7 @@ import motionBlurThumbnail from './motion-blur/thumbnail.svg'
 import renderGraphThumbnail from './render-graph/thumbnail.svg'
 import rigidBody3dThumbnail from './rigid-body-3d/thumbnail.svg'
 import particleWaterThumbnail from './particle-water/thumbnail.svg'
+import nerfThumbnail from './nerf/thumbnail.svg'
 import iblThumbnail from './ibl/thumbnail.svg'
 import importanceSamplingThumbnail from './importance-sampling/thumbnail.svg'
 import cascadedShadowsThumbnail from './cascaded-shadows/thumbnail.svg'
@@ -716,6 +717,18 @@ export const parts: readonly Part[] = [
         description: '걷기에서 뛰기로 끊김 없이. 겹쳐 넘기기, 발 맞추기, 관성으로 잇기, 가장 가까운 순간 찾기',
         thumbnail: motionBlendingThumbnail,
         load: () => import('./motion-blending'),
+      },
+    ],
+  },
+  {
+    title: '신경망 렌더링',
+    chapters: [
+      {
+        id: 'nerf',
+        title: 'NeRF',
+        description: '사진 몇 장만 보고 신경망이 공간을 통째로 배운다. 광선을 따라 쌓기, 틀린 만큼 고치기, 물결로 바꾸기, 격자',
+        thumbnail: nerfThumbnail,
+        load: () => import('./nerf'),
       },
     ],
   },

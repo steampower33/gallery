@@ -1,0 +1,6 @@
+[
+  {"term": "NeRF", "en": "neural radiance field", "mean": "자리와 방향을 넣으면 빽빽함과 색을 답하도록 사진으로 가르친 신경망", "step": "scene"},
+  {"term": "위치 부호화", "en": "positional encoding", "mean": "자리를 점점 촘촘한 물결의 값으로 바꾸어 신경망에 넣는 것", "step": "waves"},
+  {"term": "역전파", "en": "backpropagation", "mean": "틀린 만큼의 책임을 뒤에서 앞으로 나누어 주며 고칠 방향을 구하는 셈", "step": "learn"},
+  {"term": "특징 격자", "en": "feature grid", "mean": "공간의 격자점마다 배울 수를 적어 두고 섞어 읽는 표", "step": "grid"}
+]
