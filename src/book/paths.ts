@@ -43,8 +43,8 @@ export const paths: readonly ReadingPath[] = [
   {
     id: 'gpu',
     title: 'GPU 에게 맡기기',
-    goal: '계산 셰이더로 수백만 개를 다루는 법',
-    chapters: ['instancing-lod', 'culling', 'gpu-sort', 'gpu-driven', 'clustered-lighting', 'particles', 'gaussian-splatting', 'virtual-geometry'],
+    goal: '계산 셰이더의 첫걸음에서 시작해 수백만 개를 다루기까지',
+    chapters: ['compute-shaders', 'gpu-performance', 'instancing-lod', 'culling', 'gpu-sort', 'gpu-driven', 'clustered-lighting', 'particles', 'gaussian-splatting', 'virtual-geometry'],
   },
   {
     id: 'nature',
@@ -56,7 +56,7 @@ export const paths: readonly ReadingPath[] = [
     id: 'motion',
     title: '움직이는 것들',
     goal: '뼈대, 걸음, 옷감, 물, 나무토막이 움직이는 방법',
-    chapters: ['transforms', 'quaternions', 'curves', 'skinning', 'inverse-kinematics', 'motion-blending', 'particles', 'cloth', 'rigid-body', 'rigid-body-3d', 'fluids', 'particle-water'],
+    chapters: ['transforms', 'quaternions', 'curves', 'skinning', 'inverse-kinematics', 'motion-blending', 'particles', 'cloth', 'rigid-body', 'rigid-body-3d', 'fluids', 'particle-water', 'material-point'],
   },
   {
     id: 'sampling',
@@ -73,8 +73,8 @@ export const paths: readonly ReadingPath[] = [
   {
     id: 'shape',
     title: '모양이 변하는 시뮬레이션',
-    goal: '깎이고 쌓이는 표면을 들고 있는 법부터 방정식을 푸는 법까지',
-    chapters: ['floating-point', 'sdf-raymarching', 'level-set', 'csg', 'mesh-simplification', 'sparse-voxels', 'ode-integrators', 'finite-differences', 'linear-solvers', 'fluids'],
+    goal: '모양이 바뀌는 표면을 들고 있는 법부터 휘고 부서지는 물체를 푸는 법까지',
+    chapters: ['floating-point', 'sdf-raymarching', 'level-set', 'fast-marching', 'csg', 'mesh-simplification', 'sparse-voxels', 'ode-integrators', 'finite-differences', 'linear-solvers', 'finite-elements', 'fluids', 'material-point'],
   },
   {
     id: 'vision',

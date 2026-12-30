@@ -91,6 +91,11 @@ const SAME = [
   ['언어모델', 'llm', 'gpt', '다음토막'],
   ['미세조정', '파인튜닝', 'finetuning', 'lora', '로라'],
   ['디퓨전', '확산모델', 'diffusion', 'stablediffusion'],
+  ['컴퓨트셰이더', '계산셰이더', '컴퓨트쉐이더', 'computeshader', 'compute', 'gpgpu'],
+  ['최적화', '성능', '프로파일링', 'gpu가느려지는까닭', 'profiling'],
+  ['빠른행진법', '패스트마칭', 'fastmarching', 'fmm', '아이코널'],
+  ['유한요소법', '유한요소', 'fem', 'finiteelement', '구조해석'],
+  ['물질점법', 'mpm', 'materialpoint', '머티리얼포인트'],
 ]
 
 interface Scored {
