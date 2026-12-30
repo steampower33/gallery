@@ -1,0 +1,7 @@
+[
+  {"term": "물질점법", "en": "material point method", "mean": "재료는 알갱이가 들고 힘은 격자에서 셈하는 방법", "step": "scene"},
+  {"term": "PIC와 APIC", "en": "particle-in-cell", "mean": "빠르기만 나르는 방법과, 빠르기의 비탈까지 나르는 방법", "step": "spin"},
+  {"term": "변형 기울기", "en": "deformation gradient", "mean": "처음 모양에서 얼마나 달라졌는지를 적은 표", "step": "shape"},
+  {"term": "소성", "en": "plasticity", "mean": "힘을 빼도 되돌아가지 않는 변화", "step": "stuff"},
+  {"term": "수치적 파괴", "en": "numerical fracture", "mean": "규칙이 없는데도 격자 때문에 재료가 갈라지는 것", "step": "tear"}
+]

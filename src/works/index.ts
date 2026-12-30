@@ -107,6 +107,7 @@ import computeShadersThumbnail from './compute-shaders/thumbnail.svg'
 import gpuPerformanceThumbnail from './gpu-performance/thumbnail.svg'
 import fastMarchingThumbnail from './fast-marching/thumbnail.svg'
 import finiteElementsThumbnail from './finite-elements/thumbnail.svg'
+import materialPointThumbnail from './material-point/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -742,6 +743,13 @@ export const parts: readonly Part[] = [
         description: '수만 개의 알갱이가 물처럼 흐른다. 밀도 재기, 이웃 찾기, 자리 고치기, 매끈한 표면 씌우기',
         thumbnail: particleWaterThumbnail,
         load: () => import('./particle-water'),
+      },
+      {
+        id: 'material-point',
+        title: '물질점법',
+        description: '알갱이와 격자를 오가며 젤리와 눈과 물과 모래를 한 방법으로 움직인다. 한 걸음의 네 단계, 돌기를 지키는 나르기, 저절로 갈라지는 덩이',
+        thumbnail: materialPointThumbnail,
+        load: () => import('./material-point'),
       },
     ],
   },
