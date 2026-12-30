@@ -53,7 +53,8 @@ export async function createGpuSession(canvas: HTMLCanvasElement): Promise<GpuSe
   //    모든 GPU 리소스는 디바이스에서 만들어지고, 디바이스가 파괴되면 같이 사라진다.
   //    requiredFeatures/requiredLimits를 주지 않으면 모든 환경에서 보장되는 기본 한도로 만들어진다.
   //    압축 텍스처(BC)는 데스크톱 GPU에만 있는 경우가 많으므로, 있을 때만 켠다. 텍스처 압축 장에서 쓴다.
-  const optional: GPUFeatureName[] = ['texture-compression-bc']
+  //    timestamp-query 는 GPU 안의 시계다. GPU 가 느려지는 까닭 장에서 쓴다.
+  const optional: GPUFeatureName[] = ['texture-compression-bc', 'timestamp-query']
   const device = await adapter.requestDevice({ requiredFeatures: optional.filter((name) => adapter.features.has(name)) })
 
   // 4) 검증 에러 출력.

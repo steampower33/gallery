@@ -104,6 +104,7 @@ import nextTokenThumbnail from './next-token/thumbnail.svg'
 import fineTuningThumbnail from './fine-tuning/thumbnail.svg'
 import diffusionThumbnail from './diffusion/thumbnail.svg'
 import computeShadersThumbnail from './compute-shaders/thumbnail.svg'
+import gpuPerformanceThumbnail from './gpu-performance/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -652,6 +653,13 @@ export const parts: readonly Part[] = [
         description: '수만 명이 한꺼번에 일하는 법. 조로 나누기, 정해지지 않은 차례, 잃어버린 더하기, 서로 기다리기, 세 군데의 메모리',
         thumbnail: computeShadersThumbnail,
         load: () => import('./compute-shaders'),
+      },
+      {
+        id: 'gpu-performance',
+        title: 'GPU가 느려지는 까닭',
+        description: '같은 일인데 쉰 배가 느리다. 발맞춰 가는 줄, 메모리의 계단, 읽기와 셈의 균형, 시간을 제대로 재는 법을 지금 기기에서 직접 잰다',
+        thumbnail: gpuPerformanceThumbnail,
+        load: () => import('./gpu-performance'),
       },
     ],
   },
