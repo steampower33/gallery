@@ -105,6 +105,7 @@ import fineTuningThumbnail from './fine-tuning/thumbnail.svg'
 import diffusionThumbnail from './diffusion/thumbnail.svg'
 import computeShadersThumbnail from './compute-shaders/thumbnail.svg'
 import gpuPerformanceThumbnail from './gpu-performance/thumbnail.svg'
+import fastMarchingThumbnail from './fast-marching/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -811,6 +812,13 @@ export const parts: readonly Part[] = [
         description: '3차원 격자에서 비어 있는 곳은 적지 않는 법. 벽돌로 묶기, 해시, 나무와 타일, 비트 가면, 빈 벽돌을 건너뛰는 광선',
         thumbnail: sparseVoxelsThumbnail,
         load: () => import('./sparse-voxels'),
+      },
+      {
+        id: 'fast-marching',
+        title: '빠른 행진법',
+        description: '표면이 언제 닿는지를 칸마다 한 번씩만 셈한다. 번지는 불, 이른 것부터 굳히기, 휘는 물결, 가장 빠른 길, 모양까지의 거리',
+        thumbnail: fastMarchingThumbnail,
+        load: () => import('./fast-marching'),
       },
     ],
   },

@@ -1,0 +1,7 @@
+[
+  {"term": "빠른 행진법", "en": "fast marching method", "mean": "가장 이른 칸부터 하나씩 굳히며 닿는 때를 한 번씩만 셈하는 방법", "step": "order"},
+  {"term": "아이코널 방정식", "en": "eikonal equation", "mean": "닿은 때의 비탈이 빠르기를 뒤집은 값이라는 식", "step": "hill"},
+  {"term": "힙", "en": "heap", "mean": "가장 작은 것을 빨리 꺼낼 수 있게 늘어놓은 줄", "step": "order"},
+  {"term": "거리 변환", "en": "distance transform", "mean": "칸마다 모양까지의 거리를 적는 일", "step": "shape"},
+  {"term": "빠른 훑기법", "en": "fast sweeping method", "mean": "판 전체를 네 방향으로 번갈아 훑어 닿는 때를 셈하는 방법", "step": "sweep"}
+]
