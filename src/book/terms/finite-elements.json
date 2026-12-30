@@ -1,0 +1,8 @@
+[
+  {"term": "유한요소법", "en": "finite element method", "mean": "물체를 작은 조각으로 나눠 조각마다 단순하게 보고 한꺼번에 푸는 방법", "step": "scene"},
+  {"term": "뻣뻣함의 표", "en": "stiffness matrix", "mean": "점 하나를 움직였을 때 다른 점마다 오는 힘을 적은 표", "step": "spring"},
+  {"term": "변형률", "en": "strain", "mean": "처음에 견주어 늘어나거나 밀린 정도", "step": "strain"},
+  {"term": "응력", "en": "stress", "mean": "재료 속에서 넓이마다 당기거나 미는 힘", "step": "strain"},
+  {"term": "잠김", "en": "locking", "mean": "조건이 너무 많아 그물이 실제보다 훨씬 뻣뻣해지는 것", "step": "lock"},
+  {"term": "응력 집중", "en": "stress concentration", "mean": "구멍이나 모서리에 힘이 몰리는 것", "step": "hole"}
+]

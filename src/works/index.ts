@@ -106,6 +106,7 @@ import diffusionThumbnail from './diffusion/thumbnail.svg'
 import computeShadersThumbnail from './compute-shaders/thumbnail.svg'
 import gpuPerformanceThumbnail from './gpu-performance/thumbnail.svg'
 import fastMarchingThumbnail from './fast-marching/thumbnail.svg'
+import finiteElementsThumbnail from './finite-elements/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -859,6 +860,13 @@ export const parts: readonly Part[] = [
         description: '어긋남의 제곱을 가장 작게 만드는 답 찾기. 직선 맞추기에서 가우스-뉴턴과 레벤버그-마쿼트, 두 조각 겹치기까지',
         thumbnail: leastSquaresThumbnail,
         load: () => import('./least-squares'),
+      },
+      {
+        id: 'finite-elements',
+        title: '유한요소법',
+        description: '물체를 세모로 나누어 얼마나 휘고 어디가 당기는지를 푼다. 세모의 뻣뻣함, 큰 표 하나로 더하기, 잠기는 그물, 크게 도는 막대, 구멍 옆의 세 배',
+        thumbnail: finiteElementsThumbnail,
+        load: () => import('./finite-elements'),
       },
     ],
   },
