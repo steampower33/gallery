@@ -389,5 +389,13 @@
   "OpenVDB": "오픈 브이디비",
   "fVDB": "에프 브이디비",
   "Taichi": "타이치",
-  "meshoptimizer": "메시 옵티마이저"
+  "meshoptimizer": "메시 옵티마이저",
+  "vec3f": "벡 쓰리 에프",
+  "workgroup": "워크그룹",
+  "atomic": "어토믹",
+  "barrier": "배리어",
+  "subgroup": "서브그룹",
+  "AoS": "에이오에스",
+  "SoA": "에스오에이",
+  "roofline": "루프라인"
 }

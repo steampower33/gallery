@@ -103,6 +103,7 @@ import attentionThumbnail from './attention/thumbnail.svg'
 import nextTokenThumbnail from './next-token/thumbnail.svg'
 import fineTuningThumbnail from './fine-tuning/thumbnail.svg'
 import diffusionThumbnail from './diffusion/thumbnail.svg'
+import computeShadersThumbnail from './compute-shaders/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -639,6 +640,18 @@ export const parts: readonly Part[] = [
         description: '픽셀 넷 가운데 하나만 그리고 나머지는 되살린다. 표본을 흔들어 여러 프레임에 나눠 찍고 움직임을 따라 모으는 법',
         thumbnail: upscalingThumbnail,
         load: () => import('./upscaling'),
+      },
+    ],
+  },
+  {
+    title: 'GPU 계산',
+    chapters: [
+      {
+        id: 'compute-shaders',
+        title: '컴퓨트 셰이더의 기초',
+        description: '수만 명이 한꺼번에 일하는 법. 조로 나누기, 정해지지 않은 차례, 잃어버린 더하기, 서로 기다리기, 세 군데의 메모리',
+        thumbnail: computeShadersThumbnail,
+        load: () => import('./compute-shaders'),
       },
     ],
   },
