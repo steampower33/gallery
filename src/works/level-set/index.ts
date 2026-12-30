@@ -15,14 +15,14 @@ export const notes = notesHtml.replace('{{code}}', () => escapeHtml(code.trim())
 const values = { scene: 0, view: 0, cells: 96, upwind: 1, stride: 0.5, fix: 1, side: 1, gap: 0.3, band: 0, slow: 1, again: 0 }
 
 export const params: readonly ParamDef[] = [
-  { key: 'scene', label: '장면 (0 식각 · 1 점으로 들고 있기 · 2 두 구멍 · 3 물결 · 4 돌리기)', min: 0, max: 4, step: 1, value: values.scene },
+  { key: 'scene', label: '장면 (0 녹이기 · 1 점으로 들고 있기 · 2 두 구멍 · 3 물결 · 4 돌리기)', min: 0, max: 4, step: 1, value: values.scene },
   { key: 'view', label: '보기 (0 재료 · 1 높이 · 2 기울기)', min: 0, max: 2, step: 1, value: values.view },
   { key: 'cells', label: '가로 칸 수', min: 24, max: 160, step: 8, value: values.cells },
   { key: 'upwind', label: '차이 (0 양쪽 고르게 · 1 소식이 오는 쪽)', min: 0, max: 1, step: 1, value: values.upwind },
   { key: 'stride', label: '한 걸음에 가는 거리 (칸)', min: 0.1, max: 2, step: 0.1, value: values.stride },
   { key: 'fix', label: '거리로 되돌리기', min: 0, max: 1, step: 1, value: values.fix },
-  { key: 'side', label: '옆으로 깎이는 빠르기 (아래쪽이 1)', min: 0, max: 1, step: 0.05, value: values.side },
-  { key: 'gap', label: '마스크 구멍의 너비', min: 0.05, max: 0.45, step: 0.05, value: values.gap },
+  { key: 'side', label: '옆으로 녹는 빠르기 (아래쪽이 1)', min: 0, max: 1, step: 0.05, value: values.side },
+  { key: 'gap', label: '덮개 구멍의 너비', min: 0.05, max: 0.45, step: 0.05, value: values.gap },
   { key: 'band', label: '표면 근처만 (칸, 0은 전부)', min: 0, max: 12, step: 1, value: values.band },
   { key: 'slow', label: '시간의 빠르기 (배)', min: 0, max: 2, step: 0.1, value: values.slow },
   { key: 'again', label: '다시 (바꿀 때마다)', min: 0, max: 1, step: 1, value: values.again },
@@ -30,7 +30,7 @@ export const params: readonly ParamDef[] = [
 
 // 글(notes.md)의 단계별 scene 상태. 적지 않은 값은 위의 기본값이다.
 export const steps = {
-  scene: {}, // 깎아 보기
+  scene: {}, // 녹여 보기
   points: { scene: 1 }, // 점으로 들고 있으면
   height: { scene: 2, view: 1, slow: 0 }, // 높이로 적기
   merge: { scene: 2, view: 1 }, // 저절로 합쳐진다
@@ -54,21 +54,21 @@ export function setParam(key: string, value: number): void {
 
 const W = 2
 const H = 1.25
-const TOP = 0.2 // 마스크의 윗면
-const MASK = 0.34 // 마스크의 밑면
+const TOP = 0.2 // 덮개의 윗면
+const MASK = 0.34 // 덮개의 밑면
 const HOLES = [0.62, 1.38]
 const circle = (cx: number, cy: number, r: number) => (x: number, y: number) => Math.hypot(x - cx, y - cy) - r
 const twoHoles = (x: number, y: number) => Math.min(circle(0.65, 0.62, 0.15)(x, y), circle(1.35, 0.62, 0.15)(x, y))
 const wave = (x: number, y: number) => (y - 0.4 - 0.13 * Math.cos(x * Math.PI * 3)) / 1.25
 const slotted = (x: number, y: number) => Math.max(circle(1, 0.36, 0.24)(x, y), -Math.max(Math.abs(x - 1) - 0.06, 0.32 - y))
 const inMask = (x: number, y: number) => y > TOP - 0.01 && y < MASK && HOLES.every((c) => Math.abs(x - c) > values.gap / 2)
-/** 마스크 속으로 얼마나 깊은가. 깎이지 않는 재료는 높이를 따로 적어 두고, 둘 가운데 큰 쪽을 남긴다. */
+/** 덮개 속으로 얼마나 깊은가. 깎이지 않는 재료는 높이를 따로 적어 두고, 둘 가운데 큰 쪽을 남긴다. */
 const mask = (x: number, y: number) => {
   const wall = Math.min(...HOLES.map((c) => Math.abs(x - c) - values.gap / 2))
   return Math.min(wall, y - TOP, MASK - y)
 }
 const trench = (x: number, y: number) => {
-  // 마스크 위쪽과 두 구멍 속이 비어 있다
+  // 덮개 위쪽과 두 구멍 속이 비어 있다
   const box = (c: number) => Math.max(Math.abs(x - c) - values.gap / 2, y - MASK)
   return Math.min(y - TOP, ...HOLES.map(box))
 }
@@ -101,8 +101,8 @@ function build(): void {
   dirty = false
 }
 
-// 마스크는 깎이지 않는다. 곧게 내리꽂히는 몫은 마스크의 구멍 아래에만 닿는다.
-const etch: Speed = (x, y) => (inMask(x, y) ? [0, 0] : [values.side, HOLES.some((c) => Math.abs(x - c) < values.gap / 2) ? 1 - values.side : 0])
+// 덮개는 깎이지 않는다. 곧게 내리꽂히는 몫은 덮개의 구멍 아래에만 닿는다.
+const melt: Speed = (x, y) => (inMask(x, y) ? [0, 0] : [values.side, HOLES.some((c) => Math.abs(x - c) < values.gap / 2) ? 1 - values.side : 0])
 
 function step(h: number): number {
   const field = f!
@@ -112,7 +112,7 @@ function step(h: number): number {
   if (scene === 4) {
     carry(field, dt, (x, y) => [-(y - H / 2), x - W / 2])
     turnedBy += dt
-  } else if (scene !== 1) touched = advance(field, dt, scene === 0 ? etch : () => [1, 0], values.upwind === 1, band)
+  } else if (scene !== 1) touched = advance(field, dt, scene === 0 ? melt : () => [1, 0], values.upwind === 1, band)
   if (scene === 0) for (let k = 0; k < field.phi.length; k++) field.phi[k] = Math.max(field.phi[k]!, mask((k % field.nx) * h, Math.floor(k / field.nx) * h))
   if (values.fix === 1 || band < Infinity) redistance(field, scene === 4 ? 1 : 2, band)
   for (const rope of ropes) {
@@ -139,8 +139,8 @@ export function init(canvas: HTMLCanvasElement, device: GPUDevice, gpu: GpuConte
   dirty = true
 }
 
-const SILICON: Color = [0.36, 0.42, 0.56]
-const LAYER: Color = [0.86, 0.62, 0.3]
+const ICE: Color = [0.36, 0.42, 0.56]
+const COVER: Color = [0.86, 0.62, 0.3]
 const EMPTY: Color = [0.07, 0.08, 0.12]
 
 export function frame(time: number): void {
@@ -195,7 +195,7 @@ export function frame(time: number): void {
           if (part.length < 3) continue
           const y = (j + 0.5) * h
           const mask = scene === 0 && inMask((i + 0.5) * h, y)
-          d.fill(part.flatMap(([a, b]) => [X(a * h), Y(b * h)]), mask ? LAYER : scene === 0 ? mix(SILICON, [0.2, 0.24, 0.36], y / H) : SILICON)
+          d.fill(part.flatMap(([a, b]) => [X(a * h), Y(b * h)]), mask ? COVER : scene === 0 ? mix(ICE, [0.2, 0.24, 0.36], y / H) : ICE)
         }
   } else {
     const tone = (i: number, j: number): Color => {
@@ -215,7 +215,7 @@ export function frame(time: number): void {
       }
       row = below
     }
-    if (scene === 0) for (const [a, b] of [[0, HOLES[0]! - values.gap / 2], [HOLES[0]! + values.gap / 2, HOLES[1]! - values.gap / 2], [HOLES[1]! + values.gap / 2, W]] as const) frameBox(d, { x: X(a), y: Y(TOP), w: (b - a) * k, h: (MASK - TOP) * k }, fade(LAYER, 0.8), 1.5)
+    if (scene === 0) for (const [a, b] of [[0, HOLES[0]! - values.gap / 2], [HOLES[0]! + values.gap / 2, HOLES[1]! - values.gap / 2], [HOLES[1]! + values.gap / 2, W]] as const) frameBox(d, { x: X(a), y: Y(TOP), w: (b - a) * k, h: (MASK - TOP) * k }, fade(COVER, 0.8), 1.5)
   }
   const draw = d
   const trace = (level: number, color: Color, width: number) =>
@@ -236,7 +236,7 @@ export function frame(time: number): void {
   bent = 0
   if (view === 2) for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) if (Math.abs(phi[j * nx + i]!) < 3 * h) bent = Math.max(bent, Math.abs(steepness(field, i, j, 1) - 1))
   const area = hollow(field)
-  const name = ['식각: 마스크 아래를 깎는다', '점을 이어 표면을 들고 있기', '커지는 두 구멍', '내려가는 물결 (빨강은 점으로 옮긴 것)', '제자리에서 한 바퀴 돌리기'][scene]!
+  const name = ['덮개 아래의 얼음을 녹인다', '점을 이어 표면을 들고 있기', '커지는 두 구멍', '내려가는 물결 (빨강은 점으로 옮긴 것)', '제자리에서 한 바퀴 돌리기'][scene]!
   info(d, 0, name + (scene === 1 ? '' : ` · ${nx}×${ny}칸`))
   const second =
     scene === 1 ? `점 ${ropes.reduce((s, r) => s + r.length, 0)}개`

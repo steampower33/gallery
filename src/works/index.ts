@@ -766,7 +766,7 @@ export const parts: readonly Part[] = [
       {
         id: 'level-set',
         title: '레벨셋',
-        description: '표면을 점이 아니라 높이로 적으면 구멍 둘이 저절로 하나가 된다. 식각, 소식이 오는 쪽, 거리로 되돌리기, 표면 근처만',
+        description: '표면을 점이 아니라 높이로 적으면 구멍 둘이 저절로 하나가 된다. 덮개 밑으로 녹는 얼음, 소식이 오는 쪽, 거리로 되돌리기, 표면 근처만',
         thumbnail: levelSetThumbnail,
         load: () => import('./level-set'),
       },
