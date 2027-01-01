@@ -67,12 +67,14 @@ const area = (d: Draw, foot = 8): Box => {
   return { x: 12 * d.dpr, y: top, w: d.w - 24 * d.dpr, h: d.h - top - foot * d.dpr }
 }
 const DT = 0.0008
-/** 화면의 시간만큼 걸음을 나눠 간다. 느린 기기에서는 한 화면의 걸음 수를 묶어 천천히 흐른다. */
+/** 화면의 시간만큼 걸음을 나눠 간다. 느린 기기에서는 화면이 끊기는 대신 천천히 흐른다. */
 function run(w: World, dt: number, hand?: Parameters<typeof step>[2], one = DT): void {
   owed = Math.min(owed + dt, 0.024)
+  const until = performance.now() + 10 // 한 화면에 10ms 넘게 셈하지 않는다
   while (owed >= one) {
     step(w, one, hand)
     owed -= one
+    if (performance.now() > until) break
   }
 }
 const DX = 1 / 40
