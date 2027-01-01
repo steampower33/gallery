@@ -42,12 +42,13 @@ fn uneven(@builtin(global_invocation_id) id: vec3u) {
   out[id.x & 63u] = bitcast<u32>(x);
 }
 
-// 한 칸을 읽을 때마다 셈을 work 번 한다
+// 한 칸을 읽을 때마다 셈을 work 번 한다. 읽는 자리는 walk 와 같은 방법으로 고른다
 @compute @workgroup_size(64)
 fn chew(@builtin(global_invocation_id) id: vec3u) {
   var total = 0.0;
   for (var n = 0u; n < k.reads; n++) {
-    var x = f32(big[(id.x + n * k.people) & k.mask] & 255u);
+    let turn = id.x + n * k.people;
+    var x = f32(big[select(turn * k.stride, shuffle(turn), k.stride == 0u) & k.mask] & 255u);
     for (var w = 0u; w < k.work; w++) { x = x * 0.999 + 0.1; }
     total += x;
   }

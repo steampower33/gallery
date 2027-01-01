@@ -317,32 +317,37 @@ function drawLayout(d: Draw): Lines {
 }
 
 // ── 7: 읽기와 셈 ─────────────────────────────────────────
-const WORK = [0, 1, 2, 4, 8, 16, 32, 64, 128]
+const WORK = [0, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512]
 function drawRoof(d: Draw): Lines {
-  if (!items.length) plan('chew', WORK.map((work) => ({ reads: 32, work })))
-  measure(7)
+  // 앞의 절반은 뒤죽박죽 읽고, 뒤의 절반은 바로 옆 칸을 읽는다. 셈은 똑같다
+  if (!items.length) plan('chew', [0, 1].flatMap((stride) => WORK.map((work) => ({ reads: 128, work, stride }))))
+  measure(5)
   const b = area(d, 24)
-  const ms = items.map((i) => middle(i.ms))
-  const ok = ms.filter((v) => Number.isFinite(v) && v > 0)
+  // 시계의 눈금보다 짧아 0 이 나온 것은 눈금의 절반으로 친다
+  const ms = items.map((i) => Math.max(0.05, middle(i.ms)))
+  const ok = ms.filter(Number.isFinite)
   const low = ok.length ? Math.min(...ok) : 0.1
   const top = ok.length ? Math.max(...ok) : 1
-  const c = chart(d, b, [-0.4, 8.4], [-0.35, Math.log2(top / low) * 1.1 + 0.4])
-  const p = ms.map((v, i) => [i, Math.log2(v / low)] as [number, number]).filter((q) => Number.isFinite(q[1]))
-  if (p.length === WORK.length) {
-    // 평평한 바닥과, 맨 끝에서 거꾸로 그은 비탈. 만나는 곳이 무릎이다
-    const end = p.at(-1)![1]
-    const knee = Math.max(0, 8 - end)
-    c.curve([[-0.4, 0], [knee, 0]], fade(COLORS.blue, 0.8), 2)
-    c.curve([[knee, 0], [8, end]], fade(COLORS.red, 0.8), 2)
-    rect(d, { x: b.x, y: b.y, w: c.X(knee) - b.x, h: b.h }, fade(COLORS.blue, 0.08))
-    d.label((b.x + c.X(knee)) / 2, b.y + 14 * d.dpr, '읽기를 기다린다', COLORS.blue)
-    if (b.x + b.w - c.X(knee) > 90 * d.dpr) d.label((b.x + b.w + c.X(knee)) / 2, b.y + b.h - 14 * d.dpr, '셈이 바쁘다', COLORS.red)
+  const last = WORK.length - 1
+  const c = chart(d, b, [-0.4, last + 0.4], [-0.35, Math.log2(top / low) * 1.1 + 0.5])
+  const curve = (from: number) => ms.slice(from, from + WORK.length).map((v, i) => [i, Math.log2(v / low)] as [number, number]).filter((q) => Number.isFinite(q[1]))
+  const [mixed, near] = [curve(0), curve(WORK.length)]
+  const done = mixed.length + near.length === WORK.length * 2
+  // 뒤죽박죽 읽을 때, 셈을 늘려도 시간이 그대로인 데까지 (1.25배 안쪽)
+  const free = done ? mixed.filter((q) => q[1] - mixed[0]![1] < 0.32).at(-1)![0] : 0
+  if (done && free > 0) {
+    rect(d, { x: b.x, y: b.y, w: c.X(free + 0.5) - b.x, h: b.h }, fade(COLORS.blue, 0.08))
+    d.label((b.x + c.X(free + 0.5)) / 2, b.y + 14 * d.dpr, '읽기를 기다린다', COLORS.blue)
+    if (b.x + b.w - c.X(free + 0.5) > 64 * d.dpr) d.label((b.x + b.w + c.X(free + 0.5)) / 2, b.y + b.h - 14 * d.dpr, '셈이 바쁘다', COLORS.red)
   }
-  c.curve(p, fade(COLORS.yellow, 0.5), 1.5)
-  for (const [x, y] of p) d.circle(c.X(x), c.Y(y), d.compact ? 3.5 : 5, COLORS.yellow)
-  WORK.forEach((w, i) => (!d.compact || i % 2 === 0) && d.label(c.X(i), b.y + b.h + 11 * d.dpr, i === 0 ? '셈 0번' : `${w}번`, COLORS.dim))
-  const free = p.filter((q) => q[1] < 0.6).at(-1)?.[0] ?? 0
-  return ['숫자 하나를 읽을 때마다 셈을 몇 번 하나', p.length === WORK.length ? `셈 ${WORK[free]}번까지는 거의 공짜 (${say(ms[0]!)} → ${say(ms[free]!)}) · 이 기기에서 잰 값` : '이 기기의 GPU 에서 재는 중']
+  for (const [p, color, name] of [[near, COLORS.green, '바로 옆 칸을 읽을 때'], [mixed, COLORS.yellow, '뒤죽박죽 읽을 때']] as const) {
+    c.curve(p, fade(color, 0.55), 1.8)
+    for (const [x, y] of p) d.circle(c.X(x), c.Y(y), d.compact ? 3 : 4.5, color)
+    if (p.length) d.label(c.X(0) + 2 * d.dpr, c.Y(p[0]![1]) - 13 * d.dpr, name, color, 'l')
+  }
+  WORK.forEach((w, i) => i % 2 === 0 && d.label(c.X(i), b.y + b.h + 11 * d.dpr, i === 0 ? '셈 0번' : `${w}번`, COLORS.dim))
+  const told = !done ? '이 기기의 GPU 에서 재는 중' : free > 0 ? `뒤죽박죽이면 셈 ${WORK[free]}번까지 거의 공짜 (${say(ms[0]!)} → ${say(ms[free]!)}) · 이 기기에서 잰 값` : '이 기기에서는 셈을 늘리는 대로 느려진다 · 이 기기에서 잰 값'
+  return ['숫자 하나를 읽을 때마다 셈을 몇 번 하나', told]
 }
 
 // ── 8: 나눠 시키기 ───────────────────────────────────────
