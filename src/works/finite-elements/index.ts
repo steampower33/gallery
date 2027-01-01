@@ -134,13 +134,19 @@ function drawBeam(d: Draw, dt: number): Lines {
   const end = s.b.nx * (s.b.ny + 1) + 2
   if (s.hand >= 0) {
     const [fx, fy] = [(mx - s.x[s.hand * 2]!) * 0.03, (my - s.x[s.hand * 2 + 1]!) * 0.03]
-    // 세모가 뒤집힐 만큼은 당기지 못하게 묶는다
-    const cap = Math.min(1, (0.012 * Math.min(1, values.soft)) / Math.max(1e-9, Math.hypot(fx, fy)))
+    // 세모가 뒤집힐 만큼은 당기지 못하게 묶는다. 단단한 막대일수록 더 세게 당길 수 있다
+    const cap = Math.min(1, (0.006 * Math.max(0.7, Math.min(2, values.soft))) / Math.max(1e-9, Math.hypot(fx, fy)))
     f[s.hand * 2] = fx * cap
     f[s.hand * 2 + 1] = fy * cap
-  } else if (clock % 6 < 3) f[end * 2 + 1] = 0.0045 // 아무도 안 만지면 끝을 눌렀다 놓았다 한다
+  } else if (clock % 6 < 3) f[end * 2 + 1] = 0.0045 * Math.min(1, 0.35 + 0.65 * values.soft) // 아무도 안 만지면 끝을 눌렀다 놓았다 한다
   const mass = (7e-5 * LONG) / (s.x.length / 2)
-  for (let n = 0; n < 2; n++) moveOn(s.b.m, stuff, s.b.held, s.x, s.v, f, mass, Math.max(1e-3, dt) / 2)
+  const h = Math.max(1e-3, dt) / 2
+  for (let n = 0; n < 2; n++) {
+    moveOn(s.b.m, stuff, s.b.held, s.x, s.v, f, mass, h)
+    // 공기가 붙잡는 만큼 느려진다. 이것이 없으면 놓은 뒤에 몇 초씩 휘청인다
+    const slow = Math.exp(-1.8 * h)
+    for (let k = 0; k < s.v.length; k++) s.v[k]! *= slow
+  }
   const pull = stress(s.b.m, stuff, s.x, true)
   drawMesh(d, s.b.m, s.x, P, (t) => diverge(pull[t]![0]! / 0.09))
   wall(d, P, 1.1)
