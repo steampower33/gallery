@@ -109,6 +109,7 @@ import spatialHashThumbnail from './spatial-hash/thumbnail.svg'
 import fastMarchingThumbnail from './fast-marching/thumbnail.svg'
 import finiteElementsThumbnail from './finite-elements/thumbnail.svg'
 import autodiffThumbnail from './autodiff/thumbnail.svg'
+import multigridThumbnail from './multigrid/thumbnail.svg'
 import materialPointThumbnail from './material-point/thumbnail.svg'
 import colormapsThumbnail from './colormaps/thumbnail.svg'
 import vectorFieldsThumbnail from './vector-fields/thumbnail.svg'
@@ -894,6 +895,13 @@ export const parts: readonly Part[] = [
         description: '셈을 따라가며 미분을 함께 나른다. 차분의 한계, 값과 미분을 짝지어 앞으로 나르기, 테이프에 적어 거꾸로 되짚기, 시뮬레이션을 통째로 미분해 과녁 맞히기, 튀는 곳과 긴 시뮬레이션의 함정',
         thumbnail: autodiffThumbnail,
         load: () => import('./autodiff'),
+      },
+      {
+        id: 'multigrid',
+        title: '다중격자',
+        description: '훑기는 거친 오차만 빨리 지운다. 매끈한 오차를 성긴 격자로 내려보내 지우는 V 사이클, 성긴 데서 시작하는 완전 다중격자, 미지수에 비례하는 시간',
+        thumbnail: multigridThumbnail,
+        load: () => import('./multigrid'),
       },
     ],
   },

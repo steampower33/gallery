@@ -1,0 +1,8 @@
+[
+  {"term": "다중격자", "en": "multigrid", "mean": "촘촘한 격자에서는 출렁이는 오차만 지우고, 완만한 오차는 성긴 격자로 넘겨 지우는 풀이", "step": "scene"},
+  {"term": "완화", "en": "relaxation, smoothing", "mean": "점마다 이웃의 평균 쪽으로 값을 바꾸는 훑기. 출렁이는 오차를 빨리 지운다", "step": "smooth"},
+  {"term": "잔차", "en": "residual", "mean": "지금의 답을 식에 넣었을 때 안 맞는 만큼. 오차와 달리 셈할 수 있다", "step": "cycle"},
+  {"term": "제한과 보간", "en": "restriction, prolongation", "mean": "촘촘한 격자의 값을 성긴 격자로 내려보내는 일과, 다시 올리는 일", "step": "cycle"},
+  {"term": "V 사이클", "en": "V-cycle", "mean": "훑고, 내려보내고, 아래서 풀고, 올려서 고치고, 다시 훑는 한 바퀴", "step": "cycle"},
+  {"term": "완전 다중격자", "en": "full multigrid", "mean": "가장 성긴 격자의 답에서 시작해 한 층씩 올라오는 방법. 미지수에 비례하는 일로 끝난다", "step": "full"}
+]
