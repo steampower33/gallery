@@ -1,0 +1,8 @@
+[
+  {"term": "자동 미분", "en": "automatic differentiation", "mean": "셈을 작은 단계로 따라가며 규칙대로 미분을 함께 셈하는 방법. 근사가 아니다", "step": "scene"},
+  {"term": "수치 미분", "en": "numerical differentiation", "mean": "입력을 조금 옮겨 결과의 차이를 나누는 방법. 걸음이 커도 작아도 틀린다", "step": "numeric"},
+  {"term": "이원수", "en": "dual number", "mean": "값과 미분을 짝지은 수. 이것으로 셈하면 미분이 함께 나온다", "step": "dual"},
+  {"term": "전진 모드", "en": "forward mode", "mean": "입력 하나에 대한 미분을 셈을 따라 앞으로 나르는 방식", "step": "dual"},
+  {"term": "역전파", "en": "reverse mode", "mean": "셈을 적어 두었다가 끝에서부터 되짚어 모든 입력에 대한 미분을 한 번에 얻는 방식", "step": "reverse"},
+  {"term": "테이프", "en": "tape", "mean": "되짚기 위해 지나온 셈과 값을 차례로 적어 둔 기록", "step": "reverse"}
+]

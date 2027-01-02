@@ -108,6 +108,7 @@ import gpuPerformanceThumbnail from './gpu-performance/thumbnail.svg'
 import spatialHashThumbnail from './spatial-hash/thumbnail.svg'
 import fastMarchingThumbnail from './fast-marching/thumbnail.svg'
 import finiteElementsThumbnail from './finite-elements/thumbnail.svg'
+import autodiffThumbnail from './autodiff/thumbnail.svg'
 import materialPointThumbnail from './material-point/thumbnail.svg'
 import colormapsThumbnail from './colormaps/thumbnail.svg'
 import vectorFieldsThumbnail from './vector-fields/thumbnail.svg'
@@ -886,6 +887,13 @@ export const parts: readonly Part[] = [
         description: '물체를 세모로 나누어 얼마나 휘고 어디가 당기는지를 푼다. 세모의 뻣뻣함, 큰 표 하나로 더하기, 잠기는 그물, 크게 도는 막대, 구멍 옆의 세 배',
         thumbnail: finiteElementsThumbnail,
         load: () => import('./finite-elements'),
+      },
+      {
+        id: 'autodiff',
+        title: '자동 미분',
+        description: '셈을 따라가며 미분을 함께 나른다. 차분의 한계, 값과 미분을 짝지어 앞으로 나르기, 테이프에 적어 거꾸로 되짚기, 시뮬레이션을 통째로 미분해 과녁 맞히기, 튀는 곳과 긴 시뮬레이션의 함정',
+        thumbnail: autodiffThumbnail,
+        load: () => import('./autodiff'),
       },
     ],
   },
