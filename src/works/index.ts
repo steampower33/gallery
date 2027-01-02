@@ -106,6 +106,7 @@ import diffusionThumbnail from './diffusion/thumbnail.svg'
 import computeShadersThumbnail from './compute-shaders/thumbnail.svg'
 import gpuPerformanceThumbnail from './gpu-performance/thumbnail.svg'
 import spatialHashThumbnail from './spatial-hash/thumbnail.svg'
+import cpuParallelThumbnail from './cpu-parallel/thumbnail.svg'
 import fastMarchingThumbnail from './fast-marching/thumbnail.svg'
 import finiteElementsThumbnail from './finite-elements/thumbnail.svg'
 import autodiffThumbnail from './autodiff/thumbnail.svg'
@@ -654,7 +655,7 @@ export const parts: readonly Part[] = [
     ],
   },
   {
-    title: 'GPU 계산',
+    title: '병렬 계산',
     chapters: [
       {
         id: 'compute-shaders',
@@ -676,6 +677,13 @@ export const parts: readonly Part[] = [
         description: '가까운 점만 골라 견준다. 칸에 담기, 세어서 줄 세우기, 끝없는 판을 위한 해시, 비트를 번갈아 끼우는 모턴 순서, 가까운 것을 메모리에서도 가깝게',
         thumbnail: spatialHashThumbnail,
         load: () => import('./spatial-hash'),
+      },
+      {
+        id: 'cpu-parallel',
+        title: 'CPU 병렬: SIMD와 스레드',
+        description: '명령 한 번으로 네 값을 셈하는 SIMD, 자료를 갈래별로 놓기, 가지를 마스크로 바꾸기, 일꾼에게 일 나누기, 암달의 법칙, 경쟁과 거짓 공유',
+        thumbnail: cpuParallelThumbnail,
+        load: () => import('./cpu-parallel'),
       },
     ],
   },

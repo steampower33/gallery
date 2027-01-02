@@ -1,0 +1,8 @@
+[
+  {"term": "SIMD", "en": "single instruction, multiple data", "mean": "명령 하나가 넓은 칸에 든 여러 값을 한꺼번에 셈하는 것", "step": "scene"},
+  {"term": "갈래별 배열", "en": "structure of arrays (SoA)", "mean": "입자마다 한 덩어리로 묶지 않고 같은 값끼리 따로 모아 놓는 것", "step": "layout"},
+  {"term": "마스크", "en": "mask", "mean": "견준 결과를 칸마다 모두 1이나 모두 0으로 적은 무늬. 가지 없이 값을 고른다", "step": "mask"},
+  {"term": "암달의 법칙", "en": "Amdahl's law", "mean": "나눌 수 없는 몫이 코어를 늘려 얻는 빠르기의 끝을 정한다는 것", "step": "amdahl"},
+  {"term": "데이터 경쟁", "en": "data race", "mean": "한쪽이 쓰는 동안 다른 쪽이 읽거나 쓰는데 차례가 정해지지 않은 것", "step": "race"},
+  {"term": "거짓 공유", "en": "false sharing", "mean": "서로 다른 값이 같은 캐시 줄에 있어 코어들이 그 줄을 서로 빼앗는 것", "step": "line"}
+]
