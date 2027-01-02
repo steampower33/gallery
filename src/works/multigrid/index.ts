@@ -107,11 +107,14 @@ const WAYS = ['한 격자에서 훑기만 한다', '다중격자', '성긴 격�
 const TONE: readonly Color[] = [COLORS.red, COLORS.blue, COLORS.green]
 function drawSolve(dr: Draw): Lines {
   const a = area(dr)
-  // 위에 그림 둘을 나란히, 남는 자리를 모두 아래 그래프에 준다
-  const side = Math.min((a.w - 10 * dr.dpr) / 2, a.h * 0.5 - 18 * dr.dpr)
-  const left: Box = { x: a.x + (a.w - 2 * side - 10 * dr.dpr) / 2, y: a.y + 18 * dr.dpr, w: side, h: side }
-  const right: Box = { ...left, x: left.x + side + 10 * dr.dpr }
-  const bottom: Box = { x: a.x, y: left.y + side + 16 * dr.dpr, w: a.w, h: a.y + a.h - (left.y + side + 16 * dr.dpr) }
+  // 그림 둘을 나란히 놓고 남는 자리를 모두 그래프에 준다. 낮고 넓은 판에서는 그래프가 오른쪽으로 간다
+  const flat = a.w > a.h * 1.15
+  const side = flat ? Math.min(a.w * 0.24, a.h - 22 * dr.dpr) : Math.min((a.w - 10 * dr.dpr) / 2, a.h * 0.5 - 18 * dr.dpr)
+  const left: Box = { x: flat ? a.x : a.x + (a.w - 2 * side - 10 * dr.dpr) / 2, y: a.y + 18 * dr.dpr, w: side, h: side }
+  const right: Box = { ...left, x: left.x + side + (flat ? 6 : 10) * dr.dpr }
+  const bottom: Box = flat
+    ? { x: right.x + side + 8 * dr.dpr, y: a.y, w: a.x + a.w - (right.x + side + 8 * dr.dpr), h: a.h }
+    : { x: a.x, y: left.y + side + 16 * dr.dpr, w: a.w, h: a.y + a.h - (left.y + side + 16 * dr.dpr) }
   // 열원을 눌러 옮긴다
   for (const b of [left, right]) {
     const [x, y] = [(dr.pointer.x - b.x) / b.w, (dr.pointer.y - b.y) / b.h]
@@ -173,7 +176,7 @@ function drawSolve(dr: Draw): Lines {
   const c = chart(dr, b, [0, 240], [-10.5, 0.5], [-9, -6, -3, 0])
   for (const e of [-9, -6, -3, 0]) dr.label(b.x - 5 * dr.dpr, c.Y(e), e ? `10^${e}` : '1', COLORS.dim, 'r', 0.72)
   for (const v of [0, 60, 120, 180, 240]) dr.label(c.X(v), b.y + b.h + 11 * dr.dpr, `${v}`, COLORS.dim, 'c', 0.72)
-  dr.label(b.x + b.w - 4 * dr.dpr, b.y + 9 * dr.dpr, '가로: 촘촘한 격자를 훑은 횟수만큼의 일 · 세로: 남은 오차', COLORS.dim, 'r', 0.72)
+  dr.label(b.x + b.w - 4 * dr.dpr, b.y + 9 * dr.dpr, flat ? '가로: 일한 양 · 세로: 남은 오차' : '가로: 촘촘한 격자를 훑은 횟수만큼의 일 · 세로: 남은 오차', COLORS.dim, 'r', 0.72)
   tracks.forEach((t, k) => k !== way && t.length > 1 && c.curve(t.map(([x, y]) => [x, Math.log10(Math.max(y, 1e-11))] as const), fade(TONE[k]!, 0.35), 1.5))
   c.curve(track.map(([x, y]) => [x, Math.log10(Math.max(y, 1e-11))] as const), TONE[way]!, 2.5)
   return [`${WAYS[way]} · ${N}×${N}칸 · 열원을 눌러 옮겨 보자`, `훑기 ${spent}번어치를 일했다 · 남은 오차 ${sci(now)}${now <= 1e-10 ? ' · 다 풀었다' : ''}`]
@@ -186,7 +189,7 @@ const LINE = 64
 const WAVES = [1, 8, 24] as const
 function drawSmooth(dr: Draw): Lines {
   const a = area(dr)
-  const [top, bottom] = split(a, 0.6, 26 * dr.dpr, false)
+  const [top, bottom] = split(a, 0.6, (a.w > a.h * 1.15 ? 10 : 26) * dr.dpr)
   const omega = weight()
   const zero = new Float64Array(LINE + 1)
   const first = Float64Array.from({ length: LINE + 1 }, (_, i) => (i % LINE ? WAVES.reduce((s, k) => s + Math.sin((k * Math.PI * i) / LINE), 0) : 0))
@@ -210,8 +213,8 @@ function drawSmooth(dr: Draw): Lines {
   WAVES.forEach((k, n) => {
     const v = Math.abs(amp(k))
     const y = bottom.y + n * row
-    rect(dr, { x: bottom.x, y: y + row * 0.42, w: Math.max(1, v * bottom.w), h: row * 0.4 }, tones[n]!)
-    dr.label(bottom.x + 6 * dr.dpr, y + row * 0.22, `${names[n]} · ${(v * 100).toFixed(v < 0.01 ? 2 : 0)}% 남았다`, COLORS.text, 'l', 0.8)
+    rect(dr, { x: bottom.x, y: y + row * 0.52, w: Math.max(1, v * bottom.w), h: row * 0.34 }, tones[n]!)
+    dr.label(bottom.x + 6 * dr.dpr, y + row * 0.26, `${names[n]} · ${(v * 100).toFixed(v < 0.01 ? 2 : 0)}% 남았다`, COLORS.text, 'l', 0.8)
   })
   return [`${values.sweeps}번 훑었다 · 점마다 두 이웃의 평균 쪽으로 ${values.omega}% 간다`, `빠른 물결은 금세 사라지고 느린 물결은 ${(Math.abs(left) * 100).toFixed(0)}% 남았다 · 남은 오차는 매끈하다`]
 }
@@ -274,7 +277,7 @@ const TALE = (() => {
 })()
 function drawCycle(dr: Draw): Lines {
   const a = area(dr)
-  const [top, bottom] = split(a, 0.56, 26 * dr.dpr, false)
+  const [top, bottom] = split(a, 0.56, (a.w > a.h * 1.15 ? 10 : 26) * dr.dpr)
   const s = values.stage
   const now = [TALE.e0, TALE.e1, TALE.e1, TALE.e1, TALE.e2, TALE.e3][s]!
   const before = [null, TALE.e0, null, null, TALE.e1, TALE.e2][s]
@@ -298,7 +301,7 @@ function drawCycle(dr: Draw): Lines {
   }
   const size = now.reduce((m, v) => Math.max(m, Math.abs(v)), 0)
   return [
-    ['처음의 오차 · 느린 물결과 빠른 물결이 섞여 있다', '촘촘한 격자에서 두 번 훑었다 · 빠른 물결이 사라지고 매끈한 오차가 남았다', '남은 것(보라)을 성긴 격자로 내려보낸다 · 점이 절반이다', '성긴 격자에서 그것으로 오차를 구한다 (노랑) · 위의 오차와 꼭 닮았다', '그 오차를 촘촘한 격자로 올려서 뺀다 · 매끈한 오차가 사라졌다', '올리면서 생긴 잔주름을 한 번 더 훑어 지운다'][s]!,
+    ['처음의 오차 · 느린 물결과 빠른 물결이 섞여 있다', '촘촘한 격자에서 두 번 훑었다 · 빠른 물결이 사라지고 매끈한 오차가 남았다', '남은 것(보라)을 성긴 격자로 내려보낸다 · 점이 절반이다', '성긴 격자에서 그것으로 오차를 구한다 (노랑) · 촘촘한 격자의 오차와 꼭 닮았다', '그 오차를 촘촘한 격자로 올려서 뺀다 · 매끈한 오차가 사라졌다', '올리면서 생긴 잔주름을 한 번 더 훑어 지운다'][s]!,
     `오차의 크기 ${size.toFixed(size < 0.1 ? 3 : 2)} · 처음의 ${((100 * size) / TALE.size).toFixed(size < 0.1 ? 1 : 0)}%`,
   ]
 }

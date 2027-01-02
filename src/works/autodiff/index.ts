@@ -157,7 +157,7 @@ function drawError(dr: Draw): Lines {
   dr.line(c.X(values.h), b.y, c.X(values.h), b.y + b.h, fade(COLORS.text, 0.5), 1.5)
   dr.circle(c.X(values.h), c.Y(Math.log10(err(forward, values.h))), 5, COLORS.red)
   dr.circle(c.X(values.h), c.Y(Math.log10(err(central, values.h))), 5, COLORS.blue)
-  dr.label(c.X(-15.6), c.Y(-2.2), '반올림이 이긴다', COLORS.dim, 'l', 0.75)
+  dr.label(c.X(-15.6), c.Y(-8.2), '반올림이 이긴다', COLORS.dim, 'l', 0.75)
   dr.label(c.X(-0.3), c.Y(-5.5), '걸음이 커서 틀린다', COLORS.dim, 'r', 0.75)
   return [`걸음 h = 10^${values.h} · 빨강 앞쪽 차분의 오차 ${sci(err(forward, values.h))} · 파랑 가운데 차분 ${sci(err(central, values.h))}`, `초록 자동 미분의 오차 ${own <= 1e-17 ? '0' : sci(own)} · 고를 걸음이 없다`]
 }
@@ -173,7 +173,8 @@ const NODES = [
   { name: '−', at: [0.88, 0.58] },
 ] as const
 function drawGraph(dr: Draw): Lines {
-  const b = fit(area(dr), 1.25)
+  const whole = area(dr)
+  const b = fit(whole, whole.w > whole.h * 1.15 ? 2.1 : 1.25) // 낮고 넓은 판에서는 옆으로 펼친다
   rect(dr, b, NIGHT)
   // 같은 식을 테이프에 적는다. 줄 번호가 곧 마디 번호다
   const t = new Tape()
@@ -338,7 +339,7 @@ let growth: [number, number][] | null = null
 function drawLong(dr: Draw): Lines {
   const top = under(dr, 2)
   const whole: Box = { x: 46 * dr.dpr, y: top + 6 * dr.dpr, w: dr.w - 60 * dr.dpr, h: dr.h - top - 30 * dr.dpr }
-  const [upper, lower] = split(whole, 0.5, 34 * dr.dpr, false)
+  const [upper, lower] = split(whole, 0.5, (whole.w > whole.h * 1.15 ? 44 : 34) * dr.dpr) // 낮고 넓은 판에서는 좌우로
   const span = values.span
   const n = Math.round(span / SWING.dt)
   // 위: 처음 각을 조금씩 바꿔 가며 마지막 높이를 잰다. 한 프레임에 몇 개씩 채운다
@@ -366,7 +367,7 @@ function drawLong(dr: Draw): Lines {
   dr.line(g.X(span), lower.y, g.X(span), lower.y + lower.h, fade(COLORS.text, 0.6), 1.5)
   dr.label(lower.x + 4 * dr.dpr, lower.y + 9 * dr.dpr, '마지막 각을 처음 각으로 미분한 크기', COLORS.dim, 'l', 0.78)
   if (!ratios.has(span)) ratios.set(span, Math.abs(swing(dual, { v: 1, d: 1 }, n, SWING.dt).d))
-  return [`진자를 ${span}초 동안 흔든다 · 처음 각이 달라진 것의 ${sci(ratios.get(span)!)}배만큼 마지막 각이 달라진다`, span <= 30 ? '위의 곡선이 매끈하다 · 기울기를 따라 내려갈 수 있다' : '위의 곡선이 톱니처럼 됐다 · 기울기는 맞지만 한 발만 옮겨도 다른 골짜기다']
+  return [`진자를 ${span}초 동안 흔든다 · 처음 각이 달라진 것의 ${sci(ratios.get(span)!)}배만큼 마지막 각이 달라진다`, span <= 30 ? '파란 곡선이 매끈하다 · 기울기를 따라 내려갈 수 있다' : '파란 곡선이 톱니처럼 됐다 · 기울기는 맞지만 한 발만 옮겨도 다른 골짜기다']
 }
 
 export function frame(time: number): void {
