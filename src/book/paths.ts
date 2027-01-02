@@ -44,7 +44,7 @@ export const paths: readonly ReadingPath[] = [
     id: 'gpu',
     title: 'GPU 에게 맡기기',
     goal: '계산 셰이더의 첫걸음에서 시작해 수백만 개를 다루기까지',
-    chapters: ['compute-shaders', 'gpu-performance', 'instancing-lod', 'culling', 'gpu-sort', 'gpu-driven', 'clustered-lighting', 'particles', 'gaussian-splatting', 'virtual-geometry'],
+    chapters: ['compute-shaders', 'gpu-performance', 'spatial-hash', 'instancing-lod', 'culling', 'gpu-sort', 'gpu-driven', 'clustered-lighting', 'particles', 'gaussian-splatting', 'virtual-geometry'],
   },
   {
     id: 'nature',
@@ -74,13 +74,19 @@ export const paths: readonly ReadingPath[] = [
     id: 'shape',
     title: '모양이 변하는 시뮬레이션',
     goal: '모양이 바뀌는 표면을 들고 있는 법부터 휘고 부서지는 물체를 푸는 법까지',
-    chapters: ['floating-point', 'sdf-raymarching', 'level-set', 'fast-marching', 'csg', 'mesh-simplification', 'sparse-voxels', 'ode-integrators', 'finite-differences', 'linear-solvers', 'finite-elements', 'fluids', 'material-point'],
+    chapters: ['floating-point', 'sdf-raymarching', 'level-set', 'fast-marching', 'csg', 'mesh-simplification', 'sparse-voxels', 'ode-integrators', 'finite-differences', 'linear-solvers', 'multigrid', 'finite-elements', 'fluids', 'material-point'],
   },
   {
     id: 'sciviz',
     title: '값을 그림으로: 과학 시각화',
     goal: '셈해서 나온 숫자 더미를 사람이 읽는 그림으로 바꾼다. 값에 색을 입히고, 흐름을 줄로 긋고, 눌러 고르고 돌려 본다.',
     chapters: ['color-hdr', 'colormaps', 'marching-cubes', 'volume-rendering', 'ode-integrators', 'vector-fields', 'ray-intersection', 'quaternions', 'picking-camera'],
+  },
+  {
+    id: 'fast',
+    title: '큰 셈을 빠르게',
+    goal: '미지수가 백만 개여도 기다리지 않는다. 덜 셈하고, 한꺼번에 셈하고, 나눠서 셈한다.',
+    chapters: ['floating-point', 'linear-solvers', 'multigrid', 'spatial-hash', 'cpu-parallel', 'compute-shaders', 'gpu-performance', 'gpu-sort', 'autodiff'],
   },
   {
     id: 'vision',
@@ -92,6 +98,6 @@ export const paths: readonly ReadingPath[] = [
     id: 'ai',
     title: 'AI 가 배우고 쓰고 그리기까지',
     goal: '숫자를 조금씩 고치는 일 하나로 글을 쓰고 그림을 그린다',
-    chapters: ['gradient-descent', 'cnn', 'attention', 'next-token', 'fine-tuning', 'diffusion', 'neural-shader', 'denoising'],
+    chapters: ['gradient-descent', 'autodiff', 'cnn', 'attention', 'next-token', 'fine-tuning', 'diffusion', 'neural-shader', 'denoising'],
   },
 ]

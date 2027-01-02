@@ -100,6 +100,15 @@ const SAME = [
   ['벡터장', '흐름보기', '유선', 'streamline', 'vectorfield', 'lic', '선적분합성곱'],
   ['피킹', '고르기', '선택', 'picking', '아이디버퍼', 'idbuffer'],
   ['아크볼', '트랙볼', 'arcball', 'trackball', '턴테이블', 'turntable', '오빗', 'orbit', '카메라조작'],
+  ['공간해시', '공간해싱', 'spatialhash', 'spatialhashing', '이웃찾기', '이웃탐색', 'neighborsearch', '균일격자', 'uniformgrid'],
+  ['모턴', '모턴순서', '모턴코드', 'morton', 'zorder', '지순서', '힐베르트', 'hilbert'],
+  ['자동미분', 'autodiff', 'automaticdifferentiation', '역전파', 'backpropagation', 'backprop', '이원수', 'dualnumber', '미분가능'],
+  ['다중격자', '멀티그리드', 'multigrid', 'v사이클', 'vcycle', 'fmg', '스무더', 'smoother'],
+  ['심디', 'simd', '벡터화', 'vectorization', 'sse', 'avx', 'neon', '웹어셈블리', 'wasm', 'webassembly'],
+  ['스레드', '쓰레드', 'thread', '멀티스레드', 'multithread', '웹워커', 'webworker', '병렬', 'parallel'],
+  ['암달', 'amdahl', '구스타프슨', 'gustafson'],
+  ['거짓공유', 'falsesharing', '데이터경쟁', '경쟁상태', 'datarace', 'racecondition'],
+  ['aos', 'soa', '구조체배열', '배열구조체', '갈래별배열'],
 ]
 
 interface Scored {
