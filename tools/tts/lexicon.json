@@ -397,5 +397,7 @@
   "subgroup": "서브그룹",
   "AoS": "에이오에스",
   "SoA": "에스오에이",
-  "roofline": "루프라인"
+  "roofline": "루프라인",
+  "viridis": "비리디스",
+  "Oklab": "오케이랩"
 }

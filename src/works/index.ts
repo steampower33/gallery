@@ -108,6 +108,7 @@ import gpuPerformanceThumbnail from './gpu-performance/thumbnail.svg'
 import fastMarchingThumbnail from './fast-marching/thumbnail.svg'
 import finiteElementsThumbnail from './finite-elements/thumbnail.svg'
 import materialPointThumbnail from './material-point/thumbnail.svg'
+import colormapsThumbnail from './colormaps/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -875,6 +876,18 @@ export const parts: readonly Part[] = [
         description: '물체를 세모로 나누어 얼마나 휘고 어디가 당기는지를 푼다. 세모의 뻣뻣함, 큰 표 하나로 더하기, 잠기는 그물, 크게 도는 막대, 구멍 옆의 세 배',
         thumbnail: finiteElementsThumbnail,
         load: () => import('./finite-elements'),
+      },
+    ],
+  },
+  {
+    title: '과학 시각화',
+    chapters: [
+      {
+        id: 'colormaps',
+        title: '컬러맵과 스칼라장',
+        description: '숫자판을 색으로 칠할 때 무엇이 보이고 무엇이 숨는가. 무지개의 가짜 고리, 밝기와 고른 걸음, 가른 표와 도는 표, 범위, 띠와 등고선, 숫자를 먼저 잇기',
+        thumbnail: colormapsThumbnail,
+        load: () => import('./colormaps'),
       },
     ],
   },

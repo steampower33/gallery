@@ -1,0 +1,8 @@
+[
+  {"term": "컬러맵", "en": "colormap", "mean": "숫자 하나를 색 하나로 바꾸는 표", "step": "scene"},
+  {"term": "스칼라장", "en": "scalar field", "mean": "자리마다 숫자 하나가 적힌 판이나 덩어리", "step": "scene"},
+  {"term": "눈에 고른 표", "en": "perceptually uniform colormap", "mean": "숫자가 같은 만큼 달라지면 색도 같은 만큼 달라 보이는 표", "step": "even"},
+  {"term": "가른 표", "en": "diverging colormap", "mean": "가운데가 밝고 양쪽이 다른 빛깔이라 기준보다 큰지 작은지를 보이는 표", "step": "sign"},
+  {"term": "도는 표", "en": "cyclic colormap", "mean": "끝 색이 처음 색과 같아 방향처럼 돌아오는 값에 쓰는 표", "step": "wheel"},
+  {"term": "등고선", "en": "contour line", "mean": "값이 같은 곳을 이은 줄", "step": "bands"}
+]
