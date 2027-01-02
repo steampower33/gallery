@@ -96,6 +96,10 @@ const SAME = [
   ['빠른행진법', '패스트마칭', 'fastmarching', 'fmm', '아이코널'],
   ['유한요소법', '유한요소', 'fem', 'finiteelement', '구조해석'],
   ['물질점법', 'mpm', 'materialpoint', '머티리얼포인트'],
+  ['컬러맵', '색지도', '색표', 'colormap', 'colourmap', 'viridis', '비리디스', '무지개색'],
+  ['벡터장', '흐름보기', '유선', 'streamline', 'vectorfield', 'lic', '선적분합성곱'],
+  ['피킹', '고르기', '선택', 'picking', '아이디버퍼', 'idbuffer'],
+  ['아크볼', '트랙볼', 'arcball', 'trackball', '턴테이블', 'turntable', '오빗', 'orbit', '카메라조작'],
 ]
 
 interface Scored {

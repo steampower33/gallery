@@ -77,6 +77,12 @@ export const paths: readonly ReadingPath[] = [
     chapters: ['floating-point', 'sdf-raymarching', 'level-set', 'fast-marching', 'csg', 'mesh-simplification', 'sparse-voxels', 'ode-integrators', 'finite-differences', 'linear-solvers', 'finite-elements', 'fluids', 'material-point'],
   },
   {
+    id: 'sciviz',
+    title: '값을 그림으로: 과학 시각화',
+    goal: '셈해서 나온 숫자 더미를 사람이 읽는 그림으로 바꾼다. 값에 색을 입히고, 흐름을 줄로 긋고, 눌러 고르고 돌려 본다.',
+    chapters: ['color-hdr', 'colormaps', 'marching-cubes', 'volume-rendering', 'ode-integrators', 'vector-fields', 'ray-intersection', 'quaternions', 'picking-camera'],
+  },
+  {
     id: 'vision',
     title: '사진에서 공간으로',
     goal: '사진 몇 장에서 카메라의 자리와 물체의 모양을 되찾는다',
