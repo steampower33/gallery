@@ -109,6 +109,7 @@ import fastMarchingThumbnail from './fast-marching/thumbnail.svg'
 import finiteElementsThumbnail from './finite-elements/thumbnail.svg'
 import materialPointThumbnail from './material-point/thumbnail.svg'
 import colormapsThumbnail from './colormaps/thumbnail.svg'
+import vectorFieldsThumbnail from './vector-fields/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -888,6 +889,13 @@ export const parts: readonly Part[] = [
         description: '숫자판을 색으로 칠할 때 무엇이 보이고 무엇이 숨는가. 무지개의 가짜 고리, 밝기와 고른 걸음, 가른 표와 도는 표, 범위, 띠와 등고선, 숫자를 먼저 잇기',
         thumbnail: colormapsThumbnail,
         load: () => import('./colormaps'),
+      },
+      {
+        id: 'vector-fields',
+        title: '벡터장 보기',
+        description: '자리마다 화살표가 있는 판을 읽는 법. 화살표의 한계, 유선과 걸음, 줄을 고르게 깔기, 잡음을 문지른 무늬, 멈춘 자리의 여섯 갈래, 연기와 바람이 다른 까닭',
+        thumbnail: vectorFieldsThumbnail,
+        load: () => import('./vector-fields'),
       },
     ],
   },

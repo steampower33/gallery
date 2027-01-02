@@ -1,0 +1,8 @@
+[
+  {"term": "벡터장", "en": "vector field", "mean": "자리마다 화살표 하나가 있는 판이나 덩어리", "step": "scene"},
+  {"term": "유선", "en": "streamline", "mean": "어디서나 그 순간의 화살표와 나란한 줄", "step": "line"},
+  {"term": "선 적분 합성곱", "en": "line integral convolution (LIC)", "mean": "픽셀마다 유선을 따라 잡음을 평균해 흐름의 결을 만드는 방법", "step": "lic"},
+  {"term": "임계점", "en": "critical point", "mean": "빠르기가 0인 자리. 둘레의 생김새로 샘, 안장, 맴돌이 같은 갈래가 나뉜다", "step": "stop"},
+  {"term": "분리선", "en": "separatrix", "mean": "안장에서 뻗어 판을 서로 다른 흐름의 구역으로 가르는 줄", "step": "bones"},
+  {"term": "유맥선", "en": "streakline", "mean": "한 자리를 차례로 떠난 알갱이들이 지금 있는 곳을 이은 줄. 연기가 그리는 줄이다", "step": "time"}
+]
