@@ -110,6 +110,7 @@ import finiteElementsThumbnail from './finite-elements/thumbnail.svg'
 import materialPointThumbnail from './material-point/thumbnail.svg'
 import colormapsThumbnail from './colormaps/thumbnail.svg'
 import vectorFieldsThumbnail from './vector-fields/thumbnail.svg'
+import pickingCameraThumbnail from './picking-camera/thumbnail.svg'
 
 export interface Chapter {
   /** URL(#/works/<id>)과 폴더 이름. 영문 소문자와 - 로 짓고, 한번 정하면 바꾸지 않는다 (링크가 깨진다). */
@@ -896,6 +897,13 @@ export const parts: readonly Part[] = [
         description: '자리마다 화살표가 있는 판을 읽는 법. 화살표의 한계, 유선과 걸음, 줄을 고르게 깔기, 잡음을 문지른 무늬, 멈춘 자리의 여섯 갈래, 연기와 바람이 다른 까닭',
         thumbnail: vectorFieldsThumbnail,
         load: () => import('./vector-fields'),
+      },
+      {
+        id: 'picking-camera',
+        title: '피킹과 카메라 조작',
+        description: '눌러서 고르고 끌어서 본다. 눈길을 쏘아 고르기, 번호로 칠한 그림에서 읽어 오기, 턴테이블과 아크볼, 손가락에 붙는 옮기기, 짚은 곳으로 다가가기, 화면에 맞추기',
+        thumbnail: pickingCameraThumbnail,
+        load: () => import('./picking-camera'),
       },
     ],
   },

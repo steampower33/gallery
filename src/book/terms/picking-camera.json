@@ -1,0 +1,8 @@
+[
+  {"term": "피킹", "en": "picking", "mean": "화면의 한 점 아래에 어느 물체가 있는지 되찾는 일", "step": "scene"},
+  {"term": "역투영", "en": "unprojection", "mean": "화면의 점을 세상으로 되돌리는 일. 점이 아니라 눈에서 뻗는 줄이 나온다", "step": "ray"},
+  {"term": "ID 버퍼", "en": "ID buffer", "mean": "색 대신 물체의 번호를 적은 화면 밖의 그림", "step": "ids"},
+  {"term": "턴테이블", "en": "turntable", "mean": "세로축 둘레로 돌고 고개를 드는 두 각만 쓰는 돌리기. 수평선이 기울지 않는다", "step": "turn"},
+  {"term": "아크볼", "en": "arcball", "mean": "화면 앞에 놓인 공을 손가락으로 굴리듯 돌리는 방식", "step": "ball"},
+  {"term": "달리", "en": "dolly", "mean": "카메라를 앞뒤로 옮겨 크게 또는 작게 보는 것. 시야각을 바꾸는 줌과 다르다", "step": "zoom"}
+]
