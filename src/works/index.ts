@@ -105,6 +105,7 @@ import fineTuningThumbnail from './fine-tuning/thumbnail.svg'
 import diffusionThumbnail from './diffusion/thumbnail.svg'
 import computeShadersThumbnail from './compute-shaders/thumbnail.svg'
 import gpuPerformanceThumbnail from './gpu-performance/thumbnail.svg'
+import spatialHashThumbnail from './spatial-hash/thumbnail.svg'
 import fastMarchingThumbnail from './fast-marching/thumbnail.svg'
 import finiteElementsThumbnail from './finite-elements/thumbnail.svg'
 import materialPointThumbnail from './material-point/thumbnail.svg'
@@ -666,6 +667,13 @@ export const parts: readonly Part[] = [
         description: '같은 일인데 쉰 배가 느리다. 발맞춰 가는 줄, 메모리의 계단, 읽기와 셈의 균형, 시간을 제대로 재는 법을 지금 기기에서 직접 잰다',
         thumbnail: gpuPerformanceThumbnail,
         load: () => import('./gpu-performance'),
+      },
+      {
+        id: 'spatial-hash',
+        title: '공간 해시와 모턴 순서',
+        description: '가까운 점만 골라 견준다. 칸에 담기, 세어서 줄 세우기, 끝없는 판을 위한 해시, 비트를 번갈아 끼우는 모턴 순서, 가까운 것을 메모리에서도 가깝게',
+        thumbnail: spatialHashThumbnail,
+        load: () => import('./spatial-hash'),
       },
     ],
   },

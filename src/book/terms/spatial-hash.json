@@ -1,0 +1,8 @@
+[
+  {"term": "고정 반지름 이웃 탐색", "en": "fixed-radius near neighbors", "mean": "정해진 거리 안에 있는 점을 모두 찾는 일", "step": "scene"},
+  {"term": "균일 격자", "en": "uniform grid", "mean": "공간을 같은 크기의 칸으로 나누고 점을 칸에 담아 두는 자료 구조", "step": "cell"},
+  {"term": "계수 정렬", "en": "counting sort", "mean": "값마다 몇 개인지 세고 누적해 자리를 정하는 정렬. 크기를 견주지 않는다", "step": "sort"},
+  {"term": "공간 해시", "en": "spatial hashing", "mean": "칸의 좌표를 정해진 크기의 표 안의 한 자리로 바꿔 담는 방법", "step": "hash"},
+  {"term": "모턴 순서", "en": "Morton order", "mean": "좌표의 비트를 번갈아 끼운 수로 매긴 차례. 줄을 그으면 Z 모양이 된다", "step": "morton"},
+  {"term": "힐베르트 곡선", "en": "Hilbert curve", "mean": "다음 칸이 언제나 맞닿은 칸이 되도록 공간을 채우는 차례", "step": "local"}
+]
